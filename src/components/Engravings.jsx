@@ -34,9 +34,19 @@ export function Astrolabe({ className = "" }) {
   );
 }
 
-const WINDS = ["Real", "Wake", "Maya", "Glass", "Cave", "Spoon", "Gut", "Truth"];
+// Short names sit east and west, where there is least room.
+const WINDS = [
+  "Husserl",
+  "Buddhism",
+  "Kant",
+  "Vedanta",
+  "Gnostics",
+  "Physics",
+  "James",
+  "Bostrom",
+];
 
-// Eight names for the same thing, all pointing at one centre.
+// Eight of the book's critics (Appendix A), all aimed at one centre.
 export function CompassRose() {
   return (
     <svg viewBox="-170 -170 340 340" className="engraving" aria-hidden="true">
@@ -117,7 +127,7 @@ export function SealedWorlds() {
 
 const ORBITS = [30, 46, 62, 78, 94, 110];
 
-// Every soul on its own orbit; one at the centre watching them all.
+// Every sealed life on its own orbit around what they all came from.
 export function ObserverRings() {
   return (
     <svg viewBox="-120 -120 240 240" className="engraving" aria-hidden="true">

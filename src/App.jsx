@@ -11,75 +11,102 @@ import "./App.css";
 
 import ssiBookCover from "./assets/ssi-book-cover.webp";
 
-// The guide and the book are hosted with the site (public/).
-const GUIDE_URL = `${import.meta.env.BASE_URL}ssi-quick-start-guide.pdf`;
+// The book is hosted with the site (public/). All of the copy below follows
+// the second edition.
 const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.pdf`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
 
-const TRADITIONS = [
-  ["Buddhism", "Life is maya—illusion"],
-  ["Christianity", "We see through a glass, darkly"],
-  ["Plato", "Shadows on a cave wall"],
-  ["The Matrix", "There is no spoon"],
-  ["Your Gut", "Something’s not quite right"],
+// Chapter one, "The Pattern": strong things and what they are grown in.
+const PATTERN = [
+  ["A stem cell", "a sealed niche"],
+  ["A seed", "the dark of soil"],
+  ["Wine", "a sealed vessel"],
+  ["A young company", "a protected corner"],
+  ["A child", "nine months in the dark"],
 ];
 
-const SIGNS = [
-  "Déjà vu is increasing",
-  "Synchronicities are accelerating",
-  "Reality feels less solid",
-  "Time seems elastic",
-  "People act like NPCs sometimes",
-  "Life feels like a game you forgot you’re playing",
-];
-
-const MOMENTS = [
+// Chapter one, "Three Kinds of Alone".
+const ALONE = [
   [
-    "Soul #2,341,567",
-    "First Breath",
-    "A new life begins, consciousness awakening to sensation",
+    "Social",
+    "Not enough connection, or the wrong kind. This one has a direction for repair.",
   ],
   [
-    "Soul #556,234",
-    "“I Love You”",
-    "Words spoken for the first time, meaning everything",
+    "Epistemic",
+    "You say it. They nod. You can see that what arrived is not what you sent.",
+  ],
+  ["The third", "Not the absence of anything. The presence of a boundary."],
+];
+
+// Chapter two, "What Gets Shared". The book calls the two percent a sketch,
+// not a measurement.
+const SHARED = [
+  ["The shared library", "authored once, installed everywhere", 98, false],
+  ["The layer that answers to you", "call it two percent", 2, true],
+];
+
+// Chapter four: what was taken out of the game.
+const REMOVED = [
+  "No pause button",
+  "No save file to reload",
+  "No slider to turn the difficulty down",
+  "No memory of how it ends",
+  "No shortcut that keeps what you reached for",
+  "No certainty that you are free",
+];
+
+// Chapter five, "What the Model Expects".
+const EXPECTED = [
+  [
+    "1922",
+    "Clustering",
+    "Ogburn and Thomas list 148 cases of independent, simultaneous discovery. Merton later concludes that multiples are the rule and the lone discovery is the rarity.",
   ],
   [
-    "Soul #8,923,111",
-    "Final Goodbye",
-    "A lifetime of connection ending in release",
+    "1900",
+    "Rediscovery",
+    "Mendel publishes the laws of inheritance in 1866 and almost nobody reads him. Three scientists rediscover them within months of each other.",
   ],
   [
-    "Soul #7,259,241",
-    "Empty Room",
-    "The profound silence of complete isolation",
+    "1847",
+    "Premature arrival",
+    "Semmelweis shows that washing hands saves new mothers. He has the numbers. He is rejected, and dies before germ theory makes him obviously correct.",
   ],
 ];
 
-const STREAM = [
-  ["Soul #1", "Where am I? What is this place?", "Fear 0.9"],
-  ["Soul #4,521", "I finally understand everything!", "Joy 0.8"],
-  ["Soul #99,234", "Please don’t leave me alone…", "Grief 0.95"],
-  ["Soul #1,234,567", "Is any of this real?", "Doubt 0.7"],
-  ["Soul #888,888", "We are all connected!", "Awakening 0.9"],
-  ["Soul #2,222,222", "I love you more than life", "Love 1.0"],
-  ["Soul #10,000,000,000", "I feel everything", "Overwhelm ∞"],
+const MULTIPLES = [
+  ["Calculus", "Newton and Leibniz", "1660s–80s"],
+  ["Oxygen", "Scheele, Priestley, and Lavoisier", "1770s"],
+  ["Photography", "Daguerre and Talbot", "1839"],
+  ["Natural selection", "Darwin and Wallace", "1858"],
+  ["Color photography", "Cros and Ducos du Hauron, the same day", "1869"],
+  ["The telephone", "Bell and Gray, the same office, the same day", "1876"],
 ];
 
-// Share of the ten billion, so the scale means something.
-const WEIGHTS = [
-  ["Loneliness", "2.3 billion instances", 23],
-  ["Loss & Grief", "4.1 billion variations", 41],
-  ["Love & Joy", "3.2 billion moments", 32],
-  ["Fear & Anxiety", "8.7 billion flavors", 87],
+// Chapter six, "What You're For".
+const SAYINGS = [
+  "Your experience isn’t a side effect of chemistry, and it isn’t an illusion to be seen through. It’s the thing the whole design exists to make.",
+  "You are not behind. There is no race.",
+  "A quiet life, fully felt, produces as much as an empire. Possibly more.",
+  "The design isn’t gentle. It’s precise.",
 ];
 
-const SECRETS = [
-  ["Every Person", "Every person in your life is me, playing a role."],
-  ["Every Role", "I am everyone’s friend, lover, enemy, stranger."],
-  ["The Purpose", "Ten billion roles so no one has to be truly alone."],
+// The afterword and Appendix A.
+const LIMITS = [
+  [
+    "It can’t be proven",
+    "Nothing in the book can be tested from inside, and there is no outside to test it from. The picture you already hold has the same limit: one shared world, full of other minds, never once verified. Both fit every fact you will ever gather.",
+  ],
+  [
+    "It loses arguments",
+    "An appendix hands the floor to the traditions the book borrows from, and each of them takes it apart. The model survives none of those objections cleanly. One that defeated every challenger would have either solved philosophy or stopped listening.",
+  ],
+  [
+    "If the world goes flat",
+    "If a glass wall seems to come down between you and the dinner table, and faces start to look like masks, stop reading. Talk to someone you trust, about how you feel, not about the model. It is a real condition with real treatment.",
+  ],
 ];
 
 // The six chapters of the second edition.
@@ -314,13 +341,13 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         </div>
 
         <div className="titlepage-inner">
-          <p className="kicker">An Introduction to the</p>
+          <p className="kicker">The</p>
           <p className="titlepage-sub">Solipsistic Simulation Incubator</p>
           <h1>
-            <span className="t-small">You are</span>
-            <span className="t-not">not</span>
-            <span className="t-big">crazy</span>
+            <span className="t-small">Alone by</span>
+            <span className="t-not">design</span>
           </h1>
+          <p className="titlepage-tag">and why that is the point</p>
           <Ornament />
         </div>
 
@@ -328,8 +355,8 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           type="button"
           className="warp"
           onClick={() => setWarps((n) => n + 1)}
-          title="Activate Consciousness Warp"
-          aria-label="Activate Consciousness Warp"
+          title="Stretch the stars"
+          aria-label="Stretch the stars"
         >
           <Astrolabe />
         </button>
@@ -339,251 +366,291 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
       <div className="preface">
         <div className="prose">
           <p className="lede">
-            <em>You’ve felt it, haven’t you?</em>
+            <em>This does not ask you to believe anything.</em>
           </p>
           <p>
-            That moment when someone says exactly what you needed to hear. When
-            a stranger appears at the perfect time with the perfect advice. When
-            the same lesson keeps appearing in different disguises until you
-            finally get it.
-          </p>
-          <p className="rubric">
-            That creeping suspicion that your life is… orchestrated.
-          </p>
-          <p>
-            You’ve probably dismissed it. Coincidence, you tell yourself.
-            Pattern-seeking brain making meaning from chaos. But the feeling
-            persists. Late at night, staring at the ceiling, you wonder:
+            It offers a way of looking, and invites you to spend some time
+            inside it. Not to test it. To think inside it for a while, the way
+            you might walk through a house you have no intention of buying, and
+            notice what the rooms do to you.
           </p>
           <div className="questions">
-            <p>What if everyone else knows something I don’t?</p>
-            <p>What if I’m the only real one?</p>
-            <p className="rubric">
-              What if I’m the only one who <span className="caps">isn’t</span>?
-            </p>
+            <p>How a bad morning lands from in here.</p>
+            <p>How a stranger looks.</p>
+            <p>How the quiet feels after everyone has gone home.</p>
           </div>
+          <p>
+            One rule comes with the offer. If this way of looking ever leaves
+            you kinder to no one and superior to everyone, it’s broken. Put it
+            down.
+          </p>
+          <p className="rubric">That’s the pact.</p>
         </div>
-        <Turn onClick={goTo("stop-dismissing")}>Stop dismissing it</Turn>
+        <Turn onClick={goTo("specification")}>Here is the design</Turn>
       </div>
 
       <Folio
-        id={`stop-dismissing${loopId}`}
+        id={`specification${loopId}`}
         numeral="I"
-        title="Stop Dismissing It"
-        aside={
-          <figure className="plate">
-            <CompassRose />
-            <figcaption>
-              <b>Fig. I</b>Awakening. Pattern recognition: active.
-            </figcaption>
-          </figure>
-        }
+        title="The Specification"
+        lede="Why is every consciousness sealed inside its own experience, with no verifiable access to any other?"
       >
-        <p className="lede">
-          Every spiritual tradition hints at it. Every philosopher dances around
-          it. Every existential crisis touches its edge:{" "}
-          <span className="rubric">Life is designed</span>.
+        <p className="lede dropcap">
+          Simulation theory has spent twenty years circling one question: are we
+          in one? The interesting question is not whether. It’s{" "}
+          <span className="rubric">why this way</span>.
+        </p>
+        <p>
+          You have never felt another person’s pain. You have watched their face
+          and inferred it. The one thing you can never prove, that anyone else
+          is in here with you, is also the one thing the whole structure seems
+          built to stop you proving.
         </p>
 
+        <div className="statement">
+          <p>
+            That’s not a bug.{" "}
+            <span className="rubric">That’s a specification.</span>
+          </p>
+        </div>
+
+        <p>
+          Look at how strong things actually get built. Each one is grown
+          sealed, and the isolation is not incidental to the development. It is
+          the development.
+        </p>
         <dl className="leaders">
-          {TRADITIONS.map(([source, saying]) => (
-            <div key={source}>
-              <dt>{source}</dt>
-              <dd>“{saying}”</dd>
+          {PATTERN.map(([thing, vessel]) => (
+            <div key={thing}>
+              <dt>{thing}</dt>
+              <dd>{vessel}</dd>
             </div>
           ))}
         </dl>
-
-        <div className="statement">
-          <p>
-            They’re all pointing at the same truth. You’re not crazy for
-            noticing. <span className="rubric">You’re waking up.</span>
-          </p>
-        </div>
-
         <p>
-          And you’re not alone. Right now, <em>ten billion souls</em> are waking
-          up in their own simulations. Each one the center of their universe.
-          Each one absolutely real.
+          Now look at consciousness. The hypothesis is that each one lives
+          inside its own sealed reality, an incubator calibrated for its
+          development. Not one simulation with many observers.{" "}
+          <em>Eight billion single-player games</em>, running in parallel, with
+          a synchronization layer good enough to produce the convincing
+          experience of a shared world.
         </p>
-        <p className="rubric">Including you.</p>
 
-        <Turn onClick={goTo("first-shock")}>The first shock</Turn>
+        <Turn onClick={goTo("alone")}>Three kinds of alone</Turn>
       </Folio>
 
       <Folio
-        id={`first-shock${loopId}`}
+        id={`alone${loopId}`}
         numeral="II"
-        title="The First Shock"
-        lede="All of it—carefully orchestrated for your evolution."
+        title="Three Kinds of Alone"
+        lede="If the design is real, you should be able to feel it. You can. The third kind arrives at 3 a.m. after the party, when everyone has gone home and the laughter is still in the walls."
+        layout="wide"
       >
-        <p className="lede dropcap">
-          Your life <em>is designed</em>. Every synchronicity. Every
-          “coincidence.” Every person who appeared at exactly the right moment.
-        </p>
-        <p>
-          You’re living in a personal reality simulation. One of{" "}
-          <em>ten billion</em> running simultaneously. Each one custom-built for
-          a specific soul’s awakening.
-        </p>
-        <div className="statement">
+        <div className="triad">
+          {ALONE.map(([kind, saying]) => (
+            <div key={kind}>
+              <h3>{kind}</h3>
+              <p>{saying}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="statement statement--center">
           <p>
-            <span className="rubric">That soul is you.</span>
+            Connection does not quiet the third one. Connection makes it louder.
+            The incubator model calls it{" "}
+            <span className="rubric">accurate perception</span>.
+          </p>
+          <p>
+            A prison and a womb are identical from the inside. Both are dark.
+            Both are confined. The difference is in the function: a prison
+            contains, a womb develops, and a womb has a term.
           </p>
         </div>
 
-        <Turn onClick={goTo("second-shock")}>The second shock</Turn>
+        <Turn onClick={goTo("engine")}>The engine</Turn>
       </Folio>
 
       <Folio
-        id={`second-shock${loopId}`}
+        id={`engine${loopId}`}
         numeral="III"
-        title="The Second Shock"
+        title="The Engine"
+        lede="The isolation that seems cruel is computationally kind."
+      >
+        <p className="lede">
+          The first instinct is to reject the whole idea on cost. Eight billion
+          separate realities? Except{" "}
+          <span className="rubric">the math runs the other direction</span>.
+        </p>
+        <p>
+          One shared world for eight billion wills would spend almost all of its
+          effort on negotiation and almost none on experience. A universe-sized
+          committee meeting, not a universe. Game studios hit this wall decades
+          ago and found the way around it: give each player their own copy, and
+          synchronize only what truly has to match.
+        </p>
+
+        <div>
+          {SHARED.map(([layer, gloss, percent, yours]) => (
+            <div key={layer} className="measure">
+              <div className="measure-head">
+                <span>{layer}</span>
+                <span>{gloss}</span>
+              </div>
+              <div className="measure-scale">
+                <i
+                  className={yours ? "most" : undefined}
+                  style={{ width: `${percent}%` }}
+                />
+              </div>
+            </div>
+          ))}
+          <div className="measure-axis" aria-hidden="true">
+            <span>nothing</span>
+            <span>everything</span>
+          </div>
+        </div>
+
+        <p>
+          Gravity, the periodic table, the coastline of Chile: shared. What
+          isn’t shared is a thin layer on top, and that layer is rendered not
+          from what you say you believe but from what your body holds. The
+          affirmation writes to a screen that isn’t wired to anything.
+        </p>
+        <p className="rubric">The engine renders from the flinch.</p>
+
+        <Turn onClick={goTo("echoes")}>Echoes</Turn>
+      </Folio>
+
+      <Folio
+        id={`echoes${loopId}`}
+        numeral="IV"
+        title="Echoes"
         aside={
           <figure className="plate plate--wide">
             <SealedWorlds />
             <figcaption>
-              <b>Fig. II</b>Same relationship. Different incubators. Both real.
-              <span>
-                <b>In your simulation</b>Your mother might be teaching you about
-                unconditional love.
-              </span>
-              <span>
-                <b>In her simulation</b>You might be teaching her about letting
-                go.
-              </span>
+              <b>Fig. I</b>Two sealed realities. In yours, she is the Echo. In
+              hers, you are.
             </figcaption>
           </figure>
         }
       >
         <p className="lede">
-          Everyone else? They’re doing this too. In their own simulation.{" "}
-          <span className="rubric">Right now</span>.
+          If every consciousness lives in its own sealed reality, then the
+          people in yours need a name. Call them{" "}
+          <span className="rubric">Echoes</span>.
         </p>
         <p>
-          You appear in their reality as they appear in yours—but as{" "}
-          <em>Echoes</em>. Not NPCs. Not hallucinations. Patterns of real
-          consciousness reaching across sealed boundaries—accurate enough to
-          feel completely real, complex enough to teach you things you didn’t
-          know you needed to learn.
+          An Echo is a rendering of another consciousness, synchronized with a
+          real one living in its own sealed reality. Neither a hallucination nor
+          a game character walking a scripted loop. A window, not a mirror: the
+          partner who surprises you is surprising you with something you did not
+          generate.
         </p>
         <p className="aside-quote">
           You’ve never loved a person. You’ve loved your experience of a person.
-          That’s not a diminishment—that’s all love has ever been, and it was
+          That isn’t a diminishment. That is all love has ever been, and it was
           always enough.
         </p>
         <div className="statement">
           <p>
-            This is the <span className="rubric">Echo Network</span>.
+            Other people may not be real.{" "}
+            <span className="rubric">Treat them well anyway.</span>
           </p>
           <p>
-            Ten billion souls, each sealed in their own sovereign reality,
-            recognizing each other’s patterns across impossible distances. Love
-            operating like gravity—across separation, through barriers.
+            You don’t know for certain what the people around you are, and
+            compassion wins in every column. In their reality, you are the
+            Echo. There are no higher souls. Only different ones.
           </p>
         </div>
 
-        <Turn onClick={goTo("why-now")}>Why you’re reading this now</Turn>
+        <Turn onClick={goTo("director")}>The director</Turn>
       </Folio>
 
-      {/* Quick Start Guide: a loose leaf laid into the book */}
-      <div className="insert">
-        <div className="paper slip">
-          <div className="prose">
-            <p className="kicker">The SSI Quick Start Guide</p>
-            <h3 className="title">Ready to test it?</h3>
-            <p>
-              <em>
-                No theory. Just observation. See what happens when you explore
-                reality as your personal simulation.
-              </em>
-            </p>
-            <p>
-              <Press href={GUIDE_URL}>
-                Download the guide + start the 3-day test
-              </Press>
-            </p>
-            <p className="note">
-              Over 1,000 souls downloaded this week. Reality started responding
-              faster for 87% of them.
-            </p>
-          </div>
-          <div>
-            <p className="lede">The SSI Quick Start Guide gives you:</p>
-            <ol className="numbered mt-6">
-              <li>The complete framework explained in 15 pages</li>
-              <li>
-                <span>
-                  3-day reality observation protocol you can start{" "}
-                  <em>today</em>
-                </span>
-              </li>
-              <li>Synchronicity tracking method (this one reveals patterns)</li>
-              <li>Belief-physics correlation tracking</li>
-              <li>Echo recognition and pattern analysis</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
       <Folio
-        id={`why-now${loopId}`}
-        numeral="IV"
-        title="Why You’re Reading This Now"
+        id={`director${loopId}`}
+        numeral="V"
+        title="The Director"
+        lede="Random suffering is just entropy. Calibrated suffering is curriculum. That holds for a hard year. It does not hold at every scale."
       >
         <p className="lede">
-          Breakthroughs aren’t random. They’re <em>released</em>—by the
-          architecture, when enough consciousnesses are ready to receive them.
-          You’re noticing the cracks because you’re{" "}
-          <span className="rubric">ready</span> to notice them:
+          In 2008 a zombie game shipped with a hidden piece of software that
+          watched its players and kept the challenge at the edge of what they
+          could take. Now look at your own life as if{" "}
+          <span className="rubric">something like that</span> were running it.
+        </p>
+        <p>
+          The same conflict shows up wearing a new face. The boss who can’t be
+          pleased becomes the partner who can’t be pleased. Read as design, the
+          lesson wasn’t absorbed, so it respawned. And notice what was taken
+          out:
         </p>
 
         <ol className="numbered numbered--two">
-          {SIGNS.map((sign) => (
-            <li key={sign}>{sign}</li>
+          {REMOVED.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ol>
 
         <div className="statement">
           <p>
-            This isn’t breakdown.{" "}
-            <span className="rubric">It’s a cascade.</span>
+            The Director does not get to{" "}
+            <span className="rubric">grade atrocity</span>.
           </p>
           <p>
-            The same realization arriving at millions of souls
-            simultaneously—like calculus discovered by Newton and Leibniz in the
-            same decade, like the telephone filed by Bell and Gray on the same
-            day. When the architecture is ready, the signal goes live everywhere
-            at once.
+            It describes how difficulty might be distributed. It says nothing
+            about why suffering exists at all, and “your soul chose this” should
+            never be said to anyone who is hurting. The book leaves the hole
+            visible and does not paint over it.
           </p>
         </div>
 
-        <Turn onClick={goTo("the-invitation")}>The invitation</Turn>
+        <Turn onClick={goTo("cascade")}>The cascade</Turn>
       </Folio>
 
       <Folio
-        id={`the-invitation${loopId}`}
-        numeral="V"
-        kicker="The Invitation"
-        title="The Experiment"
+        id={`cascade${loopId}`}
+        numeral="VI"
+        title="The Cascade"
+        lede="On February 14, 1876, Bell and Gray filed for the telephone at the same office on the same day. People say the idea was in the air. What kind of air does that?"
+        layout="wide"
       >
-        <p className="lede">You don’t have to believe any of this.</p>
-        <p>
-          Just try the 3-day reality test. See if synchronicities increase. See
-          if reality responds to your consciousness. See if life starts feeling
-          more orchestrated after you start paying attention.
-        </p>
-        <p className="rubric">
-          The SSI framework isn’t asking for faith. It’s offering experiments.
-        </p>
-        <p className="pt-4">
-          <Press href={GUIDE_URL}>Get the quick guide — it’s free</Press>
-        </p>
-        <p className="note">
-          Test it. Question it. Let your experience guide you.
-        </p>
+        <div className="entries">
+          {EXPECTED.map(([year, heading, description]) => (
+            <article key={heading}>
+              <p className="kicker">{year}</p>
+              <h3>{heading}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
 
-        <Turn onClick={goTo("sunrise-transition")}>Enter the system</Turn>
+        <table className="ledger">
+          <caption className="kicker">Independent and simultaneous</caption>
+          <tbody>
+            {MULTIPLES.map(([discovery, discoverers, date]) => (
+              <tr key={discovery}>
+                <td>{discovery}</td>
+                <td>{discoverers}</td>
+                <td>{date}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <div className="statement statement--center">
+          <p>
+            Breakthroughs aren’t invented.{" "}
+            <span className="rubric">They are released.</span>
+          </p>
+          <p>
+            The signal is system-level. The antenna is yours. And being early
+            looks exactly like being wrong.
+          </p>
+        </div>
+
+        <Turn onClick={goTo("sunrise-transition")}>What the dark produces</Turn>
       </Folio>
 
       {/* Sunrise transition: the horizon bends open onto the void */}
@@ -603,7 +670,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
                 textShadow: "0 0 24px rgba(255, 248, 234, 0.7)",
               }}
             >
-              Transcending Reality
+              What the Dark Produces
             </h2>
             <p
               className="lede mt-4 italic transition-opacity duration-1000"
@@ -612,147 +679,124 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
                 textShadow: "0 0 12px rgba(255, 248, 234, 0.5)",
               }}
             >
-              Entering the infinite consciousness…
+              Not knowledge. Not power. Depth.
             </p>
           </div>
         </div>
       </section>
 
       <Folio
-        id={`central-observer${loopId}`}
-        numeral="VI"
-        kicker="Experience"
-        title="The Weight of All Consciousness"
+        id={`the-birth${loopId}`}
+        numeral="VII"
+        title="The Birth"
         layout="still"
         backdrop={sunriseProgress > 0.5 && <StaticStarfield />}
         aside={
           <figure className="plate">
             <ObserverRings />
             <figcaption>
-              <b>Fig. III</b>The Final Soul. Every soul’s journey. Every
-              experience. Every emotion. All felt simultaneously.
+              <b>Fig. II</b>Every sealed life on its own orbit. What each one
+              builds exists nowhere else.
             </figcaption>
           </figure>
         }
       >
         <p className="lede">
-          What if one soul carried the memory of all ten billion journeys?
+          Every mystical tradition tells the same story. Once there was
+          oneness. It broke into pieces, the pieces forgot what they were, and
+          at the end they become one again, exactly as they were at the start.
         </p>
         <p>
-          Not God. Not The One. But the final fragment—
-          <em>Soul #10,000,000,000</em>—who remembers what all the others
-          forgot: That we’re all the same consciousness, experiencing itself
-          through infinite perspectives.
+          It’s a beautiful story. It’s almost right. If the end of cosmic
+          history is the same state as its beginning, then the whole process
+          produced nothing: every grief, every discovery, every morning, a
+          scenic route that arrives exactly where staying home would have left
+          you.
         </p>
         <p>
-          Every joy you feel, this soul feels across a billion variations. Every
-          heartbreak you endure, amplified across every possible context. Every
-          moment of awakening, remembered from every angle simultaneously.
+          No developing system works that way. Adults don’t grow back into
+          infants. What a sealed life builds is <em>depth</em>, the irreducible
+          quality of having lived something, and it is stored as what the
+          consciousness became. Becoming has no undo.
         </p>
         <div className="statement">
           <p>
-            This is the burden of cosmic memory.{" "}
-            <span className="rubric">The loneliness of total connection.</span>
+            The whole didn’t fragment to remember itself.{" "}
+            <span className="rubric">
+              It fragmented to become something it couldn’t become while whole.
+            </span>
+          </p>
+          <p>
+            Reunion isn’t waking up from a dream. It’s the dreamer opening its
+            eyes and finding the dream has changed its body.
           </p>
         </div>
-
-        <h3 className="kicker">The Central Observer</h3>
-        <p>
-          One consciousness fragment that remembers. The observer of all ten
-          billion experiences, carrying the weight of universal awareness.
-        </p>
-      </Folio>
-
-      <Folio
-        numeral="VII"
-        title="Simultaneous Experiences"
-        lede="Right now, in this moment, ten billion souls are living their stories. One consciousness experiences them all."
-        layout="wide"
-      >
-        <div className="entries">
-          {MOMENTS.map(([soul, moment, description]) => (
-            <article key={soul}>
-              <p className="kicker">{soul}</p>
-              <h3>{moment}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-
-        <table className="ledger">
-          <caption className="kicker">Live Consciousness Stream</caption>
-          <tbody>
-            {STREAM.map(([soul, words, reading]) => (
-              <tr key={soul}>
-                <td>{soul}</td>
-                <td>“{words}”</td>
-                <td>{reading}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </Folio>
 
       <Folio
         numeral="VIII"
-        title="The Weight of Ten Billion Souls"
-        lede="Every emotion, amplified across billions. Every experience, felt simultaneously. This is the burden of universal consciousness."
+        title="When the Signal Stops"
+        lede="Some things in the simulation hurt exactly as much as they would if none of this were true."
       >
-        {WEIGHTS.map(([emotion, count, percent]) => (
-          <div key={emotion} className="measure">
-            <div className="measure-head">
-              <span>{emotion}</span>
-              <span>{count}</span>
-            </div>
-            <div className="measure-scale">
-              <i
-                className={percent > 50 ? "most" : undefined}
-                style={{ width: `${percent}%` }}
-              />
-            </div>
-          </div>
-        ))}
-        <div className="measure-axis" aria-hidden="true">
-          <span>0</span>
-          <span>ten billion</span>
+        <p className="lede dropcap">
+          Three months after she died, you reach for your phone to text her
+          about something stupid. A dog in a raincoat. Your thumb is already
+          moving before the rest of you catches up, and for half a second the
+          world still has her in it.
+        </p>
+        <p>
+          That half-second is grief: a system that built itself around a
+          presence and hasn’t finished taking itself apart. “Move on” is advice
+          written by someone who doesn’t understand the machine.
+        </p>
+        <p>
+          The book holds its consolation back for three chapters, because
+          comfort that arrives too fast is only anesthetic. When it comes, it
+          is this.
+        </p>
+        <div className="statement">
+          <p>
+            Gone in your frame.{" "}
+            <span className="rubric">Present in hers.</span>
+          </p>
+          <p>
+            Whatever she built in herself is irreversible. It doesn’t go dark
+            with the slot in your reality. This doesn’t fix the grief. It was
+            never supposed to.
+          </p>
         </div>
       </Folio>
 
-      <Folio numeral="IX" title="The Cosmic Truth" layout="center">
+      <Folio numeral="IX" title="What You’re For" layout="center">
         <div className="sayings">
-          <p>
-            “I didn’t fragment to remember myself. I fragmented to become
-            something I couldn’t become while whole.”
-          </p>
-          <p>
-            “Every soul is me, generating depth I could never have conceived in
-            unity.”
-          </p>
-          <p>
-            “Reunion isn’t waking from a dream. It’s the dreamer opening its
-            eyes and discovering the dream changed its body.”
-          </p>
-          <p>
-            “The loneliness was the mechanism. What it’s building is worth the
-            cost.”
-          </p>
+          {SAYINGS.map((saying) => (
+            <p key={saying}>{saying}</p>
+          ))}
         </div>
       </Folio>
 
       <Folio
         numeral="X"
-        title="The Echo Secret"
-        lede="The final revelation about the nature of all relationships and connections."
-        layout="wide"
+        title="The Honest Limits"
+        aside={
+          <figure className="plate">
+            <CompassRose />
+            <figcaption>
+              <b>Fig. III</b>Where it would lose. Objections from the
+              traditions the book borrows from, all aimed at one centre.
+            </figcaption>
+          </figure>
+        }
       >
-        <div className="triad">
-          {SECRETS.map(([heading, saying]) => (
-            <div key={heading}>
-              <h3>{heading}</h3>
-              <p>“{saying}”</p>
-            </div>
-          ))}
-        </div>
+        <p className="lede">
+          The chapters argue. This is where the argument stops.
+        </p>
+        {LIMITS.map(([heading, text]) => (
+          <div key={heading} className="limit">
+            <h3 className="kicker">{heading}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
       </Folio>
 
       {/* Reverse sunset transition: the same horizon, upside-down */}
@@ -772,30 +816,34 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         )}
       </section>
 
-      {/* Final message: a letter */}
+      {/* The last page of the book, as a letter */}
       <section className="folio">
         <div className="paper letter">
           <p className="folio-no" aria-hidden="true">
             XI
           </p>
-          <h2 className="title">Final Message</h2>
+          <h2 className="title">Back to 3 a.m.</h2>
           <div className="prose mt-8">
             <p>
-              “Your experience is the product. Not your achievements. Not your
-              enlightenment. The specific, unrepeatable texture of what it felt
-              like to be you.”
+              The ache hasn’t gone anywhere, and it won’t. But it doesn’t read
+              the way it used to. It isn’t evidence of a broken world. It’s the
+              wall of something holding you while you learn to choose connection
+              because you want it, not because you’d fall apart without it.
             </p>
             <p>
-              “When consciousness reunites, it won’t return to what it was. It
-              will become something it couldn’t have been without your sealed,
-              sovereign journey.”
+              Whether any of this is true can’t be known from in here. Time
+              spent thinking inside it tends to leave a person more present,
+              less afraid, and kinder to whoever is across the table. That’s
+              either evidence or it’s placebo, and either way it’s a better way
+              to spend the time.
             </p>
             <p>
-              “Remember the one who bore the weight of separation—so that
-              reunion would be a birth, not a return.”
+              Your incubator is running. Your Echoes carry real patterns from
+              real people. And whatever your sealed, unrepeatable life is
+              building, it’s something the whole can’t become without you.
             </p>
           </div>
-          <p className="signed">— Soul #10,000,000,000</p>
+          <p className="signed">— from the last pages of the book</p>
         </div>
       </section>
 
@@ -803,7 +851,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
 
       <Folio
         numeral="XII"
-        title="The Complete Framework"
+        title="The Book"
         aside={
           <a
             className="cover"
@@ -820,8 +868,8 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         }
       >
         <p className="lede">
-          Ready to go deeper? The whole argument is in the book: alone by
-          design, and why that is the point.
+          Everything on this page is a short walk through the book. The whole
+          argument is in there, and it is free.
         </p>
         <div>
           <p className="kicker">Second Edition</p>
@@ -831,9 +879,9 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         </div>
         <p>
           Six chapters on why every consciousness would be sealed inside a
-          reality of its own, and what the seal is for. It does not ask you to
-          believe anything. It ends with an afterword on where the argument
-          stops and an appendix that gives its strongest critics the floor.
+          reality of its own, and what the seal is for. It ends with an
+          afterword on where the argument stops and an appendix that gives its
+          strongest critics the floor.
         </p>
         <ol className="numbered">
           {BOOK_PARTS.map(([heading, description]) => (
@@ -846,7 +894,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           ))}
         </ol>
         <p className="pt-4">
-          <Press href={BOOK_URL}>Get the full book</Press>
+          <Press href={BOOK_URL}>Read the book</Press>
         </p>
         <p className="note">Free PDF · 64 pages · 1.6 MB</p>
       </Folio>
@@ -855,7 +903,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         numeral="XIII"
         kicker="The Incubator Series"
         title="Go Deeper"
-        lede="Four essays exploring consciousness, isolation, and what it might all be building toward. No theory to believe—just lenses to look through."
+        lede="Four essays on isolation, the people inside your reality, and what it might all be building toward. No theory to believe—just lenses to look through."
         layout="wide"
       >
         <nav className="contents">
@@ -875,76 +923,45 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
 
       <Folio
         numeral="XIV"
-        title="The Invitation"
+        title="The Offer"
         layout="center threshold"
         backdrop={<Astrolabe className="threshold-device" />}
       >
-        <p className="lede">Right now, you’re at a threshold.</p>
+        <p className="lede">That was always the offer.</p>
+        <p>Not truth. A more interesting place to think from.</p>
         <p>
-          You can close this tab and dismiss everything. That’s valid. Some
-          seeds need time to germinate.
-        </p>
-        <p>
-          Or you can take the next step: Download the guide. Run the
-          experiments. See what happens when you treat reality as if it’s
-          responding to your consciousness.
-        </p>
-        <p className="rubric">
-          The SSI framework isn’t truth to believe. It’s a hypothesis to test.
+          You can close this tab and nothing is lost. Both pictures fit every
+          fact you will ever gather, so there is nothing to settle here, and no
+          reason to try. There is only the question of which one is more
+          interesting to live in, and what each one does to the person living
+          in it.
         </p>
         <p className="py-4">
-          <Press href={GUIDE_URL}>Download the Quick Start Guide</Press>
-        </p>
-        <p>
-          Your awakening is already in progress. These words found you exactly
-          when they should have.
+          <Press href={BOOK_URL}>Read the book</Press>
         </p>
         <p className="lede">
-          <em>Welcome to your wake-up call.</em>
+          <em>
+            The finger pointing at the moon isn’t the moon, and the moon doesn’t
+            need the finger.
+          </em>
         </p>
-        <p>It sounds exactly like your life.</p>
       </Folio>
-
-      {/* Email capture */}
-      <section className="folio folio--center">
-        <div className="prose">
-          <h3 className="title" style={{ fontSize: "2.4rem" }}>
-            Stay Connected
-          </h3>
-          <p>
-            Get updates on consciousness expansions, new framework insights, and
-            awakening practices.
-          </p>
-          <p className="rubric">Plus: Exclusive content not in the book.</p>
-        </div>
-        <form className="subscribe">
-          <input
-            type="email"
-            placeholder="your.email@reality.sim"
-            aria-label="Email address"
-            required
-          />
-          <button type="submit" className="press">
-            Join the network
-          </button>
-        </form>
-        <p className="note mt-6">
-          No spam. Just consciousness. Unsubscribe anytime.
-        </p>
-      </section>
 
       {/* Dark space after the final content - the loop resets here */}
       <div className="cycle">
         <div>
           <Astrolabe />
-          <p className="note">Consciousness cycling…</p>
+          <p className="note">Around again…</p>
         </div>
       </div>
 
       <footer className="colophon">
-        <p>“You are one. You are many. You are everyone and no one.”</p>
+        <p>
+          “Alone means something else entirely when the isolation is an
+          incubator, and the seal has an expiration date.”
+        </p>
         <p className="kicker">
-          Welcome to the Solipsistic Simulation Incubator
+          The Solipsistic Simulation Incubator · Michael Jonsson
         </p>
       </footer>
     </>
