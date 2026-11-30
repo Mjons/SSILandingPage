@@ -1,214 +1,1184 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* Two inks on a night ground: vellum for text, vermilion for the rubrics.
+   Gilt is reserved for engraved line-work and small-cap labels. */
+@theme {
+  --color-ground: #0c0b09;
+  --color-vellum: #e9e0cd;
+  --color-dim: #b3aa94;
+  --color-faint: #7f7766;
+  --color-rubric: #e4492e;
+  --color-gilt: #b99a5b;
+  --color-paper: #e3d8bf;
+  --color-ink: #1c1812;
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "IM Fell French Canon", "IM Fell English", Georgia, serif;
+  --font-text: "IM Fell English", Georgia, "Times New Roman", serif;
+  --font-caps: "IM Fell English SC", "IM Fell English", Georgia, serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.05 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.1 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.1 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.7 0.2 240);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.2 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.15 0 0);
-  --muted-foreground: oklch(0.6 0 0);
-  --accent: oklch(0.2 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.6 0.25 25);
-  --border: oklch(0.2 0 0);
-  --input: oklch(0.2 0 0);
-  --ring: oklch(0.7 0.2 240);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.1 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.7 0.2 240);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.2 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.2 0 0);
-  --sidebar-ring: oklch(0.7 0.2 240);
+  --rule: rgb(233 224 205 / 0.16);
+  --rule-gilt: rgb(185 154 91 / 0.55);
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-ground);
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family:
-      "Inter",
-      -apple-system,
-      BlinkMacSystemFont,
-      "Segoe UI",
-      "Roboto",
-      sans-serif;
+    background: var(--color-ground);
+    color: var(--color-vellum);
+    font-family: var(--font-text);
+    font-size: 1.3125rem;
+    line-height: 1.58;
+    /* The Fell types have one weight; never fake a bold. */
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent;
-  }
-
-  .glow {
-    text-shadow: 0 0 20px currentColor;
+  /* Press grain over the whole page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background-image: var(--grain-light);
+    opacity: 0.07;
   }
 
-  .parallax {
-    transform: translateZ(0);
-    will-change: transform;
-  }
-}
-
-/* Custom animations */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+  ::selection {
+    background: var(--color-rubric);
+    color: var(--color-ground);
   }
 
-  50% {
-    transform: translateY(-10px);
+  :focus-visible {
+    outline: 1px solid var(--color-rubric);
+    outline-offset: 4px;
   }
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+/* ── Type ─────────────────────────────────────────────────────────────── */
+
+.caps {
+  font-family: var(--font-caps);
+  letter-spacing: 0.14em;
+}
+
+.kicker {
+  font-family: var(--font-caps);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  color: var(--color-gilt);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.title em,
+.rubric {
+  color: var(--color-rubric);
+}
+
+.lede {
+  font-size: clamp(1.4rem, 2.1vw, 1.75rem);
+  line-height: 1.4;
+  color: var(--color-vellum);
+  text-wrap: pretty;
+}
+
+.prose > * + * {
+  margin-top: 1.4rem;
+}
+
+.prose p {
+  max-width: 38rem;
+  color: var(--color-dim);
+  text-wrap: pretty;
+}
+
+.prose p.lede,
+.prose em,
+.prose strong {
+  color: var(--color-vellum);
+}
+
+.prose p.rubric {
+  color: var(--color-rubric);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.35;
+}
+
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 4.6em;
+  line-height: 0.78;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--color-rubric);
+}
+
+.note {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-faint);
+}
+
+/* A line set apart between double rules. */
+.statement {
+  margin-block: 3rem;
+  padding-block: 1.9rem;
+  border-block: 3px double var(--rule-gilt);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--color-vellum);
+  text-wrap: balance;
+}
+
+.statement p {
+  max-width: none;
+  color: inherit;
+}
+
+.statement p + p {
+  margin-top: 0.9rem;
+  font-family: var(--font-text);
+  font-style: normal;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--color-dim);
+}
+
+.aside-quote {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--color-rubric);
+  font-style: italic;
+}
+
+/* Hairline with a lozenge at its centre. */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--color-gilt);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: min(22vw, 9rem);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.ornament i {
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: var(--color-rubric);
+}
+
+/* ── Title page ───────────────────────────────────────────────────────── */
+
+.titlepage {
+  position: relative;
+  height: 100svh;
+  min-height: 38rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.titlepage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 62% 56% at 50% 50%,
+      rgb(12 11 9 / 0.6),
+      transparent 72%
+    ),
+    linear-gradient(to bottom, transparent 78%, var(--color-ground));
+}
+
+.titlepage-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.titlepage h1 {
+  margin-block: 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, min(21vw, 23vh), 12.5rem);
+  line-height: 0.86;
+}
+
+.titlepage h1 span {
+  display: block;
+}
+
+.t-small {
+  font-size: 0.4em;
+  line-height: 1.5;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.t-not {
+  font-style: italic;
+  font-size: 1.08em;
+  line-height: 0.74;
+  color: var(--color-rubric);
+}
+
+.t-big {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.titlepage-sub {
+  font-family: var(--font-caps);
+  margin-top: 0.4rem;
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  letter-spacing: 0.22em;
+  color: var(--color-vellum);
+}
+
+.titlepage .kicker {
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+}
+
+.running-head {
+  position: absolute;
+  top: 1.5rem;
+  inset-inline: 1.75rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-caps);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--color-faint);
+}
+
+.warp {
+  position: absolute;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 3;
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--color-gilt);
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    scale 0.3s;
+}
+
+.warp:hover {
+  color: var(--color-rubric);
+  scale: 1.1;
+}
+
+.warp svg {
+  animation: turn 60s linear infinite;
+}
+
+.warp-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: #fff8ea;
+  animation: warp-flash 0.7s ease-out forwards;
+}
+
+.preface {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem clamp(4rem, 7vw, 6rem);
+  text-align: center;
+}
+
+.preface .prose p {
+  margin-inline: auto;
+}
+
+.questions {
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--color-vellum);
+}
+
+/* ── Folio: a numbered section. Title hangs left, text runs right. ────── */
+
+.folio {
+  position: relative;
+  padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+}
+
+.folio + .folio::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(72rem, calc(100% - 3rem));
+  height: 1px;
+  translate: -50% 0;
+  background: var(--rule);
+}
+
+.folio-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 3rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.folio-no {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-rubric);
+}
+
+.folio-no::after {
+  content: "";
+  width: 4rem;
+  height: 1px;
+  background: var(--color-gilt);
+  opacity: 0.6;
+}
+
+.folio-head .kicker {
+  margin-bottom: 0.6rem;
+}
+
+.folio-head + .lede {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .folio-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 5rem;
+    align-items: start;
   }
 
-  50% {
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  .folio--wide .folio-grid,
+  .folio--center .folio-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+
+  .folio--wide .folio-side {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 5rem;
+    align-items: end;
   }
 }
 
-/* COSMIC PORTAL ANIMATIONS - Perfect for WebM conversion! */
-@keyframes cosmicRotate {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
+@media (min-width: 64rem) and (min-height: 46rem) {
+  .folio:not(.folio--wide, .folio--center, .folio--still) .folio-side {
+    position: sticky;
+    top: 4rem;
   }
 }
 
-@keyframes cosmicPulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.4;
+.folio--center {
+  text-align: center;
+}
+
+.folio--center .folio-no {
+  justify-content: center;
+}
+
+.folio--center .folio-no::before {
+  content: "";
+  width: 4rem;
+  height: 1px;
+  background: var(--color-gilt);
+  opacity: 0.6;
+}
+
+.folio--center .prose p {
+  margin-inline: auto;
+}
+
+/* ── Controls ─────────────────────────────────────────────────────────── */
+
+/* The one thing that looks like a button: a letterpress label. */
+.press {
+  display: inline-block;
+  padding: 1.1rem 2.2rem;
+  background: #c23c22;
+  color: #fff4e2;
+  font-family: var(--font-caps);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: lowercase;
+  outline: 1px solid rgb(255 244 226 / 0.45);
+  outline-offset: -6px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    translate 0.2s;
+}
+
+.press:hover {
+  background: var(--color-rubric);
+  translate: 0 -2px;
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--color-vellum);
+  outline-offset: 3px;
+}
+
+/* Turning the page: quiet, never mistaken for the press label. */
+.turn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 3.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-faint);
+  font-family: var(--font-caps);
+  font-size: 1.1rem;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+  color: var(--color-dim);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.turn:hover {
+  color: var(--color-vellum);
+  border-color: var(--color-rubric);
+}
+
+.turn svg {
+  width: 0.6em;
+  height: 0.85em;
+  fill: none;
+  stroke: var(--color-rubric);
+  stroke-width: 1.25;
+  translate: 0 0.1em;
+}
+
+/* ── Plates (engraved figures) ────────────────────────────────────────── */
+
+.plate {
+  margin-top: 2.5rem;
+}
+
+.engraving {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  color: var(--color-gilt);
+}
+
+.engraving * {
+  vector-effect: non-scaling-stroke;
+}
+
+.engraving text {
+  fill: var(--color-dim);
+  stroke: none;
+  font-family: var(--font-caps);
+  letter-spacing: 0.14em;
+}
+
+.engraving .mark {
+  fill: var(--color-rubric);
+  stroke: none;
+}
+
+.plate .engraving {
+  max-width: 21rem;
+}
+
+.plate--wide .engraving {
+  max-width: none;
+}
+
+.plate figcaption {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-dim);
+}
+
+.plate figcaption b {
+  margin-right: 0.5em;
+  font-family: var(--font-caps);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--color-gilt);
+}
+
+.plate figcaption span {
+  display: block;
+  margin-top: 0.6rem;
+}
+
+/* ── Lists and tables ─────────────────────────────────────────────────── */
+
+.leaders > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.leaders > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.leaders dt {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-caps);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.leaders dt::after {
+  content: "";
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--color-faint);
+  translate: 0 -0.28em;
+}
+
+.leaders dd {
+  font-style: italic;
+  text-align: right;
+  color: var(--color-dim);
+}
+
+.numbered {
+  counter-reset: item;
+}
+
+.numbered li {
+  counter-increment: item;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.numbered li::before {
+  content: counter(item, lower-roman) ".";
+  font-style: italic;
+  color: var(--color-rubric);
+}
+
+@media (min-width: 48rem) {
+  .numbered--two {
+    columns: 2;
+    column-gap: 3rem;
   }
 
-  100% {
-    transform: scale(1.1);
-    opacity: 0.8;
+  .numbered--two li {
+    break-inside: avoid;
   }
 }
 
-@keyframes cosmicBreath {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.2;
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.entries article {
+  padding-top: 1rem;
+  border-top: 3px double var(--rule-gilt);
+}
+
+.entries h3 {
+  margin-block: 0.35rem 0.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.entries p:last-child {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
+
+.ledger {
+  width: 100%;
+  margin-top: 5rem;
+  border-collapse: collapse;
+}
+
+.ledger caption {
+  padding-bottom: 1rem;
+  text-align: left;
+}
+
+.ledger td {
+  padding: 0.7rem 1.5rem 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+
+.ledger td:first-child,
+.ledger td:last-child {
+  font-family: var(--font-caps);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--color-dim);
+}
+
+.ledger td:nth-child(2) {
+  width: 100%;
+  font-style: italic;
+}
+
+.ledger td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.ledger tr:last-child td {
+  border-bottom: 1px solid var(--rule);
+  color: var(--color-rubric);
+}
+
+@media (max-width: 40rem) {
+  .ledger tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--rule);
   }
 
-  100% {
-    transform: scale(1.2);
-    opacity: 0.6;
+  .ledger td {
+    padding: 0;
+    border: 0;
+  }
+
+  .ledger tr:last-child td {
+    border: 0;
+  }
+
+  .ledger td:nth-child(2) {
+    grid-column: 1 / -1;
+    order: 3;
   }
 }
 
-@keyframes cosmicStream {
-  0% {
+/* A ruled scale from nought to ten billion. */
+.measure + .measure {
+  margin-top: 2.25rem;
+}
+
+.measure-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.measure-head span:first-child {
+  font-size: 1.4rem;
+}
+
+.measure-head span:last-child {
+  font-family: var(--font-caps);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: var(--color-dim);
+}
+
+.measure-scale {
+  position: relative;
+  height: 12px;
+  margin-top: 0.6rem;
+  border-inline: 1px solid var(--color-faint);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(10% - 1px),
+    var(--color-faint) calc(10% - 1px),
+    var(--color-faint) 10%
+  );
+}
+
+.measure-scale i {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  height: 4px;
+  background: var(--color-vellum);
+}
+
+.measure-scale i.most {
+  background: var(--color-rubric);
+}
+
+.measure-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-family: var(--font-caps);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--color-faint);
+}
+
+.sayings {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.sayings p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.sayings p + p::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 2.25rem auto;
+  rotate: 45deg;
+  background: var(--color-rubric);
+}
+
+.sayings p:last-child {
+  color: var(--color-dim);
+}
+
+.triad {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .triad {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+.triad > div {
+  padding-top: 1.25rem;
+  border-top: 3px double var(--rule-gilt);
+}
+
+.triad h3 {
+  margin-bottom: 0.8rem;
+  font-family: var(--font-caps);
+  font-size: 1.15rem;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: var(--color-gilt);
+}
+
+.triad p {
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
+
+.contents a {
+  display: grid;
+  gap: 0.3rem 2rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.contents a:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .contents a {
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+}
+
+.contents h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  transition: color 0.2s;
+}
+
+.contents a:hover h3 {
+  color: var(--color-rubric);
+}
+
+.contents h3 + p {
+  font-style: italic;
+  color: var(--color-dim);
+}
+
+.contents h3 + p + p {
+  max-width: 36rem;
+  margin-top: 0.6rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
+
+.contents .kicker:last-child {
+  color: var(--color-faint);
+  white-space: nowrap;
+}
+
+/* ── Paper: loose leaves laid into the book ───────────────────────────── */
+
+.paper {
+  position: relative;
+  background-color: var(--color-paper);
+  background-image:
+    var(--grain-dark),
+    radial-gradient(
+      ellipse at 25% 15%,
+      rgb(255 255 255 / 0.3),
+      transparent 60%
+    );
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 0 6rem rgb(120 90 40 / 0.18),
+    0 2.5rem 5rem -1.25rem rgb(0 0 0 / 0.85);
+}
+
+.paper .lede,
+.paper .prose em {
+  color: var(--color-ink);
+}
+
+.paper .prose p,
+.paper .note {
+  color: #4a4234;
+}
+
+.paper .kicker {
+  color: #86652a;
+}
+
+.paper .rubric,
+.paper .folio-no,
+.paper .title em {
+  color: #b3321b;
+}
+
+.paper .numbered li {
+  border-color: rgb(28 24 18 / 0.18);
+}
+
+.paper .numbered li::before {
+  color: #b3321b;
+}
+
+.insert {
+  padding: 1rem 1.5rem clamp(4rem, 8vw, 7rem);
+}
+
+.slip {
+  display: grid;
+  gap: 3rem;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  rotate: -0.5deg;
+}
+
+@media (min-width: 56rem) {
+  .slip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 4.5rem;
+    align-items: center;
+  }
+}
+
+.letter {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5rem);
+  rotate: 0.4deg;
+}
+
+.letter .prose p {
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.letter .signed {
+  margin-top: 3rem;
+  text-align: right;
+  font-family: var(--font-caps);
+  letter-spacing: 0.12em;
+  color: #4a4234;
+}
+
+/* ── Book, threshold, end matter ──────────────────────────────────────── */
+
+.cover {
+  display: block;
+  margin-top: 2.5rem;
+  width: fit-content;
+}
+
+.cover img {
+  max-height: 46vh;
+  width: auto;
+  outline: 1px solid var(--rule-gilt);
+  outline-offset: 8px;
+  box-shadow: 0 2.5rem 5rem -1.25rem rgb(0 0 0 / 0.9);
+  transition: translate 0.3s;
+}
+
+.cover:hover img {
+  translate: 0 -4px;
+}
+
+.cover span {
+  display: block;
+  margin-top: 1.75rem;
+}
+
+.interlude {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.interlude .kicker {
+  margin-bottom: 0.6rem;
+}
+
+.film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-top: 3rem;
+  background: #000;
+  outline: 1px solid var(--rule-gilt);
+  outline-offset: 8px;
+  box-shadow: 0 2.5rem 5rem -1.25rem rgb(0 0 0 / 0.9);
+}
+
+.film button,
+.film iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.film button {
+  cursor: pointer;
+}
+
+.film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.film button:hover img {
+  opacity: 1;
+}
+
+.film-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #c23c22;
+  outline: 1px solid rgb(255 244 226 / 0.45);
+  outline-offset: -6px;
+  transition:
+    background 0.2s,
+    scale 0.2s;
+}
+
+.film button:hover .film-play {
+  background: var(--color-rubric);
+  scale: 1.06;
+}
+
+.film-play svg {
+  width: 2rem;
+  fill: #fff4e2;
+  translate: 2px 0;
+}
+
+.threshold {
+  overflow: hidden;
+}
+
+.threshold-device {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 48rem);
+  translate: -50% -50%;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: turn 240s linear infinite;
+}
+
+.subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  max-width: 36rem;
+  margin: 2.5rem auto 0;
+}
+
+.subscribe input {
+  flex: 1 1 16rem;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--color-faint);
+  background: transparent;
+  color: var(--color-vellum);
+  font-style: italic;
+}
+
+.subscribe input::placeholder {
+  color: var(--color-faint);
+}
+
+.subscribe input:focus {
+  outline: none;
+  border-color: var(--color-rubric);
+}
+
+.cycle {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.cycle .engraving {
+  width: 5rem;
+  margin: 0 auto 1.5rem;
+  animation: turn 30s linear infinite;
+}
+
+.colophon {
+  padding: 3.5rem 1.5rem;
+  border-top: 3px double var(--rule-gilt);
+  text-align: center;
+}
+
+.colophon p:first-child {
+  font-style: italic;
+  color: var(--color-dim);
+}
+
+.colophon p:last-child {
+  margin-top: 0.75rem;
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes warp-flash {
+  from {
+    opacity: 0.9;
+  }
+
+  to {
     opacity: 0;
-    transform: scale(0.5);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(0.5);
   }
 }
 
-.float {
-  animation: float 3s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .warp svg,
+  .threshold-device,
+  .cycle .engraving {
+    animation: none;
+  }
 }
 
-.pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
 
-/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: oklch(0.1 0 0);
+  background: var(--color-ground);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.3 0 0);
-  border-radius: 4px;
+  background: #3a352b;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.4 0 0);
+  background: var(--color-faint);
 }

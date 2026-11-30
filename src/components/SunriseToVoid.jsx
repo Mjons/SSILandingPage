@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 // Static Starfield Component for reuse in other sections
 export const StaticStarfield = ({ opacity = 1 }) => {
@@ -125,10 +125,9 @@ const SunriseToVoid = ({ scrollProgress, reverse = false }) => {
     canvas.width = rect.width;
     canvas.height = rect.height;
 
-    // Clear canvas with white background for start (or gray-900 for reverse)
+    // Clear canvas with white background for start (or the page ground for reverse)
     if (reverse) {
-      // For reverse mode, always start with gray-900 background
-      ctx.fillStyle = "#111827";
+      ctx.fillStyle = "#0c0b09";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     } else {
       ctx.fillStyle = "white";
@@ -163,8 +162,8 @@ const SunriseToVoid = ({ scrollProgress, reverse = false }) => {
     // For reverse mode, invert the progress and flip the effect
     const effectiveProgress = isReverse ? 1 - progress : progress;
 
-    // Fill background with black (what's revealed underneath) or gray-900 for reverse
-    ctx.fillStyle = isReverse ? "#111827" : "#000000"; // #111827 is gray-900
+    // Fill with the page ground: what the curtain reveals underneath
+    ctx.fillStyle = "#0c0b09";
     ctx.fillRect(0, 0, width, height);
 
     // Calculate curtain bend parameters
@@ -241,7 +240,7 @@ const SunriseToVoid = ({ scrollProgress, reverse = false }) => {
             isReverse ? 0 : baseY,
           );
           gradient.addColorStop(0, "#fff9e6");
-          gradient.addColorStop(0.3, "#ffeb3b");
+          gradient.addColorStop(0.3, "#f0bc4a");
           gradient.addColorStop(0.6, lineColors[index]);
           gradient.addColorStop(1, lineColors[index]);
 
@@ -378,7 +377,7 @@ const SunriseToVoid = ({ scrollProgress, reverse = false }) => {
         ref={canvasRef}
         className="w-full h-full"
         style={{
-          background: reverse ? "#111827" : "transparent", // Match gray-900 for reverse mode
+          background: reverse ? "#0c0b09" : "transparent",
           position: "relative",
           zIndex: 1,
         }}

@@ -1,136 +1,126 @@
 import { useEffect, useRef } from "react";
 
-const StarfieldBackground = ({ isWarpActive, onWarpComplete }) => {
+const STAR_COUNT = 500;
+const BASE_SPEED = 2;
+const WARP_SPEED = 20;
+const WARP_MS = 3000;
+const GROUND = "#0c0b09";
+
+// Stars flying toward the viewer. Each change of `warpSignal` stretches them
+// into streaks for three seconds.
+const StarfieldBackground = ({ warpSignal = 0 }) => {
   const canvasRef = useRef(null);
-  const animationRef = useRef(null);
-  const starsRef = useRef([]);
-  const speedRef = useRef({ current: 2, base: 2, warp: 20 });
+  const targetSpeedRef = useRef(BASE_SPEED);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
-    const starCount = 500;
+    let stars = [];
+    let speed = BASE_SPEED;
+    let frame = 0;
+    let running = false;
 
-    // Resize canvas to fill container
-    const resizeCanvas = () => {
+    const placeStar = (star) => {
+      star.x = Math.random() * canvas.width - canvas.width / 2;
+      star.y = Math.random() * canvas.height - canvas.height / 2;
+      return star;
+    };
+
+    const resize = () => {
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
-      initStars();
+      stars = Array.from({ length: STAR_COUNT }, () =>
+        placeStar({ z: Math.random() * canvas.width }),
+      );
     };
 
-    // Initialize starfield with random positions
-    const initStars = () => {
-      starsRef.current = [];
-      for (let i = 0; i < starCount; i++) {
-        starsRef.current.push({
-          x: Math.random() * canvas.width - canvas.width / 2,
-          y: Math.random() * canvas.height - canvas.height / 2,
-          z: Math.random() * canvas.width,
-        });
-      }
-    };
+    const draw = () => {
+      // Ease toward the target so the warp winds up and down.
+      speed += (targetSpeedRef.current - speed) * 0.08;
 
-    // Update star positions based on current speed
-    const updateStars = () => {
-      for (let star of starsRef.current) {
-        star.z -= speedRef.current.current;
-        if (star.z <= 0) {
-          star.z = canvas.width;
-          star.x = Math.random() * canvas.width - canvas.width / 2;
-          star.y = Math.random() * canvas.height - canvas.height / 2;
-        }
-      }
-    };
-
-    // Draw stars with perspective projection effect
-    const drawStars = () => {
-      ctx.fillStyle = "black";
+      ctx.fillStyle = GROUND;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const centerX = canvas.width / 2;
       const centerY = canvas.height / 2;
 
-      for (let star of starsRef.current) {
-        let k = 128 / star.z;
-        let x = star.x * k + centerX;
-        let y = star.y * k + centerY;
-        let size = (1 - star.z / canvas.width) * 3;
+      // Vellum at rest, burning toward ember as the speed climbs.
+      const heat = Math.min(
+        1,
+        Math.max(0, (speed - BASE_SPEED) / (WARP_SPEED - BASE_SPEED)),
+      );
+      const color = `${Math.round(233 + 22 * heat)}, ${Math.round(224 - 104 * heat)}, ${Math.round(205 - 145 * heat)}`;
+      const stretching = speed > BASE_SPEED + 0.5;
 
-        // Add color variation based on speed for warp effect
-        const intensity = Math.min(
-          speedRef.current.current / speedRef.current.warp,
-          1,
-        );
-        const red = Math.floor(255 * intensity);
-        const blue = Math.floor(255 * (1 - intensity * 0.5));
-        ctx.fillStyle = `rgb(${red}, ${blue}, 255)`;
+      for (const star of stars) {
+        star.z -= speed;
+        if (star.z <= 0) {
+          star.z = canvas.width;
+          placeStar(star);
+        }
 
+        const k = 128 / star.z;
+        const x = star.x * k + centerX;
+        const y = star.y * k + centerY;
+        const size = (1 - star.z / canvas.width) * 3;
+
+        ctx.fillStyle = `rgb(${color})`;
         ctx.beginPath();
         ctx.arc(x, y, size, 0, Math.PI * 2);
         ctx.fill();
 
-        // Draw star trails during warp
-        if (speedRef.current.current > speedRef.current.base) {
-          const trailLength = speedRef.current.current * 2;
-          const prevK = 128 / (star.z + trailLength);
-          const prevX = star.x * prevK + centerX;
-          const prevY = star.y * prevK + centerY;
-
-          ctx.strokeStyle = `rgba(${red}, ${blue}, 255, 0.3)`;
+        if (stretching) {
+          const prevK = 128 / (star.z + speed * 2);
+          ctx.strokeStyle = `rgba(${color}, 0.35)`;
           ctx.lineWidth = size * 0.5;
           ctx.beginPath();
-          ctx.moveTo(prevX, prevY);
+          ctx.moveTo(star.x * prevK + centerX, star.y * prevK + centerY);
           ctx.lineTo(x, y);
           ctx.stroke();
         }
       }
+
+      frame = requestAnimationFrame(draw);
     };
 
-    // Main animation loop
-    const animate = () => {
-      updateStars();
-      drawStars();
-      animationRef.current = requestAnimationFrame(animate);
+    const start = () => {
+      if (running) return;
+      running = true;
+      frame = requestAnimationFrame(draw);
     };
 
-    // Initialize and start animation
-    resizeCanvas();
-    animate();
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
 
-    // Handle resize
-    window.addEventListener("resize", resizeCanvas);
+    resize();
+    window.addEventListener("resize", resize);
+
+    // Only animate while the canvas is on screen.
+    const observer = new IntersectionObserver(([entry]) =>
+      entry.isIntersecting ? start() : stop(),
+    );
+    observer.observe(canvas);
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
+      stop();
+      observer.disconnect();
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
-  // Handle warp activation
   useEffect(() => {
-    if (isWarpActive) {
-      speedRef.current.current = speedRef.current.warp;
+    if (warpSignal === 0) return;
+    targetSpeedRef.current = WARP_SPEED;
+    const timeout = setTimeout(() => {
+      targetSpeedRef.current = BASE_SPEED;
+    }, WARP_MS);
+    return () => clearTimeout(timeout);
+  }, [warpSignal]);
 
-      // Return to normal speed after 3 seconds
-      const timeout = setTimeout(() => {
-        speedRef.current.current = speedRef.current.base;
-        if (onWarpComplete) onWarpComplete();
-      }, 3000);
-
-      return () => clearTimeout(timeout);
-    }
-  }, [isWarpActive, onWarpComplete]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full"
-      style={{ background: "black" }}
-    />
-  );
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
 };
 
 export default StarfieldBackground;
