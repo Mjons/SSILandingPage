@@ -9,11 +9,11 @@ import {
 } from "./components/Engravings.jsx";
 import "./App.css";
 
-import ssiBookCover from "./assets/ssi-book-cover.png";
+import ssiBookCover from "./assets/ssi-book-cover.webp";
 
 // The guide and the book are hosted with the site (public/).
 const GUIDE_URL = `${import.meta.env.BASE_URL}ssi-quick-start-guide.pdf`;
-const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-first-edition.pdf`;
+const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.pdf`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
@@ -82,16 +82,14 @@ const SECRETS = [
   ["The Purpose", "Ten billion roles so no one has to be truly alone."],
 ];
 
+// The six chapters of the second edition.
 const BOOK_PARTS = [
-  ["Complete Framework", "Full philosophical architecture and system design"],
-  [
-    "Pattern Recognition Methods",
-    "Track synchronicities and observe how your simulation responds to awareness",
-  ],
-  [
-    "Echo Network Theory",
-    "Deep dive into relationship dynamics and projection mechanics",
-  ],
+  ["The Specification", "Why the isolation is a design and not a defect"],
+  ["The Engine", "Why eight billion sealed realities is the cheap design"],
+  ["Echoes", "What the people in your reality are, and why to be kind anyway"],
+  ["The Director", "Difficulty that lands at your edge, and what it cannot explain"],
+  ["The Cascade", "Why the same discovery arrives in several rooms at once"],
+  ["The Birth", "What the dark is building, and why reunion is not a return"],
 ];
 
 const ESSAYS = [
@@ -815,27 +813,27 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           >
             <img
               src={ssiBookCover}
-              alt="The Solipsistic Simulation Incubator - 1st Edition"
+              alt="Cover of The Solipsistic Simulation Incubator, second edition, by Michael Jonsson"
             />
-            <span className="kicker">View full book →</span>
+            <span className="kicker">Read the book →</span>
           </a>
         }
       >
         <p className="lede">
-          Ready to dive deeper? Get the full philosophical framework, advanced
-          experiments, and complete system architecture.
+          Ready to go deeper? The whole argument is in the book: alone by
+          design, and why that is the point.
         </p>
         <div>
-          <p className="kicker">First Edition</p>
+          <p className="kicker">Second Edition</p>
           <h3 className="title" style={{ fontSize: "2.1rem" }}>
             The Solipsistic Simulation Incubator
           </h3>
         </div>
         <p>
-          The full exploration of consciousness, reality design, and the
-          architecture of personal simulation. Goes beyond the Quick Start Guide
-          with deep philosophical frameworks, advanced reality experiments, and
-          the complete mathematical model of the Echo Network.
+          Six chapters on why every consciousness would be sealed inside a
+          reality of its own, and what the seal is for. It does not ask you to
+          believe anything. It ends with an afterword on where the argument
+          stops and an appendix that gives its strongest critics the floor.
         </p>
         <ol className="numbered">
           {BOOK_PARTS.map(([heading, description]) => (
@@ -850,7 +848,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         <p className="pt-4">
           <Press href={BOOK_URL}>Get the full book</Press>
         </p>
-        <p className="note">Free PDF · 175 pages · 26 MB</p>
+        <p className="note">Free PDF · 64 pages · 1.6 MB</p>
       </Folio>
 
       <Folio
