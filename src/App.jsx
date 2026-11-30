@@ -11,7 +11,8 @@ import "./App.css";
 
 import ssiBookCover from "./assets/ssi-book-cover.png";
 
-const GUIDE_URL = "https://stan.store/UnrealApe/p/ssi-quick-start-guide";
+// The Quick Start Guide is hosted with the site (public/).
+const GUIDE_URL = `${import.meta.env.BASE_URL}ssi-quick-start-guide.pdf`;
 const BOOK_URL =
   "https://stan.store/UnrealApe/p/the-solipsistic-simulation-incubator-1st-edition";
 
