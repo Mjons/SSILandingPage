@@ -11,10 +11,9 @@ import "./App.css";
 
 import ssiBookCover from "./assets/ssi-book-cover.png";
 
-// The Quick Start Guide is hosted with the site (public/).
+// The guide and the book are hosted with the site (public/).
 const GUIDE_URL = `${import.meta.env.BASE_URL}ssi-quick-start-guide.pdf`;
-const BOOK_URL =
-  "https://stan.store/UnrealApe/p/the-solipsistic-simulation-incubator-1st-edition";
+const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-first-edition.pdf`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
@@ -851,7 +850,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         <p className="pt-4">
           <Press href={BOOK_URL}>Get the full book</Press>
         </p>
-        <p className="note">Includes lifetime access and all future updates</p>
+        <p className="note">Free PDF · 175 pages · 26 MB</p>
       </Folio>
 
       <Folio
