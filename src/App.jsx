@@ -234,7 +234,12 @@ function Folio({
   children,
 }) {
   return (
-    <section id={id} className={`folio ${layout && `folio--${layout}`}`}>
+    <section
+      id={id}
+      className={`folio ${layout && `folio--${layout}`}`}
+      data-folio={numeral}
+      data-title={title}
+    >
       {backdrop}
       <div className="folio-grid">
         <div className="folio-side">
@@ -362,6 +367,10 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           </h1>
           <p className="titlepage-tag">and why that is the point</p>
           <Ornament />
+          {/* The page is about 2,400 words. */}
+          <p className="titlepage-note">
+            Fourteen short sections · about ten minutes · just scroll
+          </p>
         </div>
 
         <button
@@ -830,7 +839,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
       </section>
 
       {/* The last page of the book, as a letter */}
-      <section className="folio">
+      <section className="folio" data-folio="XI" data-title="Back to 3 a.m.">
         <div className="paper letter">
           <p className="folio-no" aria-hidden="true">
             XI
@@ -908,7 +917,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           </a>
         </p>
         <p className="note">
-          Free ·{" "}
+          Free · about an hour to read ·{" "}
           <a
             className="underline"
             href={BOOK_URL}
@@ -996,6 +1005,107 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
   );
 }
 
+const READING_SPEED = 230; // words a minute
+
+// A running head pinned to the top once the reader leaves the title page:
+// which of the fourteen sections they are in, roughly how many minutes are
+// left, and a gilt rule that fills as they go. Ticks on the rule mark where
+// each section begins. It reads only the first copy of the page, and hides
+// again past the last section so the loop back to the start stays clean.
+function RunningHead({ loopRef }) {
+  const [head, setHead] = useState(null);
+
+  useEffect(() => {
+    let words = [];
+
+    const update = () => {
+      const root = loopRef.current;
+      if (!root) return;
+      const folios = [...root.querySelectorAll("[data-folio]")];
+      if (folios.length === 0) return;
+      if (words.length !== folios.length) {
+        words = folios.map(
+          (el) => el.innerText.split(/\s+/).filter(Boolean).length,
+        );
+      }
+
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      const tops = folios.map((el) => el.getBoundingClientRect().top + y);
+      const last = folios[folios.length - 1];
+      const end = tops[tops.length - 1] + last.offsetHeight - vh;
+      const progress = Math.max(0, Math.min(1, y / end));
+
+      if (y < vh * 0.6 || y > end + vh * 0.5) {
+        setHead((h) => (h && h.shown ? { ...h, shown: false } : h));
+        return;
+      }
+
+      // The section whose top has passed the middle of the screen.
+      let index = 0;
+      tops.forEach((top, i) => {
+        if (top - y < vh * 0.5) index = i;
+      });
+      const current = folios[index];
+      const through = Math.max(
+        0,
+        Math.min(1, (y + vh * 0.5 - tops[index]) / current.offsetHeight),
+      );
+      const remaining =
+        words[index] * (1 - through) +
+        words.slice(index + 1).reduce((sum, n) => sum + n, 0);
+
+      setHead({
+        shown: true,
+        numeral: current.dataset.folio,
+        title: current.dataset.title,
+        minutes: Math.round(remaining / READING_SPEED),
+        progress,
+        ticks: tops.map((top) =>
+          Math.max(0, Math.min(1, (top - vh * 0.5) / end)),
+        ),
+      });
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [loopRef]);
+
+  return (
+    <div
+      className={`folio-head-bar ${head?.shown ? "is-shown" : ""}`}
+      aria-hidden="true"
+    >
+      {head && (
+        <>
+          <div className="folio-head-bar-text">
+            <span>
+              <b>{head.numeral}</b>
+              <span className="folio-head-bar-title">{head.title}</span>
+            </span>
+            <span>
+              {head.minutes < 1
+                ? "nearly there"
+                : `about ${head.minutes} min left`}
+            </span>
+          </div>
+          <div className="folio-head-bar-rule">
+            {head.ticks.map((tick, i) => (
+              <i key={i} style={{ left: `${tick * 100}%` }} />
+            ))}
+            <span style={{ width: `${head.progress * 100}%` }} />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 // Phones and touch devices use slightly earlier thresholds for the loop.
 const isMobileDevice = () =>
   /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
@@ -1035,6 +1145,7 @@ function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip">
+      <RunningHead loopRef={loopRef} />
       <div ref={loopRef}>
         <MainContent revolution={revolution} loopSignal={revolution - 1} />
       </div>
