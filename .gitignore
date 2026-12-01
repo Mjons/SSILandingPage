@@ -9,3 +9,6 @@ dist/
 .env.test.local
 .env.production.local
 nul
+
+# Book packages handed over as archives
+*.zip

@@ -14,6 +14,9 @@ import ssiBookCover from "./assets/ssi-book-cover.webp";
 // The book is hosted with the site (public/). All of the copy below follows
 // the second edition.
 const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.pdf`;
+const EPUB_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.epub`;
+// The whole book as a page in the site's own look.
+const READ_URL = `${import.meta.env.BASE_URL}read.html`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
@@ -111,12 +114,30 @@ const LIMITS = [
 
 // The six chapters of the second edition.
 const BOOK_PARTS = [
-  ["The Specification", "Why the isolation is a design and not a defect"],
-  ["The Engine", "Why eight billion sealed realities is the cheap design"],
-  ["Echoes", "What the people in your reality are, and why to be kind anyway"],
-  ["The Director", "Difficulty that lands at your edge, and what it cannot explain"],
-  ["The Cascade", "Why the same discovery arrives in several rooms at once"],
-  ["The Birth", "What the dark is building, and why reunion is not a return"],
+  [
+    "The Specification",
+    "Why every consciousness is sealed, and why that is a womb, not a prison",
+  ],
+  [
+    "The Engine",
+    "Eight billion sealed realities is the cheap design. It renders from the flinch.",
+  ],
+  [
+    "Echoes",
+    "What the people in your reality are, what love is then, and grief",
+  ],
+  [
+    "The Director",
+    "Difficulty at your edge, the forgetting, and why you can’t cheat",
+  ],
+  [
+    "The Cascade",
+    "Why breakthroughs arrive in batches, and why being early looks like being wrong",
+  ],
+  [
+    "The Birth",
+    "Reunion is not a return. It’s something the whole couldn’t become without you.",
+  ],
 ];
 
 const ESSAYS = [
@@ -241,14 +262,6 @@ function Turn({ onClick, children }) {
         <path d="M5 0v12.5M1 8.5l4 4 4-4" />
       </svg>
     </button>
-  );
-}
-
-function Press({ href, children }) {
-  return (
-    <a className="press" href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
   );
 }
 
@@ -853,23 +866,18 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         numeral="XII"
         title="The Book"
         aside={
-          <a
-            className="cover"
-            href={BOOK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="cover" href={READ_URL}>
             <img
               src={ssiBookCover}
               alt="Cover of The Solipsistic Simulation Incubator, second edition, by Michael Jonsson"
             />
-            <span className="kicker">Read the book →</span>
+            <span className="kicker">Read it online →</span>
           </a>
         }
       >
         <p className="lede">
-          Everything on this page is a short walk through the book. The whole
-          argument is in there, and it is free.
+          The whole idea in six short chapters. Rebuilt from the ground up:
+          shorter, sharper, and honest about where it stops.
         </p>
         <div>
           <p className="kicker">Second Edition</p>
@@ -878,10 +886,11 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           </h3>
         </div>
         <p>
-          Six chapters on why every consciousness would be sealed inside a
-          reality of its own, and what the seal is for. It ends with an
-          afterword on where the argument stops and an appendix that gives its
-          strongest critics the floor.
+          Every consciousness sealed in its own reality, not as a prison but as
+          an incubator. A book about loneliness, love, grief and difficulty, and
+          what the isolation might be building. It doesn’t ask you to believe
+          anything. It asks you to think inside it for a while and notice what
+          it does to you.
         </p>
         <ol className="numbered">
           {BOOK_PARTS.map(([heading, description]) => (
@@ -894,9 +903,26 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           ))}
         </ol>
         <p className="pt-4">
-          <Press href={BOOK_URL}>Read the book</Press>
+          <a className="press" href={READ_URL}>
+            Read the book
+          </a>
         </p>
-        <p className="note">Free PDF · 64 pages · 1.6 MB</p>
+        <p className="note">
+          Free ·{" "}
+          <a
+            className="underline"
+            href={BOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            PDF
+          </a>{" "}
+          (64 pages) ·{" "}
+          <a className="underline" href={EPUB_URL}>
+            EPUB
+          </a>{" "}
+          for Apple Books, Kobo and Kindle
+        </p>
       </Folio>
 
       <Folio
@@ -937,7 +963,9 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           in it.
         </p>
         <p className="py-4">
-          <Press href={BOOK_URL}>Read the book</Press>
+          <a className="press" href={READ_URL}>
+            Read the book
+          </a>
         </p>
         <p className="lede">
           <em>
