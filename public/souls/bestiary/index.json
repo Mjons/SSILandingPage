@@ -1,0 +1,302 @@
+[
+ {
+  "id": "sepia",
+  "name": "Sepia accipiter",
+  "what": "cuttlefish × hawk",
+  "file": "01.jpg"
+ },
+ {
+  "id": "display",
+  "name": "Sepia accipiter II",
+  "what": "the same animal, in full display",
+  "file": "02.jpg"
+ },
+ {
+  "id": "hallux",
+  "name": "Hallux megaptera",
+  "what": "toe × whale × rhino",
+  "file": "03.jpg"
+ },
+ {
+  "id": "lucibibus",
+  "name": "Lucibibus",
+  "what": "bat × ram × mandrill, drinking the light",
+  "file": "04.jpg"
+ },
+ {
+  "id": "astrophagus",
+  "name": "Astrophagus",
+  "what": "flamingo × stag beetle × lion, swallowing stars",
+  "file": "05.jpg"
+ },
+ {
+  "id": "aurelia",
+  "name": "Aurelia",
+  "what": "a chrysalis, the hour before",
+  "file": "06.jpg"
+ },
+ {
+  "id": "medusa",
+  "name": "Medusa tonitrua",
+  "what": "a jellyfish carrying a thunderstorm",
+  "file": "07.jpg"
+ },
+ {
+  "id": "vulpes",
+  "name": "Vulpes dormiens",
+  "what": "a fox asleep, with a village on its back",
+  "file": "08.jpg"
+ },
+ {
+  "id": "yggdrasil",
+  "name": "Yggdrasil",
+  "what": "the ash that holds nine worlds",
+  "file": "09.jpg"
+ },
+ {
+  "id": "ammit",
+  "name": "Ammit",
+  "what": "crocodile × lion × hippo, weighing a heart",
+  "file": "10.jpg"
+ },
+ {
+  "id": "skoll",
+  "name": "Sköll",
+  "what": "the wolf that swallows the sun",
+  "file": "11.jpg"
+ },
+ {
+  "id": "vorago",
+  "name": "Vorago",
+  "what": "the world, unspooling into a black hole",
+  "file": "12.jpg"
+ },
+ {
+  "id": "hippofelis",
+  "name": "Hippofelis tardigrada",
+  "what": "kitten × hippo × water bear",
+  "file": "13.jpg"
+ },
+ {
+  "id": "guardians",
+  "name": "The Guardians",
+  "what": "a girl, her dog, and the cheetah she never puts down",
+  "file": "14.jpg"
+ },
+ {
+  "id": "strixcervina",
+  "name": "Strix cervina",
+  "what": "owl × axolotl × elk, breathing aurora",
+  "file": "15.jpg"
+ },
+ {
+  "id": "pharos",
+  "name": "Pharos squamata",
+  "what": "octopus × pangolin, keeping the light",
+  "file": "16.jpg"
+ },
+ {
+  "id": "ursusmellifer",
+  "name": "Ursus mellifer",
+  "what": "bear × bee × stained glass",
+  "file": "17.jpg"
+ },
+ {
+  "id": "testudo",
+  "name": "Testudo vulcani",
+  "what": "tortoise × fire salamander, carrying a volcano",
+  "file": "18.jpg"
+ },
+ {
+  "id": "phalaena",
+  "name": "Phalaena manta",
+  "what": "moth × manta ray, shedding stars",
+  "file": "19.jpg"
+ },
+ {
+  "id": "lampyris",
+  "name": "Lampyris camelopardalis",
+  "what": "giraffe × firefly, lighting the first stars",
+  "file": "20.jpg"
+ },
+ {
+  "id": "trochilus",
+  "name": "Trochilus prisma",
+  "what": "hummingbird × dragonfly, splitting the light",
+  "file": "21.jpg"
+ },
+ {
+  "id": "elephasnautilus",
+  "name": "Elephas nautilus",
+  "what": "elephant × nautilus, drawing up the tide",
+  "file": "22.jpg"
+ },
+ {
+  "id": "chamaeleo",
+  "name": "Chamaeleo quattuor",
+  "what": "chameleon × koi, wearing all four seasons",
+  "file": "23.jpg"
+ },
+ {
+  "id": "crocodylus",
+  "name": "Crocodylus hortus",
+  "what": "crocodile × moss garden, drifting at dawn",
+  "file": "24.jpg"
+ },
+ {
+  "id": "equus",
+  "name": "Equus nebula",
+  "what": "horse × seahorse, its mane a nebula",
+  "file": "25.jpg"
+ },
+ {
+  "id": "rana",
+  "name": "Rana nimbus",
+  "what": "frog × rain cloud, breaking the drought",
+  "file": "26.jpg"
+ },
+ {
+  "id": "corvus",
+  "name": "Corvus speculum",
+  "what": "raven × mirror, holding the last of the light",
+  "file": "27.jpg"
+ },
+ {
+  "id": "ovis",
+  "name": "Ovis nubila",
+  "what": "sheep × cumulus, grazing above the valley",
+  "file": "28.jpg"
+ },
+ {
+  "id": "balaena",
+  "name": "Balaena caeli",
+  "what": "whale × sky, swimming over the evening city",
+  "file": "29.jpg"
+ },
+ {
+  "id": "cervus",
+  "name": "Cervus silvanus",
+  "what": "stag × forest, carrying the canopy on its head",
+  "file": "30.jpg"
+ },
+ {
+  "id": "anguilla",
+  "name": "Anguilla fluvius",
+  "what": "eel × river, the canyon it carved",
+  "file": "31.jpg"
+ },
+ {
+  "id": "mammuthus",
+  "name": "Mammuthus carillon",
+  "what": "mammoth × town, walking the tundra at night",
+  "file": "32.jpg"
+ },
+ {
+  "id": "abyssus",
+  "name": "Abyssus",
+  "what": "it goes down forever, and it is looking up",
+  "file": "33.jpg"
+ },
+ {
+  "id": "subter",
+  "name": "Sub umbra",
+  "what": "it has been under the boat the whole time",
+  "file": "34.jpg"
+ },
+ {
+  "id": "mycopolis2",
+  "name": "Mycopolis II",
+  "what": "the citadel again, with the fuller brush",
+  "file": "35.jpg"
+ },
+ {
+  "id": "pavo2",
+  "name": "Pavo tempestas II",
+  "what": "the storm peacock again, with the fuller brush",
+  "file": "36.jpg"
+ },
+ {
+  "id": "phoenix2",
+  "name": "Phoenix aeternus II",
+  "what": "the phoenix again, with the fuller brush",
+  "file": "37.jpg"
+ },
+ {
+  "id": "leviathan2",
+  "name": "Leviathan coralis II",
+  "what": "the reef turtle again, with the fuller brush",
+  "file": "38.jpg"
+ },
+ {
+  "id": "octopusbib2",
+  "name": "Octopus bibliotheca II",
+  "what": "the reading octopus again, with the fuller brush",
+  "file": "39.jpg"
+ },
+ {
+  "id": "nuitetoilee2",
+  "name": "Nuit étoilée II",
+  "what": "the starry night again, with the fuller brush",
+  "file": "40.jpg"
+ },
+ {
+  "id": "qilin2",
+  "name": "Qilin II",
+  "what": "the qilin again, with the fuller brush",
+  "file": "41.jpg"
+ },
+ {
+  "id": "delphinus",
+  "name": "Delphinus cyclista",
+  "what": "a dolphin who is also a person, cycling home",
+  "file": "42.jpg"
+ },
+ {
+  "id": "corterrae",
+  "name": "Cor terrae",
+  "what": "the earth as one beating heart, every system layered",
+  "file": "43.jpg"
+ },
+ {
+  "id": "cetussol",
+  "name": "Cetus solaris",
+  "what": "a whale the size of a world, breaching out of the sun",
+  "file": "44.jpg"
+ },
+ {
+  "id": "cthulhu",
+  "name": "Cthulhu artifex",
+  "what": "putting a galaxy back together, one star at a time",
+  "file": "45.jpg"
+ },
+ {
+  "id": "diaspora",
+  "name": "Diaspora",
+  "what": "spores, dandelion seeds and stars, all let go the same way",
+  "file": "46.jpg"
+ },
+ {
+  "id": "lepus",
+  "name": "Lepus versicolor",
+  "what": "a hare hatched in every colour in the box, on cream paper",
+  "file": "47.jpg"
+ },
+ {
+  "id": "duellum",
+  "name": "Duellum mollissimum",
+  "what": "two cats, having it out: the softest duel ever fought",
+  "file": "48.jpg"
+ },
+ {
+  "id": "victor",
+  "name": "Victor sedens",
+  "what": "the same two cats, afterwards: he won by sitting down",
+  "file": "49.jpg"
+ },
+ {
+  "id": "primalux2",
+  "name": "Prima Lux II",
+  "what": "the sunrise from inside the wave again, with the fuller brush",
+  "file": "50.jpg"
+ }
+]

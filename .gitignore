@@ -12,3 +12,6 @@ nul
 
 # Book packages handed over as archives
 *.zip
+
+# Rendered tour videos are large; they are made on demand
+souls-tools/tour/*.mp4
