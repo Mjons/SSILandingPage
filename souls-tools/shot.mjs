@@ -3,6 +3,7 @@
 //   node souls-tools/shot.mjs --out phone.png --width 390 --height 844 --scale 2 --touch 1
 //   node souls-tools/shot.mjs --out og.jpg --width 1200 --height 630 --path "index.html?card"
 //   node souls-tools/shot.mjs --out soul.png --path "index.html#4203118557" --wait 9
+//   node souls-tools/shot.mjs --out live.png --url "https://ssi.design/souls/#4203118557" --wait 12
 //   node souls-tools/shot.mjs --out read.png --path "index.html#4203118557" --wait 9 --run "document.getElementById('read').click()"
 //
 // It needs Node 22 or later and Chrome or Edge. It installs nothing.
@@ -17,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "../public"); // served as the site's root
 
-const options = { out: "shot.png", width: 1280, height: 720, scale: 1, touch: 0, path: "index.html", wait: 4, run: "", after: 1 };
+const options = { out: "shot.png", width: 1280, height: 720, scale: 1, touch: 0, path: "index.html", wait: 4, run: "", after: 1, url: "" };
 for (let i = 2; i < process.argv.length; i += 2) {
   const name = process.argv[i].replace(/^--/, "");
   if (!(name in options)) throw new Error(`Unknown option ${process.argv[i]}. Options: ${Object.keys(options).join(", ")}`);
@@ -43,7 +44,7 @@ const server = createServer((request, response) => {
   createReadStream(path).pipe(response);
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
-const address = `http://127.0.0.1:${server.address().port}/souls/${options.path}`;
+const address = options.url || `http://127.0.0.1:${server.address().port}/souls/${options.path}`; // --url looks at the live site instead
 
 const profile = mkdtempSync(join(tmpdir(), "souls-shot-"));
 const browser = spawn(browserPath, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, `--window-size=${options.width},${options.height}`, "--hide-scrollbars", "--mute-audio", "--no-first-run", "--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=d3d11", "about:blank"]);
