@@ -17,6 +17,8 @@ const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubato
 const EPUB_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.epub`;
 // The whole book as a page in the site's own look.
 const READ_URL = `${import.meta.env.BASE_URL}read.html`;
+// Ten Billion Souls: the map of every sealed life.
+const SOULS_URL = `${import.meta.env.BASE_URL}souls/`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
@@ -975,6 +977,14 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           <a className="press" href={READ_URL}>
             Read the book
           </a>
+        </p>
+        <p className="note">
+          Or go and look at them:{" "}
+          <a className="underline" href={SOULS_URL}>
+            Ten Billion Souls
+          </a>
+          , every sealed life as a point of light. The first few can be opened
+          and read.
         </p>
         <p className="lede">
           <em>
