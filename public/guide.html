@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Guide — The Solipsistic Simulation Incubator</title>
+    <meta
+      name="description"
+      content="What is on ssi.design, what each part is for, where to begin, and how to find your way around Ten Billion Souls."
+    />
+    <meta name="theme-color" content="#0c0b09" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="The Solipsistic Simulation Incubator" />
+    <meta property="og:title" content="A guide to the Solipsistic Simulation Incubator" />
+    <meta
+      property="og:description"
+      content="What is here, where to begin, and how to find your way around Ten Billion Souls."
+    />
+    <meta property="og:url" content="https://ssi.design/guide.html" />
+    <meta property="og:image" content="https://ssi.design/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ssi.design/guide.html" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+French+Canon:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="essay.css" />
+    <style>
+      /* The guide is set like the essays (essay.css). What follows is only
+         what a guide needs and an essay does not: a contents list, rows with
+         dotted leaders, a glossary, numbered steps and a key to the map. */
+
+      .hero {
+        min-height: 82vh;
+      }
+
+      .article section {
+        scroll-margin-top: 1.5rem;
+      }
+
+      .sec-no {
+        margin: 5rem 0 0 !important;
+        padding-top: 2.2rem;
+        border-top: 3px double var(--rule-gilt);
+        font-family: var(--display);
+        font-size: 2.8rem;
+        line-height: 1;
+        color: var(--rubric);
+      }
+
+      .article .sec-no + h2 {
+        margin-top: 0.5rem;
+      }
+
+      .article h3 {
+        margin-top: 2.4rem;
+      }
+
+      /* Contents */
+
+      .toc {
+        margin: 2.5rem 0 0;
+        list-style: none;
+        counter-reset: sec;
+      }
+
+      .toc li {
+        counter-increment: sec;
+        border-top: 1px solid var(--rule);
+      }
+
+      .toc li:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .article .toc a {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.6rem 0;
+        border-bottom: 0;
+      }
+
+      .toc a::before {
+        content: counter(sec, upper-roman);
+        flex: none;
+        width: 2.1rem;
+        font-family: var(--caps);
+        letter-spacing: 0.1em;
+        color: var(--rubric);
+      }
+
+      .toc a span {
+        flex: 1;
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+
+      .toc a span::after {
+        content: "";
+        flex: 1;
+        min-width: 1rem;
+        border-bottom: 1px dotted var(--faint);
+        translate: 0 -0.28em;
+      }
+
+      .toc a i {
+        font-size: 0.9rem;
+        color: var(--dim);
+      }
+
+      /* What is here: one row for each part of the site */
+
+      .ways {
+        margin: 2rem 0 2.5rem;
+      }
+
+      .ways > div {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.2rem 1.5rem;
+        align-items: baseline;
+        padding: 1rem 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .ways > div:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .article .ways .name {
+        justify-self: start;
+        border-bottom: 0;
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 1.45rem;
+        line-height: 1.2;
+      }
+
+      .ways .time {
+        font-family: var(--caps);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: lowercase;
+        white-space: nowrap;
+        color: var(--gilt);
+      }
+
+      .article .ways p {
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--dim);
+      }
+
+      /* The words */
+
+      .gloss > div {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        gap: 0.2rem 1.25rem;
+        padding: 0.85rem 0;
+        border-top: 1px solid var(--rule);
+      }
+
+      .gloss > div:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .gloss dt {
+        font-family: var(--caps);
+        letter-spacing: 0.12em;
+        text-transform: lowercase;
+        color: var(--gilt);
+      }
+
+      .gloss dd {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: var(--dim);
+        text-wrap: pretty;
+      }
+
+      .gloss dd em {
+        color: var(--vellum);
+      }
+
+      /* Steps */
+
+      .steps {
+        margin: 1.5rem 0 2.5rem;
+        list-style: none;
+        counter-reset: step;
+      }
+
+      .steps li {
+        counter-increment: step;
+        display: grid;
+        grid-template-columns: 2.4rem 1fr;
+        padding: 0.8rem 0;
+        border-top: 1px solid var(--rule);
+        text-wrap: pretty;
+      }
+
+      .steps li:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .steps li::before {
+        content: counter(step, lower-roman) ".";
+        font-style: italic;
+        color: var(--rubric);
+      }
+
+      /* What is written on the page itself: a button, a label */
+      .ui {
+        font-family: var(--caps);
+        letter-spacing: 0.08em;
+        text-transform: lowercase;
+        white-space: nowrap;
+        color: var(--gilt);
+      }
+
+      /* The key to the map: four rings, each one a point in the ring above */
+
+      .key {
+        margin: 2.5rem 0;
+      }
+
+      .key > div {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        gap: 1.4rem;
+        align-items: center;
+        padding: 0.9rem 0;
+      }
+
+      .key svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        fill: none;
+        stroke: var(--gilt);
+        stroke-width: 1;
+      }
+
+      .key svg * {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .key svg .d {
+        fill: var(--gilt);
+        stroke: none;
+      }
+
+      .key svg .v {
+        fill: var(--rubric);
+        stroke: none;
+      }
+
+      .key svg .lines {
+        stroke: var(--dim);
+        opacity: 0.55;
+      }
+
+      .key svg .head {
+        stroke: var(--rubric);
+      }
+
+      .article .key p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: var(--dim);
+      }
+
+      .article .key p b {
+        display: block;
+        font-family: var(--display);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.4rem;
+        line-height: 1.2;
+        color: var(--vellum);
+      }
+
+      .key figcaption {
+        margin-top: 0.8rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--rule);
+        font-size: 0.9rem;
+        font-style: italic;
+        color: var(--dim);
+      }
+
+      .key figcaption b {
+        margin-right: 0.5em;
+        font-family: var(--caps);
+        font-style: normal;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        color: var(--gilt);
+      }
+
+      /* A sheet, as it is shown on a soul's card */
+
+      .sheet {
+        margin: 1.8rem 0 2.2rem;
+        padding: 1.3rem 1.5rem;
+        border: 1px solid var(--rule-gilt);
+      }
+
+      .sheet p {
+        margin: 0 0 0.6rem !important;
+        font-family: var(--caps);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: lowercase;
+        color: var(--gilt);
+      }
+
+      .sheet div {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        gap: 1rem;
+        padding: 0.25rem 0;
+        font-size: 0.95rem;
+      }
+
+      .sheet dt {
+        font-style: italic;
+        color: var(--dim);
+      }
+
+      /* Questions */
+
+      .article p.q {
+        margin: 2.2rem 0 0.5rem;
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 1.3rem;
+        line-height: 1.25;
+      }
+
+      .data-table td:first-child {
+        width: 38%;
+      }
+
+      @media (max-width: 600px) {
+        .gloss > div,
+        .sheet div {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+
+        .key > div {
+          grid-template-columns: 4.6rem 1fr;
+          gap: 1rem;
+        }
+
+        .toc a i {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <a class="home" href="./">← The Solipsistic Simulation Incubator</a>
+      <div class="hero-label">A guide to what is here</div>
+      <h1>Where to <em>begin</em></h1>
+      <p class="hero-subtitle">
+        What this is, what each part of the site is for, and how to find your
+        way around ten billion souls.
+      </p>
+      <div class="hero-meta">about 12 min &nbsp;·&nbsp; or skip to the part you need</div>
+      <div class="hero-scroll"></div>
+    </header>
+
+    <article class="article">
+      <p class="opening">
+        There is a book here, a front page that tells the book in ten minutes,
+        four essays, a song, and a map of ten billion lives of which fifty can
+        be read. They all come from one idea. This page says what the idea is,
+        what each part is for, and which to open first.
+      </p>
+
+      <ol class="toc">
+        <li><a href="#idea"><span>The idea, in a minute</span><i>start here</i></a></li>
+        <li><a href="#here"><span>What is here</span><i>five things</i></a></li>
+        <li><a href="#start"><span>Where to start</span><i>by how long you have</i></a></li>
+        <li><a href="#words"><span>The words</span><i>nine of them</i></a></li>
+        <li><a href="#souls"><span>Ten Billion Souls</span><i>what you are looking at</i></a></li>
+        <li><a href="#around"><span>Finding your way around</span><i>step by step</i></a></li>
+        <li><a href="#today"><span>What is real today</span><i>and what is a preview</i></a></li>
+        <li><a href="#questions"><span>Questions</span><i>eight short answers</i></a></li>
+      </ol>
+
+      <!-- ═══════════════════════════ I ═══════════════════════════ -->
+      <section id="idea">
+        <p class="sec-no" aria-hidden="true">I</p>
+        <h2>The idea, in a minute</h2>
+
+        <p>
+          You have never felt another person’s pain. You have watched a face
+          and inferred it. Nobody has ever got inside anyone else’s experience
+          to check that it is there.
+        </p>
+        <p>
+          The Solipsistic Simulation Incubator, SSI for short, starts from that
+          fact and asks why things would be built that way. Its answer is a
+          picture, not a proof.
+        </p>
+        <p>
+          In the picture, every consciousness lives inside its own sealed
+          reality. The people in yours are real, but what you meet of them is an
+          Echo: a rendering kept in step with a person who is living in a sealed
+          reality of their own. In theirs, you are the Echo.
+        </p>
+        <p>
+          The seal is not a punishment. Strong things are grown sealed: a seed
+          in the dark of soil, a child for nine months. The sealed reality is an
+          incubator, and what a life builds inside it is depth, the quality of
+          having lived something. The whole that all of us make can’t become
+          what it is becoming without each one.
+        </p>
+
+        <div class="pull-quote">
+          <p>This does not ask you to believe anything.</p>
+        </div>
+
+        <p>
+          That is the book’s first line and it means it. The offer is to think
+          inside the picture for a while and notice what it does to a bad
+          morning, to a stranger, to the quiet after everyone has gone home. One
+          rule comes with it: if this way of looking ever leaves you kinder to
+          no one and superior to everyone, it is broken. Put it down.
+        </p>
+      </section>
+
+      <!-- ═══════════════════════════ II ═══════════════════════════ -->
+      <section id="here">
+        <p class="sec-no" aria-hidden="true">II</p>
+        <h2>What is here</h2>
+
+        <p>Five things. All of them are free.</p>
+
+        <div class="ways">
+          <div>
+            <a class="name" href="./">The front page</a>
+            <span class="time">about 10 min</span>
+            <p>
+              The whole idea in fourteen short sections, from the first question
+              to the offer at the end. It is the short version of the book.
+            </p>
+          </div>
+          <div>
+            <a class="name" href="read.html">The book</a>
+            <span class="time">about an hour</span>
+            <p>
+              <em>The Solipsistic Simulation Incubator</em>, second edition, by
+              Michael Jonsson. Six chapters, an afterword on its limits, and two
+              appendices. Read it <a href="read.html">on this site</a>, as a
+              <a href="the-solipsistic-simulation-incubator-second-edition.pdf">PDF</a>
+              of 64 pages, or as an
+              <a href="the-solipsistic-simulation-incubator-second-edition.epub">EPUB</a>
+              for Apple Books, Kobo and Kindle.
+            </p>
+          </div>
+          <div>
+            <a class="name" href="the-incubator.html">Four essays</a>
+            <span class="time">12 to 14 min each</span>
+            <p>
+              The Incubator Series. Each essay takes one part of the idea and
+              stays with it:
+              <a href="the-incubator.html">The Incubator</a>,
+              <a href="the-echo-problem.html">The Echo Problem</a>,
+              <a href="the-innovation-cascade.html">The Innovation Cascade</a>
+              and
+              <a href="the-reunion-hypothesis.html">The Reunion Hypothesis</a>.
+            </p>
+          </div>
+          <div>
+            <a class="name" href="./">A song</a>
+            <span class="time">on the front page</span>
+            <p>
+              “Ten Billion Worlds and One of Them’s Mine.” It sits near the end
+              of the front page, just before the book. Nothing loads from
+              YouTube until you press play.
+            </p>
+          </div>
+          <div>
+            <a class="name" href="souls/">Ten Billion Souls</a>
+            <span class="time">a preview</span>
+            <p>
+              The idea made into a place. A dark map of ten billion sealed
+              lives that you can fly through. Fifty are lit, and each of those
+              has a life in nine moments and a painted portrait.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════ III ═══════════════════════════ -->
+      <section id="start">
+        <p class="sec-no" aria-hidden="true">III</p>
+        <h2>Where to start</h2>
+
+        <h3>If you have ten minutes</h3>
+        <p>
+          Open <a href="./">the front page</a> and scroll. Once you leave the
+          title page, a thin bar at the top says which section you are in and
+          how many minutes are left. The page has no bottom: when you reach the
+          end it begins again, and the title page counts the revolution. The
+          engraved ring at the foot of the title page stretches the stars. It
+          does nothing else.
+        </p>
+
+        <h3>If you have an hour</h3>
+        <p>
+          Read <a href="read.html">the book</a>. The online reader opens with a
+          list of contents, so you can leave and come back to a chapter. If you
+          only read one part outside the six chapters, make it the afterword,
+          “The Honest Limits”, where the book says what it cannot prove.
+        </p>
+
+        <h3>If one question is pulling at you</h3>
+        <p>Go to the essay that takes it on. Each stands on its own.</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>The question</th>
+              <th>Essay</th>
+              <th>In the book</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Why would each consciousness be sealed off?</td>
+              <td><a href="the-incubator.html">The Incubator</a></td>
+              <td>Chapter one</td>
+            </tr>
+            <tr>
+              <td>Then what are the people I love?</td>
+              <td><a href="the-echo-problem.html">The Echo Problem</a></td>
+              <td>Chapter three</td>
+            </tr>
+            <tr>
+              <td>Why do discoveries arrive to several people at once?</td>
+              <td><a href="the-innovation-cascade.html">The Innovation Cascade</a></td>
+              <td>Chapter five</td>
+            </tr>
+            <tr>
+              <td>What is all of it for?</td>
+              <td><a href="the-reunion-hypothesis.html">The Reunion Hypothesis</a></td>
+              <td>Chapter six</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>If you would rather look than read</h3>
+        <p>
+          Watch <a href="souls/?tour">the tour of the souls</a>, which flies
+          itself and takes about two minutes. Or go straight to one life:
+          <a href="souls/#4203118557">soul #4,203,118,557</a>, Tordis Aune, born
+          in a ferry town in west Norway in 1951. Then come back to
+          <a href="#around">part VI</a> when you want to steer.
+        </p>
+      </section>
+
+      <!-- ═══════════════════════════ IV ═══════════════════════════ -->
+      <section id="words">
+        <p class="sec-no" aria-hidden="true">IV</p>
+        <h2>The words</h2>
+
+        <p>
+          The book uses a handful of ordinary words in a particular way. These
+          are the ones you will meet everywhere on the site.
+        </p>
+
+        <dl class="gloss">
+          <div>
+            <dt>Sealed</dt>
+            <dd>
+              Nobody can enter another person’s experience or prove it is
+              there. The book treats this as a specification, not a flaw.
+            </dd>
+          </div>
+          <div>
+            <dt>The incubator</dt>
+            <dd>
+              The sealed reality one consciousness lives in, set up for its
+              development. <em>A womb, not a prison.</em> Both are dark and
+              confined. A womb develops what is in it, and has a term.
+            </dd>
+          </div>
+          <div>
+            <dt>Echo</dt>
+            <dd>
+              A person as they appear in your reality: a rendering kept in step
+              with a real consciousness living in its own.
+              <em>A window, not a mirror.</em> Not a hallucination and not a
+              scripted character.
+            </dd>
+          </div>
+          <div>
+            <dt>The engine</dt>
+            <dd>
+              What draws your reality. Almost all of it is shared with
+              everyone: gravity, the periodic table, the coastline of Chile. A
+              thin layer answers to you, and it reads what your body holds, not
+              what you say you believe. <em>It renders from the flinch.</em>
+            </dd>
+          </div>
+          <div>
+            <dt>The Director</dt>
+            <dd>
+              The idea that difficulty is kept at the edge of what you can
+              take, and that the same trouble comes back in new clothes until
+              it is met. The book limits this hard: it does not explain why
+              suffering exists, and it is never to be said to someone who is
+              hurting.
+            </dd>
+          </div>
+          <div>
+            <dt>The cascade</dt>
+            <dd>
+              Breakthroughs arrive in batches, to several people at once, like
+              the telephone filed twice on one day in 1876. In the picture they
+              are released, not invented. Being early looks exactly like being
+              wrong.
+            </dd>
+          </div>
+          <div>
+            <dt>Depth</dt>
+            <dd>
+              What a sealed life builds: the quality of having lived something.
+              It cannot be undone, and it does not go dark when the life does.
+            </dd>
+          </div>
+          <div>
+            <dt>The whole</dt>
+            <dd>
+              All consciousness together. It did not break apart to remember
+              itself. It broke apart to become something it could not become
+              while whole, so coming back together is not a return.
+            </dd>
+          </div>
+          <div>
+            <dt>The pact</dt>
+            <dd>
+              The one rule. If this way of looking leaves you kinder to no one
+              and superior to everyone, it is broken. Put it down.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ═══════════════════════════ V ═══════════════════════════ -->
+      <section id="souls">
+        <p class="sec-no" aria-hidden="true">V</p>
+        <h2>Ten Billion Souls</h2>
+
+        <p>
+          The book says every consciousness lives in its own sealed reality.
+          <a href="souls/">Ten Billion Souls</a> makes that a place you can
+          visit. There are ten billion souls. Each has a number, a universe of
+          its own, and a life told in nine moments. Almost all of them are
+          sealed and dark. A soul whose life can be read is lit. Today fifty
+          are.
+        </p>
+        <p>
+          No screen can draw ten billion points, so the map is seen at four
+          depths. The first three look alike: points hung in the dark, broken
+          by cracks. Only what a point stands for changes.
+        </p>
+
+        <figure class="key">
+          <div>
+            <svg viewBox="-50 -50 100 100" role="img" aria-label="The whole: a broken shell of points, one of them red"><circle r="49"/><circle r="46" stroke-dasharray="1 4"/><circle class="d" cx="-21.3" cy="-1.2" r="0.75" opacity="0.6"/><circle class="d" cx="-27.6" cy="-17.3" r="0.75" opacity="0.4"/><circle class="d" cx="14.8" cy="24" r="0.75" opacity="0.7"/><circle class="d" cx="27.5" cy="7.9" r="0.75" opacity="0.7"/><circle class="d" cx="-16.1" cy="-6.6" r="0.75" opacity="0.4"/><circle class="d" cx="28.3" cy="6.4" r="0.75" opacity="0.4"/><circle class="d" cx="-3.9" cy="-29.4" r="0.75" opacity="0.4"/><circle class="d" cx="28.8" cy="20.7" r="0.75" opacity="0.8"/><circle class="d" cx="-22.4" cy="-18.6" r="0.75" opacity="0.4"/><circle class="d" cx="24.3" cy="-17.6" r="0.75" opacity="0.6"/><circle class="d" cx="27.2" cy="16.1" r="0.75" opacity="0.7"/><circle class="d" cx="-23.5" cy="1.5" r="0.75" opacity="0.4"/><circle class="d" cx="2.3" cy="-26.9" r="0.75" opacity="0.5"/><circle class="d" cx="-7.5" cy="-28.7" r="0.75" opacity="0.9"/><circle class="d" cx="0.1" cy="-27" r="0.75" opacity="0.4"/><circle class="d" cx="-40" cy="0.8" r="0.75" opacity="0.7"/><circle class="d" cx="-9.7" cy="-25.5" r="0.75" opacity="0.6"/><circle class="d" cx="-33" cy="6.2" r="0.75" opacity="0.6"/><circle class="d" cx="33.1" cy="-4" r="0.75" opacity="0.7"/><circle class="d" cx="25.4" cy="0.3" r="0.75" opacity="0.7"/><circle class="d" cx="7.7" cy="27.5" r="0.75" opacity="0.7"/><circle class="d" cx="0.9" cy="-18.5" r="0.75" opacity="0.7"/><circle class="d" cx="20.1" cy="0.8" r="0.75" opacity="0.6"/><circle class="d" cx="4.5" cy="-30.2" r="0.75" opacity="0.9"/><circle class="d" cx="-16.6" cy="10.9" r="0.75" opacity="0.9"/><circle class="d" cx="-26.2" cy="-6.7" r="0.75" opacity="0.4"/><circle class="d" cx="-31.6" cy="9.4" r="0.75" opacity="0.6"/><circle class="d" cx="39.2" cy="-1.3" r="0.75" opacity="0.5"/><circle class="d" cx="-21.6" cy="2.7" r="0.75" opacity="0.8"/><circle class="d" cx="19" cy="23.3" r="0.75" opacity="0.6"/><circle class="d" cx="1.6" cy="-25.6" r="0.75" opacity="0.7"/><circle class="d" cx="31.5" cy="-15.2" r="0.75" opacity="0.9"/><circle class="d" cx="-33.8" cy="9.7" r="0.75" opacity="0.4"/><circle class="d" cx="-1.5" cy="-21.1" r="0.75" opacity="0.7"/><circle class="d" cx="1" cy="-23.6" r="0.75" opacity="0.5"/><circle class="d" cx="20.5" cy="-11.6" r="0.75" opacity="0.7"/><circle class="d" cx="-6.3" cy="25.8" r="0.75" opacity="0.6"/><circle class="d" cx="11.9" cy="28.8" r="0.75" opacity="0.5"/><circle class="d" cx="-20.4" cy="23" r="0.75" opacity="0.7"/><circle class="d" cx="36.5" cy="-8.2" r="0.75" opacity="0.4"/><circle class="d" cx="11.5" cy="9.6" r="0.75" opacity="0.5"/><circle class="d" cx="10.6" cy="-23.9" r="0.75" opacity="0.4"/><circle class="d" cx="12.6" cy="-10.8" r="0.75" opacity="0.6"/><circle class="d" cx="1.7" cy="-26.9" r="0.75" opacity="0.7"/><circle class="d" cx="27.6" cy="22" r="0.75" opacity="0.6"/><circle class="d" cx="-23.7" cy="23.2" r="0.75" opacity="0.8"/><circle class="d" cx="12.9" cy="14" r="0.75" opacity="0.4"/><circle class="d" cx="-2.5" cy="25.5" r="0.75" opacity="0.7"/><circle class="d" cx="1.7" cy="-22.2" r="0.75" opacity="0.4"/><circle class="d" cx="2.4" cy="25.4" r="0.75" opacity="0.5"/><circle class="d" cx="37.9" cy="-5.7" r="0.75" opacity="0.6"/><circle class="d" cx="3.8" cy="-29.6" r="0.75" opacity="0.8"/><circle class="d" cx="-1.3" cy="27.9" r="0.75" opacity="0.7"/><circle class="d" cx="-28.5" cy="-3.6" r="0.75" opacity="0.5"/><circle class="d" cx="-39.3" cy="-1.2" r="0.75" opacity="0.7"/><circle class="d" cx="-31.1" cy="4.9" r="0.75" opacity="0.9"/><circle class="d" cx="12.4" cy="12.3" r="0.75" opacity="0.5"/><circle class="d" cx="2" cy="12.2" r="0.75" opacity="0.8"/><circle class="d" cx="-6.8" cy="-14.1" r="0.75" opacity="0.4"/><circle class="d" cx="25" cy="-8.6" r="0.75" opacity="0.4"/><circle class="d" cx="-29" cy="19.4" r="0.75" opacity="0.6"/><circle class="d" cx="21.8" cy="-16.4" r="0.75" opacity="0.7"/><circle class="d" cx="17.9" cy="-27.6" r="0.75" opacity="0.5"/><circle class="d" cx="-23" cy="1.3" r="0.75" opacity="0.7"/><circle class="d" cx="-31.5" cy="10.4" r="0.75" opacity="0.6"/><circle class="d" cx="19.5" cy="21.9" r="0.75" opacity="0.8"/><circle class="d" cx="-36.4" cy="2.2" r="0.75" opacity="0.7"/><circle class="d" cx="-0.9" cy="-27.5" r="0.75" opacity="0.6"/><circle class="d" cx="-1.6" cy="-25.8" r="0.75" opacity="0.4"/><circle class="d" cx="-32.7" cy="10" r="0.75" opacity="0.8"/><circle class="d" cx="18.6" cy="13.2" r="0.75" opacity="0.5"/><circle class="d" cx="-21.1" cy="2.9" r="0.75" opacity="0.7"/><circle class="d" cx="-26.1" cy="3.6" r="0.75" opacity="0.5"/><circle class="d" cx="32.5" cy="-3.4" r="0.75" opacity="0.8"/><circle class="d" cx="-13.9" cy="15" r="0.75" opacity="0.5"/><circle class="d" cx="-12.1" cy="-21.8" r="0.75" opacity="0.4"/><circle class="d" cx="10" cy="-23.1" r="0.75" opacity="0.5"/><circle class="d" cx="32.3" cy="-11.1" r="0.75" opacity="0.5"/><circle class="d" cx="-34.3" cy="6.3" r="0.75" opacity="0.7"/><circle class="d" cx="22.8" cy="-5.6" r="0.75" opacity="0.8"/><circle class="d" cx="-16" cy="-25.6" r="0.75" opacity="0.5"/><circle class="d" cx="-8.2" cy="-30.1" r="0.75" opacity="0.9"/><circle class="d" cx="-27.5" cy="4.6" r="0.75" opacity="0.4"/><circle class="d" cx="-24.8" cy="-17.6" r="0.75" opacity="0.7"/><circle class="d" cx="24.2" cy="-16.9" r="0.75" opacity="0.7"/><circle class="d" cx="-35.4" cy="8.2" r="0.75" opacity="0.7"/><circle class="d" cx="-0.8" cy="17.7" r="0.75" opacity="0.8"/><circle class="d" cx="23.1" cy="21.4" r="0.75" opacity="0.7"/><circle class="d" cx="9.5" cy="-21.5" r="0.75" opacity="0.8"/><circle class="d" cx="8" cy="24.2" r="0.75" opacity="0.7"/><circle class="d" cx="-31.3" cy="10.4" r="0.75" opacity="0.6"/><circle class="d" cx="15" cy="-28.5" r="0.75" opacity="0.5"/><circle class="d" cx="29.3" cy="0.1" r="0.75" opacity="0.6"/><circle class="d" cx="8.9" cy="-19.2" r="0.75" opacity="0.7"/><circle class="d" cx="37.2" cy="5.6" r="0.75" opacity="0.9"/><circle class="d" cx="-36" cy="3.1" r="0.75" opacity="0.5"/><circle class="d" cx="1.1" cy="14" r="0.75" opacity="0.9"/><circle class="d" cx="17.4" cy="25.5" r="0.75" opacity="0.7"/><circle class="d" cx="-8.3" cy="-26.3" r="0.75" opacity="0.5"/><circle class="d" cx="10.3" cy="-16.5" r="0.75" opacity="0.7"/><circle class="d" cx="8" cy="-27.3" r="0.75" opacity="0.7"/><circle class="d" cx="-23.4" cy="7.7" r="0.75" opacity="0.5"/><circle class="d" cx="9.3" cy="-16.8" r="0.75" opacity="0.5"/><circle class="d" cx="8.6" cy="-25.7" r="0.75" opacity="0.7"/><circle class="d" cx="3.3" cy="31.1" r="0.75" opacity="0.6"/><circle class="d" cx="1.2" cy="22" r="0.75" opacity="0.8"/><circle class="d" cx="15" cy="-22.7" r="0.75" opacity="0.4"/><circle class="d" cx="-36.9" cy="9.8" r="0.75" opacity="0.6"/><circle class="d" cx="-10.7" cy="-24.4" r="0.75" opacity="0.8"/><circle class="d" cx="-25.8" cy="23" r="0.75" opacity="0.4"/><circle class="d" cx="-24.3" cy="6.6" r="0.75" opacity="0.4"/><circle class="d" cx="11.6" cy="11" r="0.75" opacity="0.5"/><circle class="d" cx="-24.7" cy="-8" r="0.75" opacity="0.9"/><circle class="d" cx="28.7" cy="-19.6" r="0.75" opacity="0.5"/><circle class="d" cx="21.4" cy="-12.1" r="0.75" opacity="0.8"/><circle class="d" cx="34.8" cy="-6.9" r="0.75" opacity="0.6"/><circle class="d" cx="12.4" cy="-20.7" r="0.75" opacity="0.8"/><circle class="d" cx="-30.4" cy="8.4" r="0.75" opacity="0.5"/><circle class="d" cx="-15.4" cy="-7.1" r="0.75" opacity="0.6"/><circle class="d" cx="6.2" cy="-16.1" r="0.75" opacity="0.6"/><circle class="d" cx="15.8" cy="-13.7" r="0.75" opacity="0.9"/><circle class="d" cx="30.1" cy="-14.5" r="0.75" opacity="0.7"/><circle class="d" cx="-37.4" cy="-7.8" r="0.75" opacity="0.6"/><circle class="d" cx="31.9" cy="-13" r="0.75" opacity="0.4"/><circle class="d" cx="33.3" cy="-9.3" r="0.75" opacity="0.4"/><circle class="d" cx="17.5" cy="28" r="0.75" opacity="0.8"/><circle class="d" cx="32.4" cy="-3.6" r="0.75" opacity="0.6"/><circle class="d" cx="-14.8" cy="-28.5" r="0.75" opacity="0.7"/><circle class="d" cx="16.1" cy="-14.3" r="0.75" opacity="0.5"/><circle class="d" cx="-14.8" cy="2.9" r="0.75" opacity="0.6"/><circle class="d" cx="-0.7" cy="25.6" r="0.75" opacity="0.6"/><circle class="d" cx="24.2" cy="-20.2" r="0.75" opacity="0.6"/><circle class="d" cx="-6.7" cy="25.1" r="0.75" opacity="0.7"/><circle class="d" cx="36.5" cy="-9" r="0.75" opacity="0.5"/><circle class="d" cx="-8.7" cy="-14.2" r="0.75" opacity="0.8"/><circle class="d" cx="35.5" cy="-10.5" r="0.75" opacity="0.7"/><circle class="d" cx="27.4" cy="-19.5" r="0.75" opacity="0.7"/><circle class="d" cx="-26.2" cy="-20.3" r="0.75" opacity="0.9"/><circle class="d" cx="29.1" cy="5.3" r="0.75" opacity="0.6"/><circle class="d" cx="-35.6" cy="-5.4" r="0.75" opacity="0.7"/><circle class="d" cx="26.2" cy="-18.7" r="0.75" opacity="0.5"/><circle class="d" cx="-36.3" cy="-0.9" r="0.75" opacity="0.4"/><circle class="d" cx="-15.6" cy="17.8" r="0.75" opacity="0.8"/><circle class="d" cx="-29.9" cy="-14" r="0.75" opacity="0.7"/><circle class="d" cx="17.2" cy="2.8" r="0.75" opacity="0.5"/><circle class="d" cx="21.3" cy="6.6" r="0.75" opacity="0.8"/><circle class="d" cx="-8.8" cy="13.7" r="0.75" opacity="0.9"/><circle class="d" cx="-4.3" cy="18.8" r="0.75" opacity="0.6"/><circle class="d" cx="-6.6" cy="-14.6" r="0.75" opacity="0.5"/><circle class="d" cx="8.3" cy="-15.9" r="0.75" opacity="0.9"/><circle class="d" cx="0.6" cy="-29.6" r="0.75" opacity="0.9"/><circle class="d" cx="-38.5" cy="-4.6" r="0.75" opacity="0.8"/><circle class="d" cx="-0.6" cy="-17.9" r="0.75" opacity="0.4"/><circle class="d" cx="24.3" cy="-12.3" r="0.75" opacity="0.5"/><circle class="d" cx="-7.2" cy="-16.5" r="0.75" opacity="0.7"/><circle class="d" cx="3.3" cy="30.3" r="0.75" opacity="0.9"/><circle class="d" cx="21.2" cy="-1.3" r="0.75" opacity="0.7"/><circle class="d" cx="30.6" cy="-6" r="0.75" opacity="0.4"/><circle class="d" cx="-3.9" cy="25.4" r="0.75" opacity="0.4"/><circle class="d" cx="-38.8" cy="0.2" r="0.75" opacity="0.8"/><circle class="d" cx="-13.7" cy="21.3" r="0.75" opacity="0.8"/><circle class="d" cx="17.1" cy="15.7" r="0.75" opacity="0.8"/><circle class="d" cx="1.9" cy="-30.6" r="0.75" opacity="0.4"/><circle class="d" cx="-11.9" cy="-21.5" r="0.75" opacity="0.4"/><circle class="d" cx="-35.6" cy="12.2" r="0.75" opacity="0.5"/><circle class="d" cx="-7.4" cy="-28" r="0.75" opacity="0.4"/><circle class="d" cx="9.1" cy="29.3" r="0.75" opacity="0.5"/><circle class="d" cx="10.8" cy="23.3" r="0.75" opacity="0.8"/><circle class="d" cx="21.3" cy="-14.2" r="0.75" opacity="0.7"/><circle class="d" cx="-37" cy="-6.7" r="0.75" opacity="0.8"/><circle class="d" cx="-12.7" cy="-18.5" r="0.75" opacity="0.4"/><circle class="d" cx="-2.4" cy="-19.6" r="0.75" opacity="0.5"/><circle class="d" cx="-5.4" cy="-23.7" r="0.75" opacity="0.6"/><circle class="d" cx="12.1" cy="26" r="0.75" opacity="0.4"/><circle class="d" cx="6.4" cy="13.7" r="0.75" opacity="0.9"/><circle class="d" cx="-6.6" cy="-23.4" r="0.75" opacity="0.9"/><circle class="d" cx="27" cy="3.7" r="0.75" opacity="0.5"/><circle class="d" cx="-24.5" cy="-14.5" r="0.75" opacity="0.4"/><circle class="d" cx="15.4" cy="18.9" r="0.75" opacity="0.4"/><circle class="d" cx="15.5" cy="-28.7" r="0.75" opacity="0.6"/><circle class="d" cx="-14.5" cy="-22" r="0.75" opacity="0.9"/><circle class="d" cx="38.4" cy="-4.1" r="0.75" opacity="0.8"/><circle class="d" cx="35.9" cy="7.6" r="0.75" opacity="0.4"/><circle class="d" cx="13.1" cy="21.5" r="0.75" opacity="0.4"/><circle class="d" cx="16.2" cy="-14.4" r="0.75" opacity="0.7"/><circle class="d" cx="-31.3" cy="6.1" r="0.75" opacity="0.6"/><circle class="d" cx="31.1" cy="-5.6" r="0.75" opacity="0.7"/><circle class="d" cx="4.8" cy="28.1" r="0.75" opacity="0.4"/><circle class="d" cx="6.8" cy="-21.7" r="0.75" opacity="0.7"/><circle class="d" cx="-3.5" cy="-12.5" r="0.75" opacity="0.5"/><circle class="v" cx="21.4" cy="-12.1" r="2"/></svg>
+            <p>
+              <b>The whole</b>
+              Each point is a cluster. There are 25,000, each with its own form
+              and its own colours.
+            </p>
+          </div>
+          <div>
+            <svg viewBox="-50 -50 100 100" role="img" aria-label="A cluster: a spiral of points, one of them red"><circle r="49"/><circle r="46" stroke-dasharray="1 4"/><circle class="d" cx="4.2" cy="6.6" r="0.75" opacity="0.5"/><circle class="d" cx="9.4" cy="-11.9" r="0.75" opacity="0.3"/><circle class="d" cx="-25.4" cy="-19.6" r="0.75" opacity="0.8"/><circle class="d" cx="24.2" cy="-5.9" r="0.75" opacity="0.7"/><circle class="d" cx="28.6" cy="-21.5" r="0.75" opacity="0.4"/><circle class="d" cx="-2.1" cy="-27.5" r="0.75" opacity="0.6"/><circle class="d" cx="-26.9" cy="25.4" r="0.75" opacity="0.7"/><circle class="d" cx="10.2" cy="26.7" r="0.75" opacity="0.6"/><circle class="d" cx="-16.9" cy="28" r="0.75" opacity="0.5"/><circle class="d" cx="8" cy="-31.4" r="0.75" opacity="0.4"/><circle class="d" cx="12.6" cy="21.4" r="0.75" opacity="0.6"/><circle class="d" cx="25.9" cy="3.9" r="0.75" opacity="0.3"/><circle class="d" cx="2.4" cy="0.7" r="0.75" opacity="0.6"/><circle class="d" cx="-6.4" cy="29.7" r="0.75" opacity="0.7"/><circle class="d" cx="-29.6" cy="-1.8" r="0.75" opacity="0.7"/><circle class="d" cx="11.1" cy="26.5" r="0.75" opacity="0.7"/><circle class="d" cx="-23" cy="-14.5" r="0.75" opacity="0.4"/><circle class="d" cx="29.2" cy="1.5" r="0.75" opacity="0.6"/><circle class="d" cx="-4.3" cy="-9" r="0.75" opacity="0.9"/><circle class="d" cx="12.6" cy="24.5" r="0.75" opacity="0.8"/><circle class="d" cx="21.2" cy="18.4" r="0.75" opacity="0.7"/><circle class="d" cx="-20.7" cy="-15" r="0.75" opacity="0.9"/><circle class="d" cx="-23.3" cy="-21.2" r="0.75" opacity="0.4"/><circle class="d" cx="-21" cy="5.1" r="0.75" opacity="0.8"/><circle class="d" cx="-27.3" cy="-10.2" r="0.75" opacity="0.4"/><circle class="d" cx="1.5" cy="-13.4" r="0.75" opacity="0.6"/><circle class="d" cx="-26.7" cy="-5.8" r="0.75" opacity="0.7"/><circle class="d" cx="-20.7" cy="4.7" r="0.75" opacity="0.8"/><circle class="d" cx="18.7" cy="-27.2" r="0.75" opacity="0.5"/><circle class="d" cx="-7.7" cy="12.8" r="0.75" opacity="0.4"/><circle class="d" cx="1.2" cy="8.5" r="0.75" opacity="0.7"/><circle class="d" cx="16.4" cy="25.3" r="0.75" opacity="0.8"/><circle class="d" cx="27.1" cy="14.5" r="0.75" opacity="0.4"/><circle class="d" cx="11.5" cy="26.7" r="0.75" opacity="0.7"/><circle class="d" cx="21.7" cy="15.6" r="0.75" opacity="0.4"/><circle class="d" cx="-12.1" cy="26.5" r="0.75" opacity="0.4"/><circle class="d" cx="-6" cy="-28.1" r="0.75" opacity="0.7"/><circle class="d" cx="-7.5" cy="-1.2" r="0.75" opacity="0.5"/><circle class="d" cx="4.3" cy="6.8" r="0.75" opacity="0.4"/><circle class="d" cx="-23" cy="5" r="0.75" opacity="0.8"/><circle class="d" cx="-17.4" cy="11.6" r="0.75" opacity="0.6"/><circle class="d" cx="13.4" cy="-12.8" r="0.75" opacity="0.4"/><circle class="d" cx="9.3" cy="-26.7" r="0.75" opacity="0.5"/><circle class="d" cx="-5.2" cy="-0.5" r="0.75" opacity="0.7"/><circle class="d" cx="24.7" cy="-24.2" r="0.75" opacity="0.3"/><circle class="d" cx="-15.8" cy="10.3" r="0.75" opacity="0.4"/><circle class="d" cx="21.6" cy="11" r="0.75" opacity="0.8"/><circle class="d" cx="17.3" cy="-30.2" r="0.75" opacity="0.8"/><circle class="d" cx="-21.2" cy="-22.2" r="0.75" opacity="0.7"/><circle class="d" cx="-25.8" cy="-9.7" r="0.75" opacity="0.6"/><circle class="d" cx="-7.5" cy="12.8" r="0.75" opacity="0.6"/><circle class="d" cx="-16.5" cy="25.3" r="0.75" opacity="0.7"/><circle class="d" cx="-10.1" cy="10.4" r="0.75" opacity="0.6"/><circle class="d" cx="-11.9" cy="-27.4" r="0.75" opacity="0.5"/><circle class="d" cx="2.2" cy="0.2" r="0.75" opacity="0.6"/><circle class="d" cx="-12.8" cy="10.7" r="0.75" opacity="0.4"/><circle class="d" cx="27" cy="-0.8" r="0.75" opacity="0.6"/><circle class="d" cx="7.3" cy="-12.4" r="0.75" opacity="0.3"/><circle class="d" cx="6.6" cy="-12.4" r="0.75" opacity="0.5"/><circle class="d" cx="-16.5" cy="28.1" r="0.75" opacity="0.5"/><circle class="d" cx="-6.2" cy="-1" r="0.75" opacity="0.7"/><circle class="d" cx="1.8" cy="7.9" r="0.75" opacity="0.7"/><circle class="d" cx="8" cy="-11.9" r="0.75" opacity="0.7"/><circle class="d" cx="-16.8" cy="5.9" r="0.75" opacity="0.5"/><circle class="d" cx="18.6" cy="17.7" r="0.75" opacity="0.9"/><circle class="d" cx="-5.1" cy="-7.1" r="0.75" opacity="0.4"/><circle class="d" cx="17.5" cy="-10.1" r="0.75" opacity="0.9"/><circle class="d" cx="13.7" cy="-30.7" r="0.75" opacity="0.8"/><circle class="d" cx="-16.6" cy="8.1" r="0.75" opacity="0.4"/><circle class="d" cx="12.6" cy="-12.5" r="0.75" opacity="0.6"/><circle class="d" cx="1.4" cy="12" r="0.75" opacity="0.6"/><circle class="d" cx="23" cy="10.1" r="0.75" opacity="0.7"/><circle class="d" cx="20.9" cy="-6.8" r="0.75" opacity="0.5"/><circle class="d" cx="-23.6" cy="-17" r="0.75" opacity="0.7"/><circle class="d" cx="-2.4" cy="-29.9" r="0.75" opacity="0.3"/><circle class="d" cx="-1.1" cy="10.2" r="0.75" opacity="0.9"/><circle class="d" cx="-9.4" cy="-27.1" r="0.75" opacity="0.8"/><circle class="d" cx="20.1" cy="-11.5" r="0.75" opacity="0.4"/><circle class="d" cx="-6.1" cy="13" r="0.75" opacity="0.9"/><circle class="d" cx="24.1" cy="1.9" r="0.75" opacity="0.7"/><circle class="d" cx="-25.6" cy="24.6" r="0.75" opacity="0.9"/><circle class="d" cx="-26.7" cy="21.6" r="0.75" opacity="0.4"/><circle class="d" cx="27.1" cy="2.9" r="0.75" opacity="0.7"/><circle class="d" cx="-0.1" cy="31.6" r="0.75" opacity="0.6"/><circle class="d" cx="-20.6" cy="-13.8" r="0.75" opacity="0.7"/><circle class="d" cx="-4.1" cy="31.9" r="0.75" opacity="0.7"/><circle class="d" cx="1.9" cy="-12.9" r="0.75" opacity="0.6"/><circle class="d" cx="-6.2" cy="-3.4" r="0.75" opacity="0.9"/><circle class="d" cx="-19.1" cy="5.7" r="0.75" opacity="0.9"/><circle class="d" cx="-11.2" cy="8.8" r="0.75" opacity="0.9"/><circle class="d" cx="-0.9" cy="-9.7" r="0.75" opacity="0.4"/><circle class="d" cx="10.6" cy="-29.2" r="0.75" opacity="0.3"/><circle class="d" cx="16" cy="18.2" r="0.75" opacity="0.9"/><circle class="d" cx="-20.5" cy="-24" r="0.75" opacity="0.5"/><circle class="d" cx="-11.5" cy="30.5" r="0.75" opacity="0.8"/><circle class="d" cx="3.9" cy="1" r="0.75" opacity="0.7"/><circle class="d" cx="-7.2" cy="12.3" r="0.75" opacity="0.8"/><circle class="d" cx="2.1" cy="8.8" r="0.75" opacity="0.6"/><circle class="d" cx="1" cy="-27.1" r="0.75" opacity="0.3"/><circle class="d" cx="19.8" cy="-10.7" r="0.75" opacity="0.6"/><circle class="d" cx="14.5" cy="-10.9" r="0.75" opacity="0.7"/><circle class="d" cx="24.1" cy="10.8" r="0.75" opacity="0.7"/><circle class="d" cx="-22" cy="-3.5" r="0.75" opacity="0.5"/><circle class="d" cx="-26" cy="0.6" r="0.75" opacity="0.8"/><circle class="d" cx="4.2" cy="9.1" r="0.75" opacity="0.3"/><circle class="d" cx="-5.9" cy="-6.2" r="0.75" opacity="0.6"/><circle class="d" cx="1" cy="-14.7" r="0.75" opacity="0.9"/><circle class="d" cx="-17.5" cy="-20.5" r="0.75" opacity="0.8"/><circle class="d" cx="3.7" cy="0.8" r="0.75" opacity="0.8"/><circle class="d" cx="-28.8" cy="-12.6" r="0.75" opacity="0.4"/><circle class="d" cx="5.8" cy="4.4" r="0.75" opacity="0.8"/><circle class="d" cx="-13.9" cy="8.4" r="0.75" opacity="0.8"/><circle class="d" cx="17" cy="22.5" r="0.75" opacity="0.6"/><circle class="d" cx="22.1" cy="-25.9" r="0.75" opacity="0.4"/><circle class="d" cx="-25.5" cy="-0.1" r="0.75" opacity="0.8"/><circle class="d" cx="-3.9" cy="-11.4" r="0.75" opacity="0.6"/><circle class="d" cx="3" cy="-9.1" r="0.75" opacity="0.5"/><circle class="d" cx="-21" cy="9" r="0.75" opacity="0.5"/><circle class="d" cx="5.1" cy="2.9" r="0.75" opacity="0.6"/><circle class="d" cx="3.2" cy="9.8" r="0.75" opacity="0.9"/><circle class="d" cx="-5.8" cy="-4.7" r="0.75" opacity="0.4"/><circle class="d" cx="-0.6" cy="-28.8" r="0.75" opacity="0.6"/><circle class="d" cx="-28.3" cy="-1.2" r="0.75" opacity="0.8"/><circle class="d" cx="-14.3" cy="-22" r="0.75" opacity="0.4"/><circle class="d" cx="-2.3" cy="12.9" r="0.75" opacity="0.7"/><circle class="d" cx="-25.9" cy="25.7" r="0.75" opacity="0.4"/><circle class="d" cx="5.6" cy="7.6" r="0.75" opacity="0.3"/><circle class="d" cx="-7.2" cy="12.8" r="0.75" opacity="0.4"/><circle class="d" cx="-6.4" cy="-1.9" r="0.75" opacity="0.6"/><circle class="d" cx="-8.4" cy="-29.1" r="0.75" opacity="0.8"/><circle class="d" cx="1.1" cy="-9" r="0.75" opacity="0.3"/><circle class="d" cx="10.7" cy="-30.6" r="0.75" opacity="0.4"/><circle class="d" cx="-18.4" cy="27.9" r="0.75" opacity="0.5"/><circle class="d" cx="7.3" cy="-26.5" r="0.75" opacity="0.3"/><circle class="d" cx="25.6" cy="7.5" r="0.75" opacity="0.8"/><circle class="d" cx="13" cy="-27.9" r="0.75" opacity="0.9"/><circle class="d" cx="18" cy="-7.3" r="0.75" opacity="0.6"/><circle class="d" cx="6.4" cy="2.6" r="0.75" opacity="0.8"/><circle class="d" cx="30.1" cy="3.6" r="0.75" opacity="0.8"/><circle class="d" cx="-24.6" cy="-20.9" r="0.75" opacity="0.8"/><circle class="d" cx="8.8" cy="29.9" r="0.75" opacity="0.8"/><circle class="d" cx="-3.2" cy="-1.4" r="0.75" opacity="0.7"/><circle class="d" cx="-25.3" cy="25.8" r="0.75" opacity="0.6"/><circle class="d" cx="-6.8" cy="-6.9" r="0.75" opacity="0.7"/><circle class="d" cx="-25.3" cy="-9.8" r="0.75" opacity="0.3"/><circle class="d" cx="-16.3" cy="28.2" r="0.75" opacity="0.7"/><circle class="d" cx="-1.8" cy="-9.8" r="0.75" opacity="0.8"/><circle class="d" cx="-0.8" cy="10.4" r="0.75" opacity="0.8"/><circle class="d" cx="4.9" cy="4.8" r="0.75" opacity="0.7"/><circle class="d" cx="-14.9" cy="-21" r="0.75" opacity="0.8"/><circle class="d" cx="23.4" cy="1.5" r="0.75" opacity="0.8"/><circle class="d" cx="13.3" cy="-10.2" r="0.75" opacity="0.7"/><circle class="d" cx="-24.2" cy="-4.1" r="0.75" opacity="0.6"/><circle class="d" cx="-27.3" cy="-7.5" r="0.75" opacity="0.4"/><circle class="d" cx="-1.4" cy="-10.5" r="0.75" opacity="0.4"/><circle class="d" cx="4.2" cy="-27.7" r="0.75" opacity="0.8"/><circle class="d" cx="-28.2" cy="-8.9" r="0.75" opacity="0.6"/><circle class="d" cx="-20.7" cy="8.8" r="0.75" opacity="0.9"/><circle class="d" cx="-26.1" cy="-4.5" r="0.75" opacity="0.8"/><circle class="d" cx="22.7" cy="-9.5" r="0.75" opacity="0.5"/><circle class="d" cx="-30.9" cy="21.6" r="0.75" opacity="0.9"/><circle class="d" cx="15.9" cy="-30.3" r="0.75" opacity="0.3"/><circle class="d" cx="20.1" cy="22.5" r="0.75" opacity="0.4"/><circle class="d" cx="-14.6" cy="10.9" r="0.75" opacity="0.8"/><circle class="d" cx="23.5" cy="-2.5" r="0.75" opacity="0.6"/><circle class="d" cx="-2.2" cy="11.6" r="0.75" opacity="0.8"/><circle class="d" cx="-21" cy="26.9" r="0.75" opacity="0.5"/><circle class="d" cx="14.4" cy="-13.9" r="0.75" opacity="0.3"/><circle class="d" cx="-9.5" cy="30" r="0.75" opacity="0.6"/><circle class="d" cx="-16.4" cy="-20.9" r="0.75" opacity="0.6"/><circle class="d" cx="-25.1" cy="4.3" r="0.75" opacity="0.6"/><circle class="d" cx="-2.7" cy="-31" r="0.75" opacity="0.5"/><circle class="d" cx="-10.3" cy="13.1" r="0.75" opacity="0.5"/><circle class="d" cx="3.5" cy="7.2" r="0.75" opacity="0.4"/><circle class="d" cx="-18.6" cy="-23.2" r="0.75" opacity="0.3"/><circle class="d" cx="25.2" cy="6.7" r="0.75" opacity="0.3"/><circle class="d" cx="-25" cy="-9.2" r="0.75" opacity="0.6"/><circle class="d" cx="-23.1" cy="1.3" r="0.75" opacity="0.6"/><circle class="d" cx="-8.8" cy="-8.7" r="0.75" opacity="0.5"/><circle class="d" cx="17.7" cy="17.4" r="0.75" opacity="0.7"/><circle class="d" cx="-3.2" cy="-7.6" r="0.75" opacity="0.7"/><circle class="d" cx="18" cy="-5.8" r="0.75" opacity="0.4"/><circle class="d" cx="2.2" cy="-27.2" r="0.75" opacity="0.4"/><circle class="d" cx="-30.3" cy="-8.1" r="0.75" opacity="0.8"/><circle class="d" cx="2.7" cy="-0.5" r="0.75" opacity="0.8"/><circle class="d" cx="-14.3" cy="29.4" r="0.75" opacity="0.6"/><circle class="d" cx="20.6" cy="-5" r="0.75" opacity="0.6"/><circle class="d" cx="-20.7" cy="-12.9" r="0.75" opacity="0.6"/><circle class="d" cx="2.6" cy="-31.1" r="0.75" opacity="0.7"/><circle class="d" cx="24.7" cy="3.7" r="0.75" opacity="0.4"/><circle class="d" cx="-5.3" cy="28.9" r="0.75" opacity="0.5"/><circle class="d" cx="-26.3" cy="0.6" r="0.75" opacity="0.5"/><circle class="d" cx="2.9" cy="8.9" r="0.75" opacity="0.8"/><circle class="d" cx="-16.6" cy="29.4" r="0.75" opacity="0.6"/><circle class="d" cx="17" cy="-28.1" r="0.75" opacity="0.7"/><circle class="d" cx="2.6" cy="-29.8" r="0.75" opacity="0.8"/><circle class="d" cx="21.8" cy="-3.4" r="0.75" opacity="0.9"/><circle class="d" cx="-6.9" cy="29.9" r="0.75" opacity="0.4"/><circle class="d" cx="-13.6" cy="-22.3" r="0.75" opacity="0.8"/><circle class="d" cx="-14.3" cy="-24.2" r="0.75" opacity="0.6"/><circle class="d" cx="24.9" cy="16.3" r="0.75" opacity="0.6"/><circle class="d" cx="-26.3" cy="26.6" r="0.75" opacity="0.4"/><circle class="d" cx="-5.5" cy="-6.7" r="0.75" opacity="0.8"/><circle class="d" cx="-20.8" cy="10.4" r="0.75" opacity="0.8"/><circle class="d" cx="25.5" cy="10.2" r="0.75" opacity="0.5"/><circle class="d" cx="5.3" cy="26.4" r="0.75" opacity="0.3"/><circle class="d" cx="20.9" cy="-27.2" r="0.75" opacity="0.7"/><circle class="d" cx="-8.4" cy="-25.7" r="0.75" opacity="0.9"/><circle class="d" cx="-25.2" cy="2.1" r="0.75" opacity="0.4"/><circle class="d" cx="-1.6" cy="-10.1" r="0.75" opacity="0.8"/><circle class="v" cx="-21" cy="5.1" r="2"/></svg>
+            <p>
+              <b>A cluster</b>
+              Each point is one soul. There are 400,000 in every cluster, and
+              25,000 times 400,000 is ten billion.
+            </p>
+          </div>
+          <div>
+            <svg viewBox="-50 -50 100 100" role="img" aria-label="A soul: a small galaxy of days, nine of them bright and one of those red"><circle r="49"/><circle r="46" stroke-dasharray="1 4"/><circle class="d" cx="0.1" cy="22.5" r="0.6" opacity="0.4"/><circle class="d" cx="24" cy="-14.2" r="0.6" opacity="0.6"/><circle class="d" cx="-18.4" cy="19.8" r="0.6" opacity="0.9"/><circle class="d" cx="-27.3" cy="-21.5" r="0.6" opacity="0.8"/><circle class="d" cx="0.9" cy="9.4" r="0.6" opacity="0.5"/><circle class="d" cx="33" cy="6.6" r="0.6" opacity="0.6"/><circle class="d" cx="9.3" cy="31.4" r="0.6" opacity="0.4"/><circle class="d" cx="-24" cy="-22.7" r="0.6" opacity="0.6"/><circle class="d" cx="30.9" cy="-0.2" r="0.6" opacity="0.4"/><circle class="d" cx="32.4" cy="-8.6" r="0.6" opacity="0.8"/><circle class="d" cx="6.2" cy="5.9" r="0.6" opacity="0.6"/><circle class="d" cx="8.6" cy="17.4" r="0.6" opacity="0.5"/><circle class="d" cx="2.5" cy="18.9" r="0.6" opacity="0.4"/><circle class="d" cx="-1.9" cy="-6.8" r="0.6" opacity="0.8"/><circle class="d" cx="-32.6" cy="-11.1" r="0.6" opacity="0.4"/><circle class="d" cx="-17" cy="-6.4" r="0.6" opacity="0.5"/><circle class="d" cx="-10.9" cy="-16.7" r="0.6" opacity="0.3"/><circle class="d" cx="4" cy="3" r="0.6" opacity="0.6"/><circle class="d" cx="-6.5" cy="9.4" r="0.6" opacity="0.5"/><circle class="d" cx="18.1" cy="26.4" r="0.6" opacity="0.5"/><circle class="d" cx="-3.3" cy="21" r="0.6" opacity="0.7"/><circle class="d" cx="-29" cy="9.2" r="0.6" opacity="0.7"/><circle class="d" cx="1.5" cy="19.3" r="0.6" opacity="0.5"/><circle class="d" cx="25.2" cy="20" r="0.6" opacity="0.4"/><circle class="d" cx="11.4" cy="-5.4" r="0.6" opacity="0.4"/><circle class="d" cx="-16.3" cy="-4.5" r="0.6" opacity="0.5"/><circle class="d" cx="32.5" cy="-5.1" r="0.6" opacity="0.4"/><circle class="d" cx="34.7" cy="-1" r="0.6" opacity="0.9"/><circle class="d" cx="-19.2" cy="-5.8" r="0.6" opacity="0.9"/><circle class="d" cx="24.7" cy="22.8" r="0.6" opacity="0.5"/><circle class="d" cx="-13.7" cy="18.7" r="0.6" opacity="0.7"/><circle class="d" cx="31.8" cy="-2.1" r="0.6" opacity="0.8"/><circle class="d" cx="-13.2" cy="17.8" r="0.6" opacity="0.3"/><circle class="d" cx="3.2" cy="-7.5" r="0.6" opacity="0.9"/><circle class="d" cx="-14.5" cy="-27.2" r="0.6" opacity="0.5"/><circle class="d" cx="19.6" cy="6.9" r="0.6" opacity="0.7"/><circle class="d" cx="-18" cy="-27.2" r="0.6" opacity="0.5"/><circle class="d" cx="14.6" cy="14" r="0.6" opacity="0.7"/><circle class="d" cx="-21" cy="16.3" r="0.6" opacity="0.6"/><circle class="d" cx="30.8" cy="9.1" r="0.6" opacity="0.3"/><circle class="d" cx="10.6" cy="-9.3" r="0.6" opacity="0.9"/><circle class="d" cx="-0.1" cy="-7.9" r="0.6" opacity="0.5"/><circle class="d" cx="13.8" cy="29.8" r="0.6" opacity="0.8"/><circle class="d" cx="20.7" cy="7.4" r="0.6" opacity="0.5"/><circle class="d" cx="27.8" cy="21.9" r="0.6" opacity="0.4"/><circle class="d" cx="16" cy="-0.7" r="0.6" opacity="0.7"/><circle class="d" cx="19.6" cy="-2.6" r="0.6" opacity="0.3"/><circle class="d" cx="-9.7" cy="6.2" r="0.6" opacity="0.7"/><circle class="d" cx="-0.2" cy="-18.9" r="0.6" opacity="0.7"/><circle class="d" cx="-22" cy="17.3" r="0.6" opacity="0.5"/><circle class="d" cx="3.9" cy="1" r="0.6" opacity="0.8"/><circle class="d" cx="-20.9" cy="-9.3" r="0.6" opacity="0.4"/><circle class="d" cx="-19.8" cy="-1.3" r="0.6" opacity="0.9"/><circle class="d" cx="1.5" cy="-7.5" r="0.6" opacity="0.6"/><circle class="d" cx="6.4" cy="31.8" r="0.6" opacity="0.4"/><circle class="d" cx="30.4" cy="3.5" r="0.6" opacity="0.4"/><circle class="d" cx="-33" cy="1.5" r="0.6" opacity="0.3"/><circle class="d" cx="24.9" cy="24.5" r="0.6" opacity="0.4"/><circle class="d" cx="20.3" cy="26.2" r="0.6" opacity="0.4"/><circle class="d" cx="-15.5" cy="-10.5" r="0.6" opacity="0.7"/><circle class="d" cx="11.8" cy="30.9" r="0.6" opacity="0.3"/><circle class="d" cx="30.4" cy="-5" r="0.6" opacity="0.6"/><circle class="d" cx="-0.7" cy="20.4" r="0.6" opacity="0.5"/><circle class="d" cx="10.2" cy="-21.8" r="0.6" opacity="0.8"/><circle class="d" cx="-32.8" cy="7" r="0.6" opacity="0.4"/><circle class="d" cx="15.9" cy="5.2" r="0.6" opacity="0.5"/><circle class="d" cx="-19.5" cy="19" r="0.6" opacity="0.8"/><circle class="d" cx="10" cy="-9.4" r="0.6" opacity="0.6"/><circle class="d" cx="-20.3" cy="-24" r="0.6" opacity="0.5"/><circle class="d" cx="10.9" cy="-8" r="0.6" opacity="0.5"/><circle class="d" cx="24.1" cy="-16.1" r="0.6" opacity="0.7"/><circle class="d" cx="-29.4" cy="12.3" r="0.6" opacity="0.7"/><circle class="d" cx="6" cy="33.3" r="0.6" opacity="0.7"/><circle class="d" cx="15.7" cy="28.6" r="0.6" opacity="0.4"/><circle class="d" cx="-33.9" cy="-11.1" r="0.6" opacity="0.6"/><circle class="d" cx="-11.8" cy="20.3" r="0.6" opacity="0.4"/><circle class="d" cx="-25.1" cy="11.4" r="0.6" opacity="0.4"/><circle class="d" cx="-31.3" cy="-11.2" r="0.6" opacity="0.3"/><circle class="d" cx="8.7" cy="30" r="0.6" opacity="0.8"/><circle class="d" cx="0" cy="-7" r="0.6" opacity="0.8"/><circle class="d" cx="-0.9" cy="32.6" r="0.6" opacity="0.5"/><circle class="d" cx="-16.8" cy="18.1" r="0.6" opacity="0.6"/><circle class="d" cx="32.2" cy="-9.5" r="0.6" opacity="0.8"/><circle class="d" cx="-10.8" cy="9.6" r="0.6" opacity="0.8"/><circle class="d" cx="-31.9" cy="-2.5" r="0.6" opacity="0.7"/><circle class="d" cx="23.7" cy="-14.3" r="0.6" opacity="0.4"/><circle class="d" cx="3.9" cy="1.5" r="0.6" opacity="0.8"/><circle class="d" cx="3.7" cy="6" r="0.6" opacity="0.7"/><circle class="d" cx="-24.1" cy="14" r="0.6" opacity="0.6"/><circle class="d" cx="-4.4" cy="21.2" r="0.6" opacity="0.8"/><circle class="d" cx="-12.3" cy="20" r="0.6" opacity="0.7"/><circle class="d" cx="4.7" cy="22.4" r="0.6" opacity="0.8"/><circle class="d" cx="-10.3" cy="-17.4" r="0.6" opacity="0.7"/><circle class="d" cx="7.1" cy="17" r="0.6" opacity="0.5"/><circle class="d" cx="10.9" cy="15.8" r="0.6" opacity="0.5"/><circle class="d" cx="27.6" cy="21.8" r="0.6" opacity="0.8"/><circle class="d" cx="17.9" cy="5.8" r="0.6" opacity="0.6"/><circle class="d" cx="7.8" cy="32.1" r="0.6" opacity="0.6"/><circle class="d" cx="-6" cy="-3.7" r="0.6" opacity="0.7"/><circle class="d" cx="-11.3" cy="20.4" r="0.6" opacity="0.3"/><circle class="d" cx="16.8" cy="1.1" r="0.6" opacity="0.6"/><circle class="d" cx="0.8" cy="19.9" r="0.6" opacity="0.5"/><circle class="d" cx="17.1" cy="-3" r="0.6" opacity="0.7"/><circle class="d" cx="8" cy="20.1" r="0.6" opacity="0.8"/><circle class="d" cx="0.9" cy="21.4" r="0.6" opacity="0.7"/><circle class="d" cx="1.1" cy="6.8" r="0.6" opacity="0.5"/><circle class="d" cx="-6.3" cy="-31.8" r="0.6" opacity="0.4"/><circle class="d" cx="14.7" cy="15.6" r="0.6" opacity="0.3"/><circle class="d" cx="3.2" cy="0.8" r="0.6" opacity="0.3"/><circle class="d" cx="7" cy="18.6" r="0.6" opacity="0.8"/><circle class="d" cx="-3.1" cy="-0.6" r="0.6" opacity="0.6"/><circle class="d" cx="-14.5" cy="-26.8" r="0.6" opacity="0.4"/><circle class="d" cx="3" cy="9.1" r="0.6" opacity="0.7"/><circle class="d" cx="34.5" cy="0" r="0.6" opacity="0.7"/><circle class="d" cx="-4" cy="21.9" r="0.6" opacity="0.9"/><circle class="d" cx="-5.3" cy="-3.1" r="0.6" opacity="0.7"/><circle class="d" cx="16.1" cy="9.5" r="0.6" opacity="0.4"/><circle class="d" cx="-3.1" cy="-1.3" r="0.6" opacity="0.5"/><circle class="d" cx="-33.9" cy="-11.3" r="0.6" opacity="0.7"/><circle class="d" cx="-29.3" cy="-18" r="0.6" opacity="0.9"/><circle class="d" cx="23.7" cy="-16.2" r="0.6" opacity="0.5"/><circle class="d" cx="-13.1" cy="-14.9" r="0.6" opacity="0.7"/><circle class="d" cx="-0.7" cy="-33.8" r="0.6" opacity="0.3"/><circle class="d" cx="3.1" cy="-20.7" r="0.6" opacity="0.4"/><circle class="d" cx="16.5" cy="8.4" r="0.6" opacity="0.4"/><circle class="d" cx="-14.9" cy="3.3" r="0.6" opacity="0.8"/><circle class="d" cx="19" cy="4.1" r="0.6" opacity="0.9"/><circle class="d" cx="26.9" cy="-13.8" r="0.6" opacity="0.4"/><circle class="d" cx="20.1" cy="6.2" r="0.6" opacity="0.5"/><circle class="d" cx="29.4" cy="-7.8" r="0.6" opacity="0.8"/><circle class="d" cx="-16.9" cy="-8.3" r="0.6" opacity="0.7"/><circle class="d" cx="-12.9" cy="6.9" r="0.6" opacity="0.4"/><circle class="d" cx="10.2" cy="18.5" r="0.6" opacity="0.5"/><circle class="d" cx="-15.7" cy="18.3" r="0.6" opacity="0.8"/><circle class="d" cx="-3.2" cy="-33.1" r="0.6" opacity="0.5"/><circle class="d" cx="9.7" cy="31.9" r="0.6" opacity="0.4"/><circle class="d" cx="-27.7" cy="-16.4" r="0.6" opacity="0.7"/><circle class="d" cx="-18" cy="-6" r="0.6" opacity="0.7"/><circle class="d" cx="34.4" cy="2.1" r="0.6" opacity="0.5"/><circle class="d" cx="31.9" cy="3.5" r="0.6" opacity="0.8"/><circle class="d" cx="15.5" cy="-19.7" r="0.6" opacity="0.8"/><circle class="d" cx="10.4" cy="31" r="0.6" opacity="0.6"/><circle class="d" cx="-4.7" cy="20.6" r="0.6" opacity="0.6"/><circle class="d" cx="-27.2" cy="8.5" r="0.6" opacity="0.9"/><circle class="d" cx="6" cy="18" r="0.6" opacity="0.6"/><circle class="d" cx="27.1" cy="-13.1" r="0.6" opacity="0.4"/><circle class="d" cx="-21" cy="-5" r="0.6" opacity="0.6"/><circle class="d" cx="18.6" cy="-19.4" r="0.6" opacity="0.3"/><circle class="d" cx="15.1" cy="29.3" r="0.6" opacity="0.5"/><circle class="d" cx="4.9" cy="4.9" r="0.6" opacity="0.9"/><circle class="d" cx="-0.2" cy="20.8" r="0.6" opacity="0.5"/><circle class="d" cx="31.9" cy="-0.2" r="0.6" opacity="0.7"/><circle class="d" cx="-29.2" cy="-22.4" r="0.6" opacity="0.3"/><circle class="d" cx="-15.6" cy="2" r="0.6" opacity="0.9"/><circle class="d" cx="12.5" cy="14.5" r="0.6" opacity="0.6"/><circle class="d" cx="-7.7" cy="8.5" r="0.6" opacity="0.5"/><circle class="d" cx="-30.4" cy="-7.5" r="0.6" opacity="0.9"/><circle class="d" cx="-3.5" cy="-1.1" r="0.6" opacity="0.5"/><circle class="d" cx="-16.9" cy="18.5" r="0.6" opacity="0.5"/><circle class="d" cx="-17.3" cy="-9.6" r="0.6" opacity="0.7"/><circle class="d" cx="5.7" cy="-10.5" r="0.6" opacity="0.4"/><circle class="d" cx="32.2" cy="-8.8" r="0.6" opacity="0.7"/><circle class="d" cx="-3.2" cy="-6.5" r="0.6" opacity="0.9"/><circle class="d" cx="-33" cy="2" r="0.6" opacity="0.3"/><circle class="d" cx="-10.6" cy="-18.4" r="0.6" opacity="0.4"/><circle class="d" cx="11.8" cy="-7.6" r="0.6" opacity="0.8"/><circle class="d" cx="-6.8" cy="-15.8" r="0.6" opacity="0.9"/><circle class="d" cx="9.3" cy="-6.9" r="0.6" opacity="0.8"/><circle class="d" cx="-2.4" cy="-20.2" r="0.6" opacity="0.3"/><circle class="d" cx="-22.5" cy="15" r="0.6" opacity="0.7"/><circle class="d" cx="-12.4" cy="-14.6" r="0.6" opacity="0.9"/><circle class="d" cx="-21.1" cy="-24.7" r="0.6" opacity="0.4"/><circle class="d" cx="-11.5" cy="-28.7" r="0.6" opacity="0.4"/><circle class="d" cx="-24.5" cy="-25.3" r="0.6" opacity="0.5"/><circle class="d" cx="-3.6" cy="-5.8" r="0.6" opacity="0.3"/><circle class="d" cx="11.4" cy="-18.5" r="0.6" opacity="0.3"/><circle class="d" cx="32.2" cy="-5.9" r="0.6" opacity="0.5"/><circle class="d" cx="-32.8" cy="-9.9" r="0.6" opacity="0.8"/><circle class="d" cx="31.2" cy="12.8" r="0.6" opacity="0.4"/><circle class="d" cx="5.3" cy="-7.5" r="0.6" opacity="0.3"/><circle class="d" cx="15.7" cy="-2.8" r="0.6" opacity="0.5"/><circle class="d" cx="-29" cy="-19.7" r="0.6" opacity="0.9"/><circle class="d" cx="-2.8" cy="10.1" r="0.6" opacity="0.5"/><circle class="d" cx="-32" cy="4.5" r="0.6" opacity="0.3"/><circle class="d" cx="-3.1" cy="-19.3" r="0.6" opacity="0.4"/><circle class="d" cx="14.6" cy="-20" r="0.6" opacity="0.5"/><circle class="d" cx="-6.1" cy="-4.2" r="0.6" opacity="0.3"/><circle class="d" cx="7.8" cy="30.4" r="0.6" opacity="0.4"/><circle class="d" cx="-22.6" cy="12.4" r="0.6" opacity="0.7"/><circle class="d" cx="34.7" cy="10.4" r="0.6" opacity="0.4"/><circle class="d" cx="-30" cy="5.7" r="0.6" opacity="0.8"/><circle class="d" cx="9.5" cy="-21.1" r="0.6" opacity="0.4"/><circle class="d" cx="-18.4" cy="-5.9" r="0.6" opacity="0.8"/><circle class="d" cx="-30.9" cy="4.8" r="0.6" opacity="0.9"/><circle class="d" cx="-7.4" cy="8.3" r="0.6" opacity="0.7"/><circle class="d" cx="17.3" cy="-2" r="0.6" opacity="0.8"/><circle class="d" cx="4" cy="4.1" r="0.6" opacity="0.5"/><circle class="d" cx="24.4" cy="-16.6" r="0.6" opacity="0.5"/><circle class="d" cx="-12.2" cy="6.6" r="0.6" opacity="0.8"/><circle class="d" cx="-33" cy="-7.7" r="0.6" opacity="0.7"/><circle class="d" cx="-34" cy="4.2" r="0.6" opacity="0.7"/><circle class="d" cx="29.6" cy="-7.5" r="0.6" opacity="0.8"/><circle class="d" cx="-33.3" cy="-11.1" r="0.6" opacity="0.6"/><circle class="d" cx="15.5" cy="2" r="0.6" opacity="0.3"/><circle class="d" cx="9.4" cy="-30.7" r="0.6" opacity="0.3"/><circle class="d" cx="31.8" cy="-8.1" r="0.6" opacity="0.3"/><circle class="d" cx="-0.5" cy="-20.2" r="0.6" opacity="0.7"/><circle class="d" cx="32.4" cy="-0.6" r="0.6" opacity="0.6"/><circle class="d" cx="19.5" cy="5.6" r="0.6" opacity="0.7"/><circle class="d" cx="3.3" cy="-32.3" r="0.6" opacity="0.3"/><circle class="d" cx="-26" cy="-18.2" r="0.6" opacity="0.8"/><circle class="d" cx="-34.7" cy="-1.8" r="0.6" opacity="0.6"/><circle class="d" cx="-5.8" cy="-17.3" r="0.6" opacity="0.6"/><circle class="d" cx="4.2" cy="20.7" r="0.6" opacity="0.6"/><circle class="d" cx="-30.9" cy="-9.9" r="0.6" opacity="0.6"/><circle class="d" cx="-16.5" cy="-10.1" r="0.6" opacity="0.8"/><circle class="d" cx="24.2" cy="-14.9" r="0.6" opacity="0.6"/><circle class="d" cx="0.8" cy="7.7" r="0.6" opacity="0.7"/><circle class="d" cx="-1.4" cy="20" r="0.6" opacity="0.7"/><circle class="d" cx="-17.1" cy="-12.8" r="0.6" opacity="0.5"/><circle class="d" cx="7.8" cy="-10" r="0.6" opacity="0.6"/><circle class="d" cx="19.9" cy="28.5" r="0.6" opacity="0.7"/><circle class="d" cx="-12.9" cy="7.4" r="0.6" opacity="0.7"/><circle class="d" cx="-21" cy="-6.8" r="0.6" opacity="0.4"/><circle class="d" cx="-8.6" cy="-32.8" r="0.6" opacity="0.8"/><circle class="d" cx="2.3" cy="18.1" r="0.6" opacity="0.9"/><circle class="d" cx="32.1" cy="-5" r="0.6" opacity="0.7"/><circle class="d" cx="18.5" cy="9.7" r="0.6" opacity="0.4"/><circle class="d" cx="-31.8" cy="-8.9" r="0.6" opacity="0.5"/><circle class="d" cx="-4" cy="32.2" r="0.6" opacity="0.6"/><circle cx="3" cy="9.1" r="2.6"/><circle class="d" cx="3" cy="9.1" r="1.3"/><circle cx="-12.2" cy="6.6" r="2.6"/><circle class="d" cx="-12.2" cy="6.6" r="1.3"/><circle cx="17.3" cy="-2" r="2.6"/><circle class="d" cx="17.3" cy="-2" r="1.3"/><circle class="v" cx="-20.9" cy="-9.3" r="2.2"/><circle cx="0.9" cy="21.4" r="2.6"/><circle class="d" cx="0.9" cy="21.4" r="1.3"/><circle cx="-11.8" cy="20.3" r="2.6"/><circle class="d" cx="-11.8" cy="20.3" r="1.3"/><circle cx="-30.4" cy="-7.5" r="2.6"/><circle class="d" cx="-30.4" cy="-7.5" r="1.3"/><circle cx="-29.2" cy="-22.4" r="2.6"/><circle class="d" cx="-29.2" cy="-22.4" r="1.3"/><circle cx="7.8" cy="32.1" r="2.6"/><circle class="d" cx="7.8" cy="32.1" r="1.3"/></svg>
+            <p>
+              <b>A soul</b>
+              Each point is one day of its life, about 25,500 of them in
+              seventy years. Nine are bright. The later in the life, the
+              further from the centre.
+            </p>
+          </div>
+          <div>
+            <svg viewBox="-50 -50 100 100" role="img" aria-label="A day: a page of writing"><rect x="-29" y="-40" width="58" height="80"/><line class="head" x1="-20" y1="-28" x2="6" y2="-28"/><g class="lines"><line x1="-20" y1="-16" x2="16.2" y2="-16"/><line x1="-20" y1="-9.8" x2="15.9" y2="-9.8"/><line x1="-20" y1="-3.6" x2="18.1" y2="-3.6"/><line x1="-20" y1="2.6" x2="16.5" y2="2.6"/><line x1="-20" y1="8.8" x2="18.7" y2="8.8"/><line x1="-20" y1="15" x2="16.6" y2="15"/><line x1="-20" y1="21.2" x2="16.1" y2="21.2"/><line x1="-20" y1="27.4" x2="17.2" y2="27.4"/><line x1="-20" y1="33.6" x2="-2" y2="33.6"/></g></svg>
+            <p>
+              <b>A day</b>
+              One of the nine bright days, opened: a moment of the life, a few
+              hundred words long.
+            </p>
+          </div>
+          <figcaption>
+            <b>Key</b>The red point in each ring is the ring below it.
+          </figcaption>
+        </figure>
+
+        <h3>What a soul has</h3>
+        <dl class="gloss">
+          <div>
+            <dt>A number</dt>
+            <dd>
+              From 1 to 10,000,000,000. The number fixes where the soul hangs:
+              which cluster, and which place in it.
+            </dd>
+          </div>
+          <div>
+            <dt>A sheet</dt>
+            <dd>
+              The few facts that follow from the number by a fixed formula.
+              The same number always gives the same sheet. Every soul’s sheet
+              can be read, sealed or lit.
+            </dd>
+          </div>
+          <div>
+            <dt>A universe</dt>
+            <dd>
+              A small galaxy with a point for every day lived. While the soul
+              is sealed it is loose grey dust that only hints at a shape. When
+              the seal breaks, the dust gathers and takes its colour.
+            </dd>
+          </div>
+          <div>
+            <dt>A life</dt>
+            <dd>
+              Nine moments, at nine ages from childhood to the last day. Only a
+              lit soul has one.
+            </dd>
+          </div>
+          <div>
+            <dt>A portrait</dt>
+            <dd>
+              One painting in thick brush strokes, painted when the seal is
+              broken. Until then there is a primed canvas.
+            </dd>
+          </div>
+        </dl>
+
+        <p>This is a sheet, as the map shows it:</p>
+
+        <dl class="sheet">
+          <p>lit soul · #4,203,118,557</p>
+          <div><dt>lived</dt><dd>1951 to 2020</dd></div>
+          <div><dt>where</dt><dd>a ferry town, west Norway</dd></div>
+          <div><dt>kind of life</dt><dd>quiet</dd></div>
+          <div><dt>keeps returning</dt><dd>things left unsaid until it is too late</dd></div>
+          <div><dt>who recurs</dt><dd>a brother, a husband, a stranger on the ferry</dd></div>
+        </dl>
+
+        <p>
+          “Keeps returning” is the Director from the book: the difficulty that
+          comes back in different clothes. In a written life it is never named.
+          You are meant to feel it across the nine moments.
+        </p>
+
+        <div class="aside">
+          <p>
+            The lives are fiction. Each one was generated from its sheet, and
+            none depicts a real person or a real town. The centuries, the
+            regions and the wars in the background are real.
+          </p>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════ VI ═══════════════════════════ -->
+      <section id="around">
+        <p class="sec-no" aria-hidden="true">VI</p>
+        <h2>Finding your way around</h2>
+
+        <p>
+          The map needs a browser that can draw in 3D, which nearly every
+          current one can. It works on a phone, and is easier on a larger
+          screen. If you would rather be shown first,
+          <a href="souls/?tour">the tour</a> does all of the following by
+          itself.
+        </p>
+
+        <h3>A first visit</h3>
+        <ol class="steps">
+          <li>
+            <span>
+              Open <a href="souls/">the map</a>. You begin at the whole. The
+              count at the top says how many souls are lit out of ten billion.
+            </span>
+          </li>
+          <li>
+            <span>
+              Drag to turn. Scroll to move closer or further off. On a phone,
+              one finger turns and two fingers pinch.
+            </span>
+          </li>
+          <li>
+            <span>
+              Rest the pointer on a point and a small label names it: the
+              cluster’s number, its form and colour, and whether anything in it
+              is lit.
+            </span>
+          </li>
+          <li>
+            <span>
+              Click a cluster. You fall into it, and now each point is one
+              soul. Come close and the nearest souls show their own small
+              shapes.
+            </span>
+          </li>
+          <li>
+            <span>
+              Click a soul. You fly to it and its card opens with its sheet. A
+              sealed soul has nothing more to show. A lit one has a life.
+            </span>
+          </li>
+          <li>
+            <span>
+              In a lit soul, press <span class="ui">read from the first day</span>,
+              or click any of the nine bright points. Then
+              <span class="ui">earlier</span> and <span class="ui">later</span>
+              step through the life, and <span class="ui">the sheet</span> goes
+              back to the card.
+            </span>
+          </li>
+          <li>
+            <span>
+              Click the portrait to see it larger.
+            </span>
+          </li>
+        </ol>
+
+        <h3>Getting back out</h3>
+        <p>
+          The trail at the top always says where you are:
+          <span class="ui">the whole › cluster › soul › age</span>. Every step
+          before the last is a button that takes you back to it. The Escape key
+          goes back one step at a time. Scrolling out past the edge of a
+          cluster leaves it.
+        </p>
+
+        <h3>The shortcuts</h3>
+        <p>
+          These sit at the top right of the map while you are at the whole or
+          inside a cluster. The slider is at the foot.
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>On the map</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ui">the first fifty</span></td>
+              <td>
+                Lists every lit soul with its portrait, oldest life first.
+                Choose one and you are flown to it. The best place to start
+                reading.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="ui">today’s soul</span></td>
+              <td>One of the fifty, put forward each day.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">a random lit soul</span></td>
+              <td>Takes you to any soul that is lit.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">soul № … go</span></td>
+              <td>
+                Type any number from 1 to 10,000,000,000 and fly to that soul.
+                Almost every number is sealed, and its sheet can still be read.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="ui">unlock a soul</span></td>
+              <td>
+                Hands you one sealed soul at random and lets you break its
+                seal. For now this is a preview. See part VII.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="ui">my soul</span></td>
+              <td>Appears once you have opened a soul, and leads back to it.</td>
+            </tr>
+            <tr>
+              <td><span class="ui">today … what it becomes</span></td>
+              <td>
+                The slider at the foot of the map. At the left is today, honest
+                and nearly dark. Move it right and the map lights the way it
+                might, until all ten billion are lit.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Sending someone a soul</h3>
+        <p>
+          While you are at a soul, the address in your browser ends with its
+          number, like <span class="ui">ssi.design/souls/#4203118557</span>.
+          Copy it. Whoever opens it is flown straight there.
+        </p>
+      </section>
+
+      <!-- ═══════════════════════════ VII ═══════════════════════════ -->
+      <section id="today">
+        <p class="sec-no" aria-hidden="true">VII</p>
+        <h2>What is real today</h2>
+
+        <p>
+          The map is a preview, and it says so at the top. It helps to know
+          which parts are finished and which are a sketch of what is coming.
+        </p>
+
+        <h3>Finished, and here now</h3>
+        <p>
+          The map of all ten billion. The sheet of every one of them. Fifty
+          lives of nine moments each, and their fifty portraits. Nothing on the
+          site costs anything.
+        </p>
+
+        <h3>A preview only</h3>
+        <p>
+          <span class="ui">Unlock a soul</span> and
+          <span class="ui">break the seal</span> show what unlocking will be
+          like. The seal opens on your device and nowhere else. Nothing is
+          charged, no life is written, and the portrait that appears is one of
+          the first fifty standing in. Souls that light up when you move the
+          slider are a projection, and nothing is written in them either.
+        </p>
+
+        <h3>Planned, and not open yet</h3>
+        <p>
+          Unlocking for real. For a small price a person will be given one
+          sealed soul at random, so nobody can pick a number and no number is
+          better than another. Whoever unlocks a soul will choose between two
+          things: to watch the life that is generated for it, or to write
+          their own life into it. Its own portrait is painted then. Every soul
+          unlocked lights one more point in the whole. There is no date for
+          this.
+        </p>
+      </section>
+
+      <!-- ═══════════════════════════ VIII ═══════════════════════════ -->
+      <section id="questions">
+        <p class="sec-no" aria-hidden="true">VIII</p>
+        <h2>Questions</h2>
+
+        <p class="q">Do I have to believe this?</p>
+        <p>
+          No. The book offers a way of looking and asks you to think inside it
+          for a while. You can close the tab and nothing is lost.
+        </p>
+
+        <p class="q">Can any of it be proven?</p>
+        <p>
+          No, and the book says so. Nothing in it can be tested from inside,
+          and there is no outside to test it from. The ordinary picture, one
+          shared world full of other minds, has the same limit. An appendix
+          hands the floor to the traditions the book borrows from and lets each
+          of them take it apart.
+        </p>
+
+        <p class="q">Is it saying the people around me are not real?</p>
+        <p>
+          No. In the picture an Echo is kept in step with a real person who is
+          living their own sealed life. And the book’s rule does not depend on
+          the answer: you can’t know for certain what the people around you
+          are, so treat them well. There are no higher souls, only different
+          ones.
+        </p>
+
+        <p class="q">Does it say suffering is deserved, or chosen?</p>
+        <p>
+          No. The Director is a guess about how difficulty is spread through an
+          ordinary life. The book says plainly that it does not explain why
+          suffering exists, and that “your soul chose this” should never be
+          said to anyone who is hurting.
+        </p>
+
+        <p class="q">Are the souls real people?</p>
+        <p>
+          No. Every life on the map today is fiction, written from a sheet that
+          comes out of a number.
+        </p>
+
+        <p class="q">Can I choose which soul is mine?</p>
+        <p>
+          No. Souls are given at random. You can visit any number you like and
+          read its sheet.
+        </p>
+
+        <p class="q">Why is the map almost completely dark?</p>
+        <p>
+          Because fifty out of ten billion is what is lit. The slider shows
+          what it could become. The left end shows what is true.
+        </p>
+
+        <p class="q">What if reading this makes the world feel flat?</p>
+        <p>
+          Stop reading. If a glass wall seems to come down between you and the
+          people at the table, and faces start to look like masks, put this
+          away and talk to someone you trust, about how you feel and not about
+          the model. It is a real condition with real treatment. The book says
+          the same in its afterword.
+        </p>
+      </section>
+    </article>
+
+    <footer class="article-footer">
+      <a href="./">
+        <span class="prev-label">ten minutes</span>
+        <span class="prev-title">The front page</span>
+      </a>
+      <a href="read.html">
+        <span class="prev-label">an hour</span>
+        <span class="prev-title">The book, second edition</span>
+      </a>
+      <a href="souls/">
+        <span class="next-label">or go and look</span>
+        <span class="next-title">Ten Billion Souls</span>
+      </a>
+      <p class="series-end">
+        “The whole is unfinished without you.”
+      </p>
+    </footer>
+  </body>
+</html>

@@ -19,6 +19,8 @@ const EPUB_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubato
 const READ_URL = `${import.meta.env.BASE_URL}read.html`;
 // Ten Billion Souls: the map of every sealed life.
 const SOULS_URL = `${import.meta.env.BASE_URL}souls/`;
+// What is on the site and where to begin.
+const GUIDE_URL = `${import.meta.env.BASE_URL}guide.html`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
@@ -372,6 +374,9 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           {/* The page is about 2,400 words. */}
           <p className="titlepage-note">
             Fourteen short sections · about ten minutes · just scroll
+          </p>
+          <p className="titlepage-guide">
+            <a href={GUIDE_URL}>New here? There is a guide →</a>
           </p>
         </div>
 
