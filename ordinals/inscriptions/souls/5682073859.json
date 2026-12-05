@@ -1,0 +1,35 @@
+{
+ "n": 5682073859,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Baltasar Zepeda",
+ "years": "1803–1872",
+ "place": "Cobrizal, the coast of Chile",
+ "ages": [
+  7,
+  16,
+  23,
+  31,
+  38,
+  47,
+  58,
+  66,
+  69
+ ],
+ "painting": "ovis",
+ "sheet": {
+  "lived": "1803 to 1872",
+  "where": "a mining town, the coast of Chile",
+  "kind": "loud",
+  "returns": "being right too early",
+  "recurs": "a cousin, a commanding officer, a namesake"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the coast of Chile",
+  "kind": "loud",
+  "theme": "being right too early"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 1162087612,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Kalu",
+ "years": "1435–1515",
+ "place": "Chisodhunga, Nepal",
+ "ages": [
+  8,
+  18,
+  26,
+  36,
+  44,
+  54,
+  67,
+  77,
+  80
+ ],
+ "painting": "lucibibus",
+ "sheet": {
+  "lived": "1435 to 1515",
+  "where": "a valley with one pass, the hills of Nepal",
+  "kind": "watchful",
+  "returns": "giving up one day too soon",
+  "recurs": "a grandmother, a foreman, a ferryman"
+ },
+ "traits": {
+  "century": "1400s",
+  "region": "the hills of Nepal",
+  "kind": "watchful",
+  "theme": "giving up one day too soon"
+ }
+}

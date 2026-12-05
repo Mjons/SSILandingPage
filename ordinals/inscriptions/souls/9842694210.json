@@ -1,0 +1,35 @@
+{
+ "n": 9842694210,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Mencía Ruiz",
+ "years": "1434–1472",
+ "place": "Valdepozos, Andalusia, Spain",
+ "ages": [
+  4,
+  9,
+  13,
+  17,
+  21,
+  26,
+  32,
+  36,
+  38
+ ],
+ "painting": "skoll",
+ "sheet": {
+  "lived": "1434 to 1472",
+  "where": "a well town, Andalusia",
+  "kind": "solitary",
+  "returns": "leaving before being asked to stay",
+  "recurs": "a cousin, a commanding officer, a ferryman"
+ },
+ "traits": {
+  "century": "1400s",
+  "region": "Andalusia",
+  "kind": "solitary",
+  "theme": "leaving before being asked to stay"
+ }
+}

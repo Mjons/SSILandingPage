@@ -1,0 +1,35 @@
+{
+ "n": 5570855272,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Jenny",
+ "years": "1785–1832",
+ "place": "Heron Spit, at the mouth of the Columbia River, Pacific Northwest",
+ "ages": [
+  5,
+  11,
+  16,
+  21,
+  26,
+  32,
+  39,
+  45,
+  47
+ ],
+ "painting": "yggdrasil",
+ "sheet": {
+  "lived": "1785 to 1832",
+  "where": "a fishing village, the Pacific Northwest",
+  "kind": "uprooted",
+  "returns": "mistaking being needed for being loved",
+  "recurs": "an uncle, a trading partner, an enemy"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "the Pacific Northwest",
+  "kind": "uprooted",
+  "theme": "mistaking being needed for being loved"
+ }
+}

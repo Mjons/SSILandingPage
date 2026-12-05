@@ -1,0 +1,28 @@
+{
+ "n": 6040921305,
+ "season": "test",
+ "drawHeight": 925001,
+ "paymentTxid": "2cd3e8816abebe2563725b7979ca96d62c5910338959b1a07929660a2f13d362",
+ "sheetVersion": 1,
+ "name": "Test fake-2",
+ "years": "1706–1761",
+ "place": "a valley with one pass, Bavaria",
+ "ages": [
+  6,
+  13,
+  18,
+  25,
+  30,
+  37,
+  46,
+  53,
+  55
+ ],
+ "painting": "medusa",
+ "traits": {
+  "century": "1700s",
+  "region": "Bavaria",
+  "kind": "twice begun",
+  "theme": "starting over"
+ }
+}

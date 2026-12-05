@@ -1,0 +1,28 @@
+{
+ "n": 4863463666,
+ "season": "test",
+ "drawHeight": 925001,
+ "paymentTxid": "2cd3e8816abebe2563725b7979ca96d62c5910338959b1a07929660a2f13d362",
+ "sheetVersion": 1,
+ "name": "Test A",
+ "years": "1983–now",
+ "place": "a border town, the Great Plains",
+ "ages": [
+  4,
+  10,
+  14,
+  19,
+  24,
+  29,
+  36,
+  41,
+  43
+ ],
+ "painting": "ursusmellifer",
+ "traits": {
+  "century": "1900s",
+  "region": "the Great Plains",
+  "kind": "late to start",
+  "theme": "saying yes to be liked"
+ }
+}

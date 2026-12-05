@@ -1,0 +1,3 @@
+# Inscribed bytes must be exact: never convert line endings here.
+inscriptions/** -text
+mock-ord/fixtures.json -text

@@ -1,0 +1,35 @@
+{
+ "n": 6464181246,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Mahamane Touré",
+ "years": "born 1968",
+ "place": "Hallé Koyra, the Niger bend, Mali",
+ "ages": [
+  6,
+  13,
+  19,
+  26,
+  32,
+  39,
+  49,
+  56,
+  58
+ ],
+ "painting": "victor",
+ "sheet": {
+  "lived": "1968 to now",
+  "where": "the edge of a salt flat, the Niger bend",
+  "kind": "solitary",
+  "returns": "things left unsaid until it is too late",
+  "recurs": "a father, a teacher, a namesake"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "the Niger bend",
+  "kind": "solitary",
+  "theme": "things left unsaid until it is too late"
+ }
+}

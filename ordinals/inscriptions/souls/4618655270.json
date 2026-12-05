@@ -1,0 +1,35 @@
+{
+ "n": 4618655270,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Tesfa Mikael",
+ "years": "1467–1535",
+ "place": "Zeba Mikael, Ethiopia",
+ "ages": [
+  7,
+  16,
+  22,
+  31,
+  37,
+  46,
+  57,
+  65,
+  68
+ ],
+ "painting": "corterrae",
+ "sheet": {
+  "lived": "1467 to 1535",
+  "where": "a valley with one pass, the Ethiopian highlands",
+  "kind": "hidden",
+  "returns": "waiting to be chosen",
+  "recurs": "a first love, an apprentice, a friend lost young"
+ },
+ "traits": {
+  "century": "1400s",
+  "region": "the Ethiopian highlands",
+  "kind": "hidden",
+  "theme": "waiting to be chosen"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 7053170603,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Bastian Fernando",
+ "years": "1757–1810",
+ "place": "Kurusawella, the west coast of Sri Lanka",
+ "ages": [
+  5,
+  12,
+  17,
+  24,
+  29,
+  36,
+  45,
+  51,
+  53
+ ],
+ "painting": "aurelia",
+ "sheet": {
+  "lived": "1757 to 1810",
+  "where": "a fishing village, Sri Lanka",
+  "kind": "quiet",
+  "returns": "measuring everything against a parent",
+  "recurs": "a mother, a teacher, a pedlar"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "Sri Lanka",
+  "kind": "quiet",
+  "theme": "measuring everything against a parent"
+ }
+}

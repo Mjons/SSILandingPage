@@ -1,0 +1,35 @@
+{
+ "n": 4491732444,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Kobina Eshun",
+ "years": "born 1960",
+ "place": "Benyadze, Ghana",
+ "ages": [
+  7,
+  15,
+  22,
+  30,
+  36,
+  45,
+  55,
+  63,
+  66
+ ],
+ "painting": "anguilla",
+ "sheet": {
+  "lived": "1960 to now",
+  "where": "a harbour city, the Guinea coast",
+  "kind": "patient",
+  "returns": "guarding a secret past its use",
+  "recurs": "a father, a business partner, a friend lost young"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "the Guinea coast",
+  "kind": "patient",
+  "theme": "guarding a secret past its use"
+ }
+}

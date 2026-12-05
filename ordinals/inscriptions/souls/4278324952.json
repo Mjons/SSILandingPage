@@ -1,0 +1,35 @@
+{
+ "n": 4278324952,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Ross Tulloch",
+ "years": "born 1958",
+ "place": "Orrin Bridge, South Island, New Zealand",
+ "ages": [
+  7,
+  16,
+  22,
+  31,
+  37,
+  46,
+  57,
+  65,
+  68
+ ],
+ "painting": "duellum",
+ "sheet": {
+  "lived": "1958 to now",
+  "where": "a town at the last bridge, the South Island of New Zealand",
+  "kind": "slow",
+  "returns": "promising more than can be delivered",
+  "recurs": "a brother, a rival, a ferryman"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "the South Island of New Zealand",
+  "kind": "slow",
+  "theme": "promising more than can be delivered"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 5147354702,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Nsona",
+ "years": "1784–1850",
+ "place": "Lufundi, Democratic Republic of the Congo",
+ "ages": [
+  7,
+  15,
+  22,
+  30,
+  36,
+  45,
+  55,
+  63,
+  66
+ ],
+ "painting": "cthulhu",
+ "sheet": {
+  "lived": "1784 to 1850",
+  "where": "a farm a day’s walk from the road, the Congo river",
+  "kind": "loud",
+  "returns": "promising more than can be delivered",
+  "recurs": "an uncle, a rival, someone known only by letter"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "the Congo river",
+  "kind": "loud",
+  "theme": "promising more than can be delivered"
+ }
+}

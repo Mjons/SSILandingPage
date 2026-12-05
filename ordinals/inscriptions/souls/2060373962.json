@@ -1,0 +1,35 @@
+{
+ "n": 2060373962,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Calixte Larocque",
+ "years": "1844–1930",
+ "place": "Coulée-aux-Tourtes, Saskatchewan",
+ "ages": [
+  9,
+  20,
+  28,
+  39,
+  47,
+  58,
+  72,
+  83,
+  86
+ ],
+ "painting": "medusa",
+ "sheet": {
+  "lived": "1844 to 1930",
+  "where": "a winter village, the Great Plains",
+  "kind": "lucky",
+  "returns": "keeping the peace at any cost",
+  "recurs": "an aunt, someone owed a debt, a traveller"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Great Plains",
+  "kind": "lucky",
+  "theme": "keeping the peace at any cost"
+ }
+}
