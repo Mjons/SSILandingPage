@@ -3,6 +3,7 @@
 Not served by the site (Vite only publishes `public/`).
 
 - [MASTER_CHECKLIST.md](MASTER_CHECKLIST.md): the foundation setup, phase by phase. **Start here.**
+- [HANDOFF.md](HANDOFF.md): brief for the next agent (Phase 2 prototype)
 
 ## Ten Billion Souls on Bitcoin
 
