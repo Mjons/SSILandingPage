@@ -1,6 +1,6 @@
 # Handoff: Ten Billion Souls on Bitcoin, Phase 2 prototype
 
-For the next agent working in this repo. Read this first, then `docs/MASTER_CHECKLIST.md`.
+For the next agent working in this repo. Read this first, then `docs/MASTER_CHECKLIST.md`. The checklist, the decisions log and the pricing page stay on Michael's machine (this repo is public), so look for them in the local `docs/` folder.
 
 ## Context in one paragraph
 

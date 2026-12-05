@@ -2,16 +2,16 @@
 
 Not served by the site (Vite only publishes `public/`).
 
-- [MASTER_CHECKLIST.md](MASTER_CHECKLIST.md): the foundation setup, phase by phase. **Start here.**
+- `MASTER_CHECKLIST.md`: the foundation setup, phase by phase. **Start here.** Kept on Michael's machine, not in this public repo.
 - [HANDOFF.md](HANDOFF.md): brief for the next agent (Phase 2 prototype)
 
 ## Ten Billion Souls on Bitcoin
 
 Every unlocked soul becomes an ordinal inscription, a child of one parent, written and painted for its holder.
 
-- [DECISIONS.md](souls-ordinals/DECISIONS.md): answers so far, and what's open
+- `souls-ordinals/DECISIONS.md`: answers so far, and what's open. Kept on Michael's machine.
 - [ARCHITECTURE.md](souls-ordinals/ARCHITECTURE.md): the inscription tree, parent, draw, verification
-- [UNLOCK_PRICING_REFERRALS.md](souls-ordinals/UNLOCK_PRICING_REFERRALS.md): unlock flow, the Cascade price curve, referrals, costs
+- `souls-ordinals/UNLOCK_PRICING_REFERRALS.md`: unlock flow, prices, referrals, costs. Kept on Michael's machine.
 - [ECHOES_AND_CURRICULUM.md](souls-ordinals/ECHOES_AND_CURRICULUM.md): Echoes and the nine-week practice
 - [MOBILE.md](souls-ordinals/MOBILE.md): phone-first requirements
 - [MARKET_RISKS_SOURCES.md](souls-ordinals/MARKET_RISKS_SOURCES.md): market, risks, sources
