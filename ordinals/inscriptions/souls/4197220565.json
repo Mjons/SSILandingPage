@@ -1,0 +1,35 @@
+{
+ "n": 4197220565,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Admasu Kebede",
+ "years": "1894–1981",
+ "place": "Lemlem Ber, Ethiopia",
+ "ages": [
+  9,
+  20,
+  29,
+  39,
+  48,
+  59,
+  73,
+  84,
+  87
+ ],
+ "painting": "equus",
+ "sheet": {
+  "lived": "1894 to 1981",
+  "where": "a valley with one pass, the Ethiopian highlands",
+  "kind": "hungry",
+  "returns": "saying yes to be liked",
+  "recurs": "a first love, a ship’s cook, a ferryman"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Ethiopian highlands",
+  "kind": "hungry",
+  "theme": "saying yes to be liked"
+ }
+}

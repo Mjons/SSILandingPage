@@ -1,0 +1,35 @@
+{
+ "n": 4556751560,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Micaela Sotolongo",
+ "years": "1801–1857",
+ "place": "Tejar Viejo, Cuba",
+ "ages": [
+  6,
+  13,
+  18,
+  25,
+  31,
+  38,
+  47,
+  54,
+  56
+ ],
+ "painting": "lepus",
+ "sheet": {
+  "lived": "1801 to 1857",
+  "where": "the outer streets of a great city, Cuba",
+  "kind": "loud",
+  "returns": "being the one who stays",
+  "recurs": "a son, a commanding officer, a namesake"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "Cuba",
+  "kind": "loud",
+  "theme": "being the one who stays"
+ }
+}

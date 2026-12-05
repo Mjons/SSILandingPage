@@ -1,0 +1,35 @@
+{
+ "n": 4919840192,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Asimina",
+ "years": "1684–1752",
+ "place": "Sidirolakka, the Peloponnese, Greece",
+ "ages": [
+  7,
+  16,
+  22,
+  31,
+  37,
+  46,
+  57,
+  65,
+  68
+ ],
+ "painting": "hallux",
+ "sheet": {
+  "lived": "1684 to 1752",
+  "where": "a mining town, the Peloponnese",
+  "kind": "uprooted",
+  "returns": "mistaking being needed for being loved",
+  "recurs": "an uncle, a debt collector, a stranger met once"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Peloponnese",
+  "kind": "uprooted",
+  "theme": "mistaking being needed for being loved"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 3120465411,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Candelaria Perdomo",
+ "years": "1721–1780",
+ "place": "Boca del Carey, Cuba",
+ "ages": [
+  6,
+  14,
+  19,
+  27,
+  32,
+  40,
+  50,
+  57,
+  59
+ ],
+ "painting": "mammuthus",
+ "sheet": {
+  "lived": "1721 to 1780",
+  "where": "a fishing village, Cuba",
+  "kind": "loud",
+  "returns": "running from good luck",
+  "recurs": "a son, a ship’s cook, a ferryman"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "Cuba",
+  "kind": "loud",
+  "theme": "running from good luck"
+ }
+}

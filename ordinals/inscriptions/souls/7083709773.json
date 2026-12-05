@@ -1,0 +1,35 @@
+{
+ "n": 7083709773,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Looks Twice",
+ "years": "1493–1541",
+ "place": "Flat Rock Crossing, Washington State",
+ "ages": [
+  5,
+  11,
+  16,
+  22,
+  26,
+  33,
+  40,
+  46,
+  48
+ ],
+ "painting": "octopusbib2",
+ "sheet": {
+  "lived": "1493 to 1541",
+  "where": "a village at a river crossing, the Pacific Northwest",
+  "kind": "watchful",
+  "returns": "mistaking being needed for being loved",
+  "recurs": "a son, a rival, a boatman"
+ },
+ "traits": {
+  "century": "1400s",
+  "region": "the Pacific Northwest",
+  "kind": "watchful",
+  "theme": "mistaking being needed for being loved"
+ }
+}

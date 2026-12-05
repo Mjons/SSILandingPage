@@ -1,0 +1,28 @@
+{
+ "n": 859902345,
+ "season": "test",
+ "drawHeight": 925003,
+ "paymentTxid": "72db4fb8a3143934765bf4234240de7a155de192c631bcc0abbb5d3f766fd468",
+ "sheetVersion": 1,
+ "name": "Test fake-1",
+ "years": "1944–1989",
+ "place": "a fishing village, the Nile delta",
+ "ages": [
+  5,
+  10,
+  15,
+  20,
+  25,
+  31,
+  38,
+  43,
+  45
+ ],
+ "painting": "hippofelis",
+ "traits": {
+  "century": "1900s",
+  "region": "the Nile delta",
+  "kind": "slow",
+  "theme": "trusting the wrong person twice"
+ }
+}

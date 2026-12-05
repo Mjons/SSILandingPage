@@ -1,0 +1,35 @@
+{
+ "n": 5676495823,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Hawa Maïga",
+ "years": "born 1996",
+ "place": "Tondi-Farka, Mali",
+ "ages": [
+  4,
+  7,
+  10,
+  14,
+  17,
+  20,
+  25,
+  29,
+  30
+ ],
+ "painting": "chamaeleo",
+ "sheet": {
+  "lived": "1996 to now",
+  "where": "a suburb at the end of the line, the Niger bend",
+  "kind": "uprooted",
+  "returns": "pride in front of the people who could help",
+  "recurs": "a twin, a commanding officer, a ferryman"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "the Niger bend",
+  "kind": "uprooted",
+  "theme": "pride in front of the people who could help"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 5733716058,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Mòr MacAskill",
+ "years": "1714–1771",
+ "place": "Hallaray, the Hebrides, Scotland",
+ "ages": [
+  6,
+  13,
+  19,
+  26,
+  31,
+  39,
+  48,
+  55,
+  57
+ ],
+ "painting": "qilin2",
+ "sheet": {
+  "lived": "1714 to 1771",
+  "where": "an island with one road, the Scottish islands",
+  "kind": "patient",
+  "returns": "loving a place more than its people",
+  "recurs": "an aunt, a ship’s cook, a child not their own"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "the Scottish islands",
+  "kind": "patient",
+  "theme": "loving a place more than its people"
+ }
+}

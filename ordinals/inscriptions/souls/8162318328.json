@@ -1,0 +1,35 @@
+{
+ "n": 8162318328,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Eseta Ioane",
+ "years": "born 1961",
+ "place": "Falemasina, Samoa",
+ "ages": [
+  7,
+  15,
+  21,
+  29,
+  36,
+  44,
+  55,
+  62,
+  65
+ ],
+ "painting": "subter",
+ "sheet": {
+  "lived": "1961 to now",
+  "where": "a fishing village, Samoa",
+  "kind": "slow",
+  "returns": "pride in front of the people who could help",
+  "recurs": "an uncle, a moneylender, a friend lost young"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "Samoa",
+  "kind": "slow",
+  "theme": "pride in front of the people who could help"
+ }
+}

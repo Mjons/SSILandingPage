@@ -1,0 +1,35 @@
+{
+ "n": 46467400,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Ambrose Doyle",
+ "years": "1900–1979",
+ "place": "Dunphy's Intervale, Newfoundland",
+ "ages": [
+  8,
+  18,
+  26,
+  36,
+  43,
+  54,
+  66,
+  76,
+  79
+ ],
+ "painting": "delphinus",
+ "sheet": {
+  "lived": "1900 to 1979",
+  "where": "a farm a day’s walk from the road, Newfoundland",
+  "kind": "twice begun",
+  "returns": "giving up one day too soon",
+  "recurs": "a father, a midwife, a stranger met once"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "Newfoundland",
+  "kind": "twice begun",
+  "theme": "giving up one day too soon"
+ }
+}

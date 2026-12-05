@@ -1,0 +1,35 @@
+{
+ "n": 5512603995,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Jochim Radeke",
+ "years": "1677–1723",
+ "place": "Dornemünde, Pomerania, now northern Poland",
+ "ages": [
+  5,
+  11,
+  15,
+  21,
+  25,
+  31,
+  39,
+  44,
+  46
+ ],
+ "painting": "mycopolis2",
+ "sheet": {
+  "lived": "1677 to 1723",
+  "where": "a harbour city, the Baltic coast",
+  "kind": "dutiful",
+  "returns": "wanting what a sibling has",
+  "recurs": "an uncle, a priest, a friend lost young"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Baltic coast",
+  "kind": "dutiful",
+  "theme": "wanting what a sibling has"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 3541256786,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Tulasi",
+ "years": "1605–1691",
+ "place": "Dhupghat, the hills of Nepal",
+ "ages": [
+  9,
+  20,
+  28,
+  39,
+  47,
+  58,
+  72,
+  83,
+  86
+ ],
+ "painting": "phoenix2",
+ "sheet": {
+  "lived": "1605 to 1691",
+  "where": "a pilgrim town, the hills of Nepal",
+  "kind": "solitary",
+  "returns": "leaving before being asked to stay",
+  "recurs": "a sister, a business partner, a judge"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the hills of Nepal",
+  "kind": "solitary",
+  "theme": "leaving before being asked to stay"
+ }
+}

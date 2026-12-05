@@ -1,0 +1,28 @@
+{
+ "n": 479378815,
+ "season": "test",
+ "drawHeight": 925002,
+ "paymentTxid": "fedd502dd3080818b34c4491a5d666854653238ddaa9cab479c5e16b5425e5e9",
+ "sheetVersion": 1,
+ "name": "Test B",
+ "years": "1936–2026",
+ "place": "a well town, the Mexican highlands",
+ "ages": [
+  9,
+  21,
+  30,
+  41,
+  50,
+  61,
+  76,
+  86,
+  90
+ ],
+ "painting": "qilin2",
+ "traits": {
+  "century": "1900s",
+  "region": "the Mexican highlands",
+  "kind": "hungry",
+  "theme": "saying yes to be liked"
+ }
+}

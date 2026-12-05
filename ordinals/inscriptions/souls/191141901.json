@@ -1,0 +1,35 @@
+{
+ "n": 191141901,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Emanuel Souček",
+ "years": "1877–1941",
+ "place": "Hůrčany, Bohemia, Czech Republic",
+ "ages": [
+  6,
+  15,
+  21,
+  29,
+  35,
+  44,
+  54,
+  61,
+  64
+ ],
+ "painting": "ammit",
+ "sheet": {
+  "lived": "1877 to 1941",
+  "where": "a suburb at the end of the line, Bohemia",
+  "kind": "dutiful",
+  "returns": "keeping the peace at any cost",
+  "recurs": "a mother, a midwife, a guest who stayed"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "Bohemia",
+  "kind": "dutiful",
+  "theme": "keeping the peace at any cost"
+ }
+}
