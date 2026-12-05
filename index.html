@@ -29,7 +29,22 @@
     />
   </head>
   <body>
+    <!-- The key's card (public/key.js). Kept short: a glance, not a read. -->
+    <template id="key" data-store="ssi.key.front" data-first="1800" data-panel="center" data-label="What is what on this site">
+      <p class="key-kicker">a key to this site</p>
+      <h2>Alone by design</h2>
+      <p class="key-lede">One idea: each of us lives sealed in a reality of our own. Not a prison. An incubator.</p>
+      <ul class="key-map">
+        <li><button type="button" data-key-close>This page</button><span>the idea in ten minutes</span></li>
+        <li><a href="/read.html">The book</a><span>six chapters · an hour</span></li>
+        <li><a href="/the-incubator.html">Four essays</a><span>one question each</span></li>
+        <li><a href="/souls/">Ten Billion Souls</a><span>fly through ten billion lives</span></li>
+      </ul>
+      <button type="button" class="key-go" data-key-close autofocus>Just scroll</button>
+      <p class="key-foot">The ? in the corner brings this back.</p>
+    </template>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script src="/key.js" defer></script>
   </body>
 </html>

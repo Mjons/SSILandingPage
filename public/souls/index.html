@@ -92,6 +92,19 @@
       .head a:hover {
         color: var(--vellum);
       }
+      .head-end {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+      /* The "?" that opens the key (../key.js). It hangs from the line of
+         the head so it clears the buttons below. */
+      .head .key-open {
+        pointer-events: auto;
+        width: 1.7rem;
+        height: 1.7rem;
+        margin-block: -0.45rem;
+      }
       .count {
         text-shadow:
           0 0 4px var(--ground),
@@ -621,6 +634,7 @@
           0 0 6px var(--ground),
           0 0 22px var(--ground);
       }
+      body.is-touring .key-open,
       body.is-touring .hint,
       body.is-touring .scale {
         display: none;
@@ -849,31 +863,34 @@
     <canvas id="sky" aria-label="A void of suspended souls. Most are dark. A few are lit."></canvas>
     <div class="vignette"></div>
 
-    <div class="head caps"><a href="../">S · S · I</a><span>souls · a preview</span></div>
+    <div class="head caps">
+      <a href="../">S · S · I</a>
+      <span class="head-end"><span>souls · a preview</span><button type="button" class="key-open" data-key-open data-key-window aria-label="What is what on this map" title="What is what">?</button></span>
+    </div>
 
-    <div class="count">
+    <div class="count" data-key-name="the count" data-key="Souls lit so far, out of ten billion.">
       <span class="caps" id="where">the whole</span>
       <b id="count">50</b>
       <span id="of">of 10,000,000,000 souls lit</span>
     </div>
 
-    <nav class="trail caps" id="trail" aria-label="Where you are"></nav>
+    <nav class="trail caps" id="trail" aria-label="Where you are" data-key-name="where you are" data-key="Click a step to go back out."></nav>
     <div class="tag" id="tag"></div>
 
     <div class="jump caps">
-      <form id="goto">
+      <form id="goto" data-key="Any soul, by its number." data-key-at="left">
         <label for="num">soul №</label>
         <input id="num" inputmode="numeric" autocomplete="off" placeholder="4,203,118,557" />
         <button type="submit">go →</button>
       </form>
-      <button type="button" id="mine" hidden>my soul →</button>
-      <button type="button" class="give" id="give">unlock a soul →</button>
+      <button type="button" id="mine" hidden data-key="Back to the soul you opened." data-key-at="left">my soul →</button>
+      <button type="button" class="give" id="give" data-key="Be given one at random. A preview." data-key-at="left">unlock a soul →</button>
       <button type="button" id="lucky">a random lit soul →</button>
       <button type="button" id="visit">today’s soul →</button>
-      <button type="button" id="first">the first fifty →</button>
+      <button type="button" id="first" data-key="The lives you can read. Start here." data-key-at="left">the first fifty →</button>
     </div>
 
-    <figure class="portrait" id="portrait" hidden>
+    <figure class="portrait" id="portrait" hidden data-key-name="its portrait" data-key="Painted when the seal is broken." data-key-at="right">
       <a id="pLink"><img id="pImg" alt="" /></a>
       <figcaption>
         <span class="caps" id="pKind">portrait</span>
@@ -882,7 +899,7 @@
       </figcaption>
     </figure>
 
-    <aside class="card" aria-live="polite">
+    <aside class="card" aria-live="polite" data-key-name="its sheet" data-key="What its number tells. A lit soul has a life to read." data-key-at="left">
       <div id="sheetView">
         <span class="caps" id="state">sealed soul</span>
         <h1 id="number">#0</h1>
@@ -907,7 +924,7 @@
       </div>
     </aside>
 
-    <div class="stage caps">
+    <div class="stage caps" data-key-name="the slider" data-key="From today to every soul lit." data-key-at="above">
       <label for="stage">today</label>
       <input id="stage" type="range" min="0" max="1000" value="0" aria-describedby="stageNote" />
       <span>what it becomes</span>
@@ -934,6 +951,26 @@
     <div class="scale" id="scale"></div>
     <div class="nogl" id="nogl">This page needs WebGL2, which this browser does not have switched on.</div>
 
+    <!-- The key's card (../key.js). Kept short: a glance, not a read. -->
+    <template id="key" data-store="ssi.key.souls" data-first="manual" data-panel="left" data-label="What is what on this map">
+      <p class="key-kicker">a key to the map</p>
+      <h2>Ten Billion Souls</h2>
+      <p class="key-lede">Every point is a sealed life. Most are dark. The lit ones can be read.</p>
+      <dl class="key-moves key-mouse">
+        <div><dt>drag</dt><dd>turn</dd></div>
+        <div><dt>scroll</dt><dd>come closer</dd></div>
+        <div><dt>click</dt><dd>go in</dd></div>
+        <div><dt>esc</dt><dd>back out</dd></div>
+      </dl>
+      <dl class="key-moves key-touch">
+        <div><dt>drag</dt><dd>turn</dd></div>
+        <div><dt>pinch</dt><dd>come closer</dd></div>
+        <div><dt>tap</dt><dd>go in</dd></div>
+      </dl>
+      <button type="button" class="key-go" data-key-close autofocus>Begin</button>
+      <p class="key-foot">The ? at the top brings this back.</p>
+    </template>
+    <script src="../key.js"></script>
     <script src="./sheet.js"></script>
     <script>
       // Ten Billion Souls: a preview of the substrate. Unlocking is not open
@@ -2733,6 +2770,9 @@
           document.body.classList.add("is-touring");
         } else {
           followAddress();
+          // On a first visit the key opens, once nothing is moving.
+          const firstKey = () => (fly ? setTimeout(firstKey, 300) : setTimeout(() => !fly && window.ssiKey?.first(), 900));
+          firstKey();
         }
         if (!RENDER) requestAnimationFrame(frame);
       });

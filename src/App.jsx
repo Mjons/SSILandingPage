@@ -19,8 +19,6 @@ const EPUB_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubato
 const READ_URL = `${import.meta.env.BASE_URL}read.html`;
 // Ten Billion Souls: the map of every sealed life.
 const SOULS_URL = `${import.meta.env.BASE_URL}souls/`;
-// What is on the site and where to begin.
-const GUIDE_URL = `${import.meta.env.BASE_URL}guide.html`;
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
@@ -359,7 +357,12 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
 
         <div className="running-head" aria-hidden="true">
           <span>S · S · I</span>
-          <span>Revolution {toRoman(revolution)}</span>
+          <span
+            data-key="The page never ends. This counts the laps."
+            data-key-at="below"
+          >
+            Revolution {toRoman(revolution)}
+          </span>
         </div>
 
         <div className="titlepage-inner">
@@ -375,9 +378,6 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           <p className="titlepage-note">
             Fourteen short sections · about ten minutes · just scroll
           </p>
-          <p className="titlepage-guide">
-            <a href={GUIDE_URL}>New here? There is a guide →</a>
-          </p>
         </div>
 
         <button
@@ -386,6 +386,8 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           onClick={() => setWarps((n) => n + 1)}
           title="Stretch the stars"
           aria-label="Stretch the stars"
+          data-key="Press it, and the stars stretch."
+          data-key-at="left"
         >
           <Astrolabe />
         </button>
@@ -1098,7 +1100,10 @@ function RunningHead({ loopRef }) {
     >
       {head && (
         <>
-          <div className="folio-head-bar-text">
+          <div
+            className="folio-head-bar-text"
+            data-key="Where you are, and the minutes left."
+          >
             <span>
               <b>{head.numeral}</b>
               <span className="folio-head-bar-title">{head.title}</span>
@@ -1160,6 +1165,18 @@ function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip">
+      {/* The key: what is what on this page and on the site. It is drawn
+          by public/key.js, and opens by itself on a first visit. */}
+      <button
+        type="button"
+        className="key-open"
+        data-key-open
+        data-key-window
+        aria-label="What is what on this site"
+        title="What is what"
+      >
+        ?
+      </button>
       <RunningHead loopRef={loopRef} />
       <div ref={loopRef}>
         <MainContent revolution={revolution} loopSignal={revolution - 1} />

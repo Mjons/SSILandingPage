@@ -319,24 +319,17 @@
   color: var(--color-dim);
 }
 
-/* The way to the guide, for anyone who would rather be shown around. */
-.titlepage-guide {
-  margin-top: 0.9rem;
-  font-family: var(--font-caps);
-  font-size: clamp(0.8rem, 1.1vw, 0.92rem);
-  letter-spacing: 0.2em;
-  text-transform: lowercase;
+/* The "?" that opens the key (public/key.js), in the top right corner on
+   every screen. The running heads leave room for it. */
+.key-open {
+  position: fixed;
+  top: 1.05rem;
+  right: 1.25rem;
+  z-index: 70;
 }
 
-.titlepage-guide a {
-  padding-bottom: 0.15em;
-  border-bottom: 1px solid var(--rule-gilt);
-  color: var(--color-gilt);
-  transition: color 0.2s;
-}
-
-.titlepage-guide a:hover {
-  color: var(--color-vellum);
+.running-head {
+  padding-right: 2.6rem;
 }
 
 /* The running head that follows the reader down the page. */
@@ -366,6 +359,7 @@
 
 .folio-head-bar-text {
   display: flex;
+  padding-right: 2.6rem;
   justify-content: space-between;
   gap: 1rem;
   font-family: var(--font-caps);
