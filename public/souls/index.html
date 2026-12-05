@@ -777,6 +777,82 @@
       [hidden] {
         display: none !important;
       }
+      /* "Coming soon": over the whole, out of the way of everything you
+         can press, and gone once you go in or put it away. */
+      .soon {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        width: min(23rem, calc(100% - 2.5rem));
+        padding: 1.3rem 1.5rem 1.25rem;
+        text-align: center;
+        background: rgb(6 6 5 / 0.88);
+        border: 1px solid var(--gilt);
+        box-shadow:
+          0 0 0 4px rgb(6 6 5 / 0.6),
+          0 1.5rem 4rem rgb(0 0 0 / 0.6);
+        transition:
+          opacity 0.6s,
+          visibility 0.6s;
+      }
+      .soon .caps {
+        font-size: 0.85rem;
+        color: var(--rubric);
+      }
+      .soon h2 {
+        font: normal 1.7rem/1.15 var(--display);
+        margin: 0.45rem 0 0.6rem;
+      }
+      .soon p {
+        margin: 0 0 1.1rem;
+        font-style: italic;
+        color: var(--dim);
+        line-height: 1.45;
+      }
+      .soon button {
+        min-height: 44px;
+        padding: 0 1.3rem;
+        border: 1px solid var(--rubric);
+        background: none;
+        color: var(--vellum);
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      .soon button:hover {
+        background: rgb(228 73 46 / 0.16);
+      }
+      .soon button:focus-visible {
+        outline: 2px solid var(--vellum);
+        outline-offset: 3px;
+      }
+      /* On a phone it covers the buttons whole until it is put away,
+         rather than half of them. */
+      @media (max-width: 44rem) {
+        .soon {
+          top: auto;
+          bottom: 7.6rem;
+          left: 1rem;
+          right: 1rem;
+          translate: none;
+          width: auto;
+          padding: 1.1rem 1.1rem 1rem;
+          background: rgb(6 6 5 / 0.97);
+        }
+        .soon h2 {
+          font-size: 1.4rem;
+        }
+        .soon p {
+          font-size: 0.95rem;
+        }
+      }
+      .at-cluster .soon,
+      .soon.is-gone,
+      .is-touring .soon,
+      .is-card .soon {
+        opacity: 0;
+        visibility: hidden;
+      }
       .nogl {
         position: fixed;
         inset: 0;
@@ -930,6 +1006,15 @@
       <span>what it becomes</span>
       <output id="stageNote" for="stage"></output>
     </div>
+
+    <!-- Until souls can be given out for real. The field stays open to
+         explore; this says so, on the whole, until it is put away. -->
+    <section class="soon" id="soon" aria-labelledby="soonTitle">
+      <span class="caps">coming soon</span>
+      <h2 id="soonTitle">Souls can’t be claimed yet.</h2>
+      <p>We’re still working out how they’ll be given out. Until then, look around: fly in, read the first fifty, break a seal. Nothing is charged, and nothing leaves this device.</p>
+      <button type="button" class="caps" id="soonClose">look around →</button>
+    </section>
 
     <div class="say" id="say" aria-live="polite"></div>
     <div class="plate" id="plate"><span class="caps" id="plateOver"></span><b id="plateTitle"></b><i id="plateUnder"></i></div>
@@ -2286,6 +2371,21 @@
         );
       }
       el("first").addEventListener("click", () => !fly && el("index").showModal());
+      // "Coming soon" stays up on the whole until it is put away, once a visit.
+      const SOON = "souls.soon";
+      try {
+        if (sessionStorage.getItem(SOON)) el("soon").classList.add("is-gone");
+      } catch {
+        // Storage is switched off; the block comes back with each page load.
+      }
+      el("soonClose").addEventListener("click", () => {
+        el("soon").classList.add("is-gone");
+        try {
+          sessionStorage.setItem(SOON, "1");
+        } catch {
+          // As above.
+        }
+      });
       el("indexClose").addEventListener("click", () => el("index").close());
       // Escape closes a list or a portrait, and only that.
       let closedAt = -1e9;
