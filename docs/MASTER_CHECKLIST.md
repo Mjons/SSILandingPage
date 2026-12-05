@@ -45,17 +45,20 @@ Safety
 
 ## Phase 2. Prototype (Claude, starts now in parallel)
 
-- [ ] **[Claude]** Simulated chain: a small local server answering the same lookups `ord` serves (`/content`, `/r/children`, `/r/blockhash`, `/r/metadata`, `/r/sat`).
-- [ ] **[Claude]** Inscription files, built for real:
-  - [ ] `sheet.js` v1 as a library inscription (unchanged formula)
-  - [ ] Typeface: IM Fell, cut down to the letters used
-  - [ ] Parent **loader** (runs the newest viewer reinscribed on its own sat)
-  - [ ] Viewer v1: the field, lit from the parent's children, with the number check
-  - [ ] Soul page (portrait first, life, this week's practice), compressed with brotli
-  - [ ] Soul metadata: number, draw height, payment ID, season, traits
-- [ ] **[Claude]** Block-hash draw + verification: fake souls stay dark.
-- [ ] **[Claude]** Mobile pass on the soul page; the field's lighter phone mode, plus a fallback when WebGL2 is missing.
+- [x] **[Claude]** Simulated chain: a small local server answering the same lookups `ord` serves (`/content`, `/r/children`, `/r/blockhash`, `/r/metadata`, `/r/sat`).
+- [x] **[Claude]** Inscription files, built for real:
+  - [x] `sheet.js` v1 as a library inscription (unchanged formula)
+  - [x] Typeface: IM Fell, cut down to the letters used
+  - [x] Parent **loader** (runs the newest viewer reinscribed on its own sat)
+  - [x] Viewer v1: the field, lit from the parent's children, with the number check
+  - [x] Soul page (portrait first, life, this week's practice), compressed with brotli
+  - [x] Soul metadata: number, draw height, payment ID, season, traits
+- [x] **[Claude]** Block-hash draw + verification: fake souls stay dark.
+- [x] **[Claude]** Mobile pass on the soul page; the field's lighter phone mode, plus a fallback when WebGL2 is missing.
 - [ ] **[You]** Look at it on your phone and desktop; say what to change.
+- [ ] **[You]** Review the drafted nine weeks for three lives (`ordinals/src/curriculum/`) and the findings in `ordinals/README.md` (the draw check can be gamed by a key holder; fonts are most of the inscription cost).
+
+Built in `ordinals/`: run `node ordinals/build.mjs`, then `node ordinals/mock-ord/server.js`. Sizes in `ordinals/SIZES.md`.
 
 ## Phase 3. Signet run (when RIG2's signet node and ord are up)
 

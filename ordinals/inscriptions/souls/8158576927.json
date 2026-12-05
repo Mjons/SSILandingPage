@@ -1,0 +1,35 @@
+{
+ "n": 8158576927,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Ponirah",
+ "years": "1788–1860",
+ "place": "Wonolegi, central Java, Indonesia",
+ "ages": [
+  7,
+  17,
+  24,
+  32,
+  40,
+  49,
+  60,
+  69,
+  72
+ ],
+ "painting": "guardians",
+ "sheet": {
+  "lived": "1788 to 1860",
+  "where": "a hill village, Java",
+  "kind": "late to start",
+  "returns": "being the one who stays",
+  "recurs": "a daughter, a business partner, a ferryman"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "Java",
+  "kind": "late to start",
+  "theme": "being the one who stays"
+ }
+}

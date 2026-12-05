@@ -1,0 +1,35 @@
+{
+ "n": 7783033599,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Stanisław Bieniek",
+ "years": "1894–1948",
+ "place": "Dobrzymost, Poland",
+ "ages": [
+  5,
+  12,
+  18,
+  24,
+  30,
+  37,
+  45,
+  52,
+  54
+ ],
+ "painting": "abyssus",
+ "sheet": {
+  "lived": "1894 to 1948",
+  "where": "a town at the last bridge, the Polish plain",
+  "kind": "quiet",
+  "returns": "guarding a secret past its use",
+  "recurs": "a wife, a midwife, a friend lost young"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Polish plain",
+  "kind": "quiet",
+  "theme": "guarding a secret past its use"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 7859913671,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Nicanor Robledo",
+ "years": "1885–1975",
+ "place": "Mesa de los Robledo, Jalisco, Mexico",
+ "ages": [
+  9,
+  21,
+  30,
+  41,
+  50,
+  61,
+  76,
+  86,
+  90
+ ],
+ "painting": "sepia",
+ "sheet": {
+  "lived": "1885 to 1975",
+  "where": "a farm a day’s walk from the road, the Mexican highlands",
+  "kind": "restless",
+  "returns": "anger that arrives a day late",
+  "recurs": "a father, a priest, a friend lost young"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Mexican highlands",
+  "kind": "restless",
+  "theme": "anger that arrives a day late"
+ }
+}

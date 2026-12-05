@@ -1,0 +1,35 @@
+{
+ "n": 6567157659,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Afra Stadler",
+ "years": "1742–1779",
+ "place": "Achmünd, Bavaria, Germany",
+ "ages": [
+  4,
+  9,
+  12,
+  17,
+  20,
+  25,
+  31,
+  36,
+  37
+ ],
+ "painting": "corvus",
+ "sheet": {
+  "lived": "1742 to 1779",
+  "where": "a town where two rivers meet, Bavaria",
+  "kind": "patient",
+  "returns": "leaving before being asked to stay",
+  "recurs": "a twin, a commanding officer, a ferryman"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "Bavaria",
+  "kind": "patient",
+  "theme": "leaving before being asked to stay"
+ }
+}

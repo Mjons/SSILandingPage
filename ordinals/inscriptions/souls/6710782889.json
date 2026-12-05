@@ -1,0 +1,35 @@
+{
+ "n": 6710782889,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Panagos Stathopoulos",
+ "years": "1795–1843",
+ "place": "Asprolithi, the Peloponnese, Greece",
+ "ages": [
+  5,
+  11,
+  16,
+  22,
+  26,
+  33,
+  40,
+  46,
+  48
+ ],
+ "painting": "leviathan2",
+ "sheet": {
+  "lived": "1795 to 1843",
+  "where": "a mining town, the Peloponnese",
+  "kind": "patient",
+  "returns": "wanting what a sibling has",
+  "recurs": "a brother, an apprentice, a pedlar"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "the Peloponnese",
+  "kind": "patient",
+  "theme": "wanting what a sibling has"
+ }
+}

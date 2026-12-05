@@ -1,0 +1,35 @@
+{
+ "n": 1879953992,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Punchirala",
+ "years": "1642–1715",
+ "place": "Imbulgaha Vidiya, Sri Lanka",
+ "ages": [
+  7,
+  17,
+  24,
+  33,
+  40,
+  50,
+  61,
+  70,
+  73
+ ],
+ "painting": "diaspora",
+ "sheet": {
+  "lived": "1642 to 1715",
+  "where": "the outer streets of a great city, Sri Lanka",
+  "kind": "dutiful",
+  "returns": "measuring everything against a parent",
+  "recurs": "a first love, a neighbour, a child not their own"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "Sri Lanka",
+  "kind": "dutiful",
+  "theme": "measuring everything against a parent"
+ }
+}

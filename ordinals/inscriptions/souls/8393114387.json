@@ -1,0 +1,35 @@
+{
+ "n": 8393114387,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Toussaint Bérubé",
+ "years": "1694–1780",
+ "place": "Anse-au-Remous, Quebec",
+ "ages": [
+  9,
+  20,
+  28,
+  39,
+  47,
+  58,
+  72,
+  83,
+  86
+ ],
+ "painting": "vorago",
+ "sheet": {
+  "lived": "1694 to 1780",
+  "where": "a fishing village, the Saint Lawrence",
+  "kind": "twice begun",
+  "returns": "running from good luck",
+  "recurs": "a first love, a landlady, a stranger met once"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Saint Lawrence",
+  "kind": "twice begun",
+  "theme": "running from good luck"
+ }
+}

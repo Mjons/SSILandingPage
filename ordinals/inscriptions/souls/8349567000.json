@@ -1,0 +1,35 @@
+{
+ "n": 8349567000,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Rafael Montiel",
+ "years": "1961–1997",
+ "place": "Benazar, Andalusia, Spain",
+ "ages": [
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  30,
+  35,
+  36
+ ],
+ "painting": "strixcervina",
+ "sheet": {
+  "lived": "1961 to 1997",
+  "where": "a railway town, Andalusia",
+  "kind": "crowded",
+  "returns": "trusting the wrong person twice",
+  "recurs": "a daughter, a healer, a pedlar"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "Andalusia",
+  "kind": "crowded",
+  "theme": "trusting the wrong person twice"
+ }
+}

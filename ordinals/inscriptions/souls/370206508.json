@@ -1,0 +1,35 @@
+{
+ "n": 370206508,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Chando",
+ "years": "1345–1402",
+ "place": "Rohipattan, the Punjab, now Pakistan",
+ "ages": [
+  6,
+  13,
+  19,
+  26,
+  31,
+  39,
+  48,
+  55,
+  57
+ ],
+ "painting": "astrophagus",
+ "sheet": {
+  "lived": "1345 to 1402",
+  "where": "a town at the last bridge, the Punjab",
+  "kind": "crowded",
+  "returns": "loving a place more than its people",
+  "recurs": "a cousin, a priest, a child not their own"
+ },
+ "traits": {
+  "century": "1300s",
+  "region": "the Punjab",
+  "kind": "crowded",
+  "theme": "loving a place more than its people"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 7321472595,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Ola Mae Tate",
+ "years": "1918–1988",
+ "place": "Bayliss, Mississippi, United States",
+ "ages": [
+  7,
+  16,
+  23,
+  32,
+  39,
+  48,
+  59,
+  67,
+  70
+ ],
+ "painting": "ursusmellifer",
+ "sheet": {
+  "lived": "1918 to 1988",
+  "where": "a railway town, the Mississippi delta",
+  "kind": "lucky",
+  "returns": "things left unsaid until it is too late",
+  "recurs": "a brother, a landlady, a child not their own"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "the Mississippi delta",
+  "kind": "lucky",
+  "theme": "things left unsaid until it is too late"
+ }
+}

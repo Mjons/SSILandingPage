@@ -1,0 +1,35 @@
+{
+ "n": 1384616328,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Elenga",
+ "years": "1741–1777",
+ "place": "Ekambi, Republic of the Congo",
+ "ages": [
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  30,
+  35,
+  36
+ ],
+ "painting": "balaena",
+ "sheet": {
+  "lived": "1741 to 1777",
+  "where": "a town where two rivers meet, the Congo river",
+  "kind": "watchful",
+  "returns": "saying yes to be liked",
+  "recurs": "a husband, a debt collector, a ferryman"
+ },
+ "traits": {
+  "century": "1700s",
+  "region": "the Congo river",
+  "kind": "watchful",
+  "theme": "saying yes to be liked"
+ }
+}

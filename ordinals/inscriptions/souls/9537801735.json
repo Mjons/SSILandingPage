@@ -1,0 +1,35 @@
+{
+ "n": 9537801735,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Petrona Leguizamón",
+ "years": "1803–1874",
+ "place": "San Benito del Cardal, Argentina",
+ "ages": [
+  7,
+  16,
+  23,
+  32,
+  39,
+  48,
+  60,
+  68,
+  71
+ ],
+ "painting": "lampyris",
+ "sheet": {
+  "lived": "1803 to 1874",
+  "where": "a market town, the pampas",
+  "kind": "loud",
+  "returns": "loving a place more than its people",
+  "recurs": "a sister, a rival, someone known only by letter"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the pampas",
+  "kind": "loud",
+  "theme": "loving a place more than its people"
+ }
+}
