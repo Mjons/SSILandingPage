@@ -1,0 +1,29 @@
+{
+ "n": 3629729510,
+ "season": "test",
+ "list": null,
+ "drawHeight": 925007,
+ "paymentTxid": "051ac7ede0880e9059c8b22a2eb32cac5eeff778d900dc0960409c4172b08814",
+ "sheetVersion": 1,
+ "name": "Test fake-4",
+ "years": "1974–now",
+ "place": "an island with one road, Andalusia",
+ "ages": [
+  5,
+  12,
+  17,
+  23,
+  29,
+  35,
+  44,
+  50,
+  52
+ ],
+ "painting": "vorago",
+ "traits": {
+  "century": "1900s",
+  "region": "Andalusia",
+  "kind": "loud",
+  "theme": "things left unsaid until it is too late"
+ }
+}

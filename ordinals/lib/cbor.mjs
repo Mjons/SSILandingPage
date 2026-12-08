@@ -1,5 +1,6 @@
 // A small CBOR encoder (RFC 8949), enough for soul metadata: maps with
-// text keys, text, whole numbers (up to 2^53), arrays, true, false, null.
+// text keys, text, whole numbers (up to 2^53), byte strings (a draw list's
+// payments), arrays, true, false, null.
 // ord stores metadata as CBOR and /r/metadata/<ID> hands it back as hex.
 
 function head(major, n) {
@@ -24,6 +25,10 @@ export function encode(value) {
     if (typeof v === "string") {
       const bytes = Buffer.from(v, "utf8");
       out.push(...head(3, bytes.length), ...bytes);
+      return;
+    }
+    if (v instanceof Uint8Array) {
+      out.push(...head(2, v.length), ...v);
       return;
     }
     if (Array.isArray(v)) {

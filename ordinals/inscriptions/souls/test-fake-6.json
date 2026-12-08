@@ -1,0 +1,29 @@
+{
+ "n": 326142822,
+ "season": "test",
+ "list": "12144faa745d67cb04ffa6b890f6803aafb9a9f2ccf9ee9bbeda75d4e4dd0ad4i0",
+ "drawHeight": 925003,
+ "paymentTxid": "808eb1d1151a56ff1bb7b25c3315012fafcb427601f53906146cdb889542c340",
+ "sheetVersion": 1,
+ "name": "Test fake-6",
+ "years": "1484–1554",
+ "place": "a winter village, Newfoundland",
+ "ages": [
+  7,
+  16,
+  23,
+  32,
+  39,
+  48,
+  59,
+  67,
+  70
+ ],
+ "painting": "guardians",
+ "traits": {
+  "century": "1400s",
+  "region": "Newfoundland",
+  "kind": "hungry",
+  "theme": "being the one who stays"
+ }
+}

@@ -2,7 +2,11 @@
 // them, from the live site's files and ordinals/src.
 //
 //   node ordinals/build.mjs              build with fixture inscription IDs
-//   node ordinals/build.mjs --ids x.json build with real IDs (signet, later)
+//   node ordinals/build.mjs --ids x.json build with real IDs (signet): no fake
+//                                        chain, and a list of which files
+//                                        are ready to inscribe next
+//   ... --draws batches/<b>/draws.json   add the souls a real batch drew
+//                                        (made by ordinals/draw-batch.mjs)
 //
 // Writes ordinals/inscriptions/ (the files to inscribe), ordinals/mock-ord/
 // fixtures.json (the fake chain), and ordinals/SIZES.md (raw and brotli
@@ -15,14 +19,18 @@ import { execFileSync } from "node:child_process";
 import { brotliCompressSync, constants } from "node:zlib";
 import vm from "node:vm";
 import { encode, decode } from "./lib/cbor.mjs";
-import { draw, drawOnce } from "./lib/draw.mjs";
+import { draw, drawOnce, drawHeightOf, drawListMeta } from "./lib/draw.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 const SOULS = join(ROOT, "public", "souls");
 const SRC = join(HERE, "src");
 const OUT = join(HERE, "inscriptions");
-const read = (p) => readFileSync(p, "utf8");
+// Text is read with Unix line endings, as the repo keeps it, whatever the
+// checkout did: Git on Windows (core.autocrlf) hands out CRLF, and an
+// inscription must be the same bytes on every machine.
+const lf = (buf) => Buffer.from(buf.toString("utf8").replace(/\r\n/g, "\n"), "utf8");
+const read = (p) => lf(readFileSync(p)).toString("utf8");
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const write = (p, data) => {
   mkdirSync(dirname(p), { recursive: true });
@@ -35,13 +43,18 @@ const write = (p, data) => {
 // made from that key. With --ids, real IDs are read from a file instead.
 const idsArg = process.argv.indexOf("--ids");
 const realIds = idsArg > 0 ? JSON.parse(read(process.argv[idsArg + 1])) : null;
+// Inscribing goes in steps, each needing the IDs of the step before, so a
+// missing ID is not an error: it leaves a mark in the file, and the build
+// ends by listing which files are whole and which are still waiting.
+const MISSING = (key) => `__NO_ID_YET(${key})__`;
 const idOf = (key) => {
-  if (realIds) {
-    if (!realIds[key]) throw new Error(`No inscription ID for ${key} in the --ids file`);
-    return realIds[key];
-  }
+  // A cheap first run: "portrait/*" and "portrait/thumb/*" in the ids file
+  // name one image that stands in for every painting not listed itself.
+  if (realIds) return realIds[key] || realIds[key.startsWith("portrait/thumb/") ? "portrait/thumb/*" : key.startsWith("portrait/") ? "portrait/*" : key] || MISSING(key);
   return sha(`ssi-fixture:${key}`) + "i0";
 };
+const drawsArg = process.argv.indexOf("--draws");
+const realDraws = drawsArg > 0 ? JSON.parse(read(process.argv[drawsArg + 1])) : null;
 const fill = (text) =>
   text.replace(/\{\{id:([^}]+)\}\}/g, (_, key) => idOf(key)).replace(/\{\{(\w+)\}\}/g, (all, name) => {
     if (!(name in VALUES)) throw new Error(`Nothing to put in ${all}`);
@@ -50,17 +63,30 @@ const fill = (text) =>
 
 // The parent's sat: one mined on Dec 1, 2026 (decision 11). A made-up
 // number until the real sat is bought.
-const SAT = 1_987_654_321_098_765;
+// With --ids, the sat the parent will be inscribed on: "sat" in that file.
+const SAT = realIds?.sat ?? 1_987_654_321_098_765;
 const VALUES = { sat: String(SAT), parent: idOf("parent-loader.html") };
 
 rmSync(OUT, { recursive: true, force: true });
 
 // ── The library: inscribed once, read by every page through /content ──
 // sheet.js, byte for byte. It is the specification and never changes.
-const sheetBytes = readFileSync(join(SOULS, "sheet.js"));
+// It must match the copy Git keeps (the one the live site serves), so it
+// is checked against Git's own hash of that file when Git is there.
+const sheetBytes = lf(readFileSync(join(SOULS, "sheet.js")));
 write(join(OUT, "library/sheet.js"), sheetBytes);
 if (!readFileSync(join(OUT, "library/sheet.js")).equals(sheetBytes)) throw new Error("sheet.js changed on the way");
-write(join(OUT, "library/key.js"), readFileSync(join(ROOT, "public", "key.js")));
+{
+  const blob = (buf) => createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
+  let kept = null;
+  try {
+    kept = execFileSync("git", ["rev-parse", "HEAD:public/souls/sheet.js"], { cwd: ROOT, encoding: "utf8" }).trim();
+  } catch {
+    console.warn("Git is not here: sheet.js not checked against the repo's copy.");
+  }
+  if (kept && blob(sheetBytes) !== kept) throw new Error("library/sheet.js is not byte for byte the sheet.js in the repo");
+}
+write(join(OUT, "library/key.js"), lf(readFileSync(join(ROOT, "public", "key.js"))));
 
 // The paintings stand in for portraits until the portrait engine (Phase
 // 4). They are only fixtures: each is served by the mock as an
@@ -187,16 +213,33 @@ for (const entry of showcase) {
 }
 const GENESIS = showcase.map((e) => e.n);
 
-// ── Souls that test the draw ───────────────────────────────────────────
-// Two drawn the way the unlock service will draw them, and three fakes
-// that must stay dark. TODO(open): seasons (decision 8). These carry the
-// made-up season "test".
+// ── Draw lists, and souls that test the draw ───────────────────────────
+// One batch, drawn the way the unlock service will draw it (decision 42):
+// a draw list naming its payments, inscribed at LIST_HEIGHT as a child of
+// the parent, then souls A and B numbered by the next block. Six fakes
+// that must stay dark, one for each way to cheat. TODO(open): season names.
+// Decision 8 says seasons until 10,000 souls are lit, then open forever;
+// these carry the made-up season "test".
 const HEIGHT = 925_000;
+const LIST_HEIGHT = HEIGHT;
 const blockhashes = {};
 const blockAt = (h) => (blockhashes[h] ||= sha(`ssi-fixture-block:${h}`));
 const isLit = new Set(GENESIS);
 const pay = (k) => sha(`ssi-fixture-payment:${k}`);
-function testSoul(tag, { n, season = "test", drawHeight, paymentTxid, label }) {
+const lists = [];
+function drawList(tag, { height, payments, child = true }) {
+  const meta = drawListMeta(tag, payments);
+  lists.push({
+    key: `draw-lists/${tag}`,
+    height,
+    child,
+    text: `Ten Billion Souls, draw list ${tag}.\n${payments.length} payments, numbered by the hash of block ${drawHeightOf(height)}.\n`,
+    meta,
+    readable: { ...meta, payments },
+  });
+  return idOf(`draw-lists/${tag}`);
+}
+function testSoul(tag, { n, season = "test", list, drawHeight, paymentTxid, label }) {
   const formula = sheetFor(n);
   const moments = formula.recipe.ages.map((age, k) => ({
     age,
@@ -211,32 +254,74 @@ function testSoul(tag, { n, season = "test", drawHeight, paymentTxid, label }) {
     n,
     test: label,
     html: soulPage({ n, name, years: formula.lived.replace(" to ", "–"), place: formula.where, painting, moments, weeks: null }),
-    meta: { n, season, drawHeight, paymentTxid, sheetVersion: 1, name, years: formula.lived.replace(" to ", "–"), place: formula.where, ages: formula.recipe.ages, painting, traits: traitsOf(formula, formula.born) },
+    meta: { n, season, list, drawHeight, paymentTxid, sheetVersion: 1, name, years: formula.lived.replace(" to ", "–"), place: formula.where, ages: formula.recipe.ages, painting, traits: traitsOf(formula, formula.born) },
   });
 }
-// A and B: real draws, in the order they are inscribed.
 const drawn = [];
+// A real batch, drawn by draw-batch.mjs from a list already on chain.
+if (realDraws)
+  realDraws.souls.forEach((s, k) => {
+    isLit.add(s.n);
+    testSoul(`${realDraws.batch}-${k + 1}`, { n: s.n, list: realDraws.list, drawHeight: realDraws.drawHeight, paymentTxid: s.paymentTxid, label: `On draw list ${realDraws.batch}, drawn from block ${realDraws.drawHeight}, counter ${s.counter}: this one should be lit.` });
+  });
+// The rest is for the fake chain only.
+if (!realIds) {
+// The batch: A and B were paid for; fake-1 and fake-5 sneak onto the same
+// list to try other tricks.
+const LIST = drawList("1", { height: LIST_HEIGHT, payments: ["A", "B", "fake-1", "fake-5"].map(pay) });
+const DRAW_HEIGHT = drawHeightOf(LIST_HEIGHT);
+// A and B: real draws, in the order they are inscribed.
 for (const tag of ["A", "B"]) {
-  const drawHeight = HEIGHT + drawn.length + 1, paymentTxid = pay(tag);
-  const { n, counter } = draw(blockAt(drawHeight), paymentTxid, (x) => isLit.has(x));
+  const paymentTxid = pay(tag);
+  const { n, counter } = draw(blockAt(DRAW_HEIGHT), paymentTxid, (x) => isLit.has(x));
   isLit.add(n);
-  drawn.push({ tag, n, drawHeight, paymentTxid, counter });
-  testSoul(tag, { n, drawHeight, paymentTxid, label: `Drawn from block ${drawHeight}, counter ${counter}: this one should be lit.` });
+  drawn.push({ tag, n, drawHeight: DRAW_HEIGHT, paymentTxid, counter });
+  testSoul(tag, { n, list: LIST, drawHeight: DRAW_HEIGHT, paymentTxid, label: `On draw list 1, drawn from block ${DRAW_HEIGHT}, counter ${counter}: this one should be lit.` });
 }
-// Fake 1: a number its draw does not give.
+// Fake 1: on the list, but a number its draw does not give.
 {
-  const drawHeight = HEIGHT + 3, paymentTxid = pay("fake-1");
-  const n = (drawOnce(blockAt(drawHeight), paymentTxid, 0) % 10_000_000_000) + 1;
-  testSoul("fake-1", { n, drawHeight, paymentTxid, label: "Its number is not the one its draw gives: this one should stay dark." });
+  const paymentTxid = pay("fake-1");
+  const n = (drawOnce(blockAt(DRAW_HEIGHT), paymentTxid, 0) % 10_000_000_000) + 1;
+  testSoul("fake-1", { n, list: LIST, drawHeight: DRAW_HEIGHT, paymentTxid, label: "Its number is not the one its draw gives: this one should stay dark." });
 }
 // Fake 2: A's payment again, with the number A's draw gives at counter 1.
 {
   const a = drawn[0];
   const n = drawOnce(blockAt(a.drawHeight), a.paymentTxid, 1);
-  testSoul("fake-2", { n, drawHeight: a.drawHeight, paymentTxid: a.paymentTxid, label: "It reuses another soul's payment: this one should stay dark." });
+  testSoul("fake-2", { n, list: LIST, drawHeight: a.drawHeight, paymentTxid: a.paymentTxid, label: "It reuses another soul's payment: this one should stay dark." });
 }
 // Fake 3: claims the first fifty's season without being one of them.
-testSoul("fake-3", { n: 1_234_567_890, season: "genesis", drawHeight: null, paymentTxid: null, label: "It claims to be one of the first fifty: this one should stay dark." });
+testSoul("fake-3", { n: 1_234_567_890, season: "genesis", list: null, drawHeight: null, paymentTxid: null, label: "It claims to be one of the first fifty: this one should stay dark." });
+// Fake 4: the old hole. A made-up payment on no list, drawn honestly from a
+// block already mined. The key holder could try made-up payments until one
+// gave the number they wanted. Before the draw list this one was lit.
+{
+  const drawHeight = HEIGHT + 7, paymentTxid = pay("fake-4");
+  const { n } = draw(blockAt(drawHeight), paymentTxid, (x) => isLit.has(x));
+  testSoul("fake-4", { n, list: null, drawHeight, paymentTxid, label: "Its payment is on no draw list, so its number could have been chosen: this one should stay dark." });
+}
+// Fake 5: on the list, but drawn from a later block, picked after the fact.
+{
+  const drawHeight = DRAW_HEIGHT + 4, paymentTxid = pay("fake-5");
+  const { n } = draw(blockAt(drawHeight), paymentTxid, (x) => isLit.has(x));
+  testSoul("fake-5", { n, list: LIST, drawHeight, paymentTxid, label: "It chose its own block instead of the one after its list: this one should stay dark." });
+}
+// Fake 6: a draw list of its own, not inscribed under the parent.
+{
+  const height = HEIGHT + 2, paymentTxid = pay("fake-6");
+  const own = drawList("stray", { height, payments: [paymentTxid], child: false });
+  const { n } = draw(blockAt(drawHeightOf(height)), paymentTxid, (x) => isLit.has(x));
+  testSoul("fake-6", { n, list: own, drawHeight: drawHeightOf(height), paymentTxid, label: "Its draw list is not one of the parent's: this one should stay dark." });
+}
+}
+
+for (const l of lists) {
+  write(join(OUT, `${l.key}.txt`), l.text);
+  write(join(OUT, `${l.key}.json`), JSON.stringify(l.readable, null, 1));
+  const bytes = encode(l.meta);
+  if (JSON.stringify(decode(bytes)) !== JSON.stringify(l.meta)) throw new Error(`Draw list ${l.key} does not survive CBOR`);
+  write(join(OUT, `${l.key}.cbor`), bytes);
+}
 
 for (const s of souls) {
   write(join(OUT, `${s.key}.html`), s.html);
@@ -269,7 +354,7 @@ const FONTS = {
     execFileSync("python", ["-m", "fontTools.subset", join(SRC, "fonts", file), `--text-file=${charsFile}`, "--unicodes=U+0020-007E,U+00A0-017F", "--flavor=woff2", `--output-file=${out}`]);
   }
   rmSync(charsFile);
-  write(join(OUT, "library/fonts/OFL.txt"), readFileSync(join(SRC, "fonts", "OFL.txt")));
+  write(join(OUT, "library/fonts/OFL.txt"), lf(readFileSync(join(SRC, "fonts", "OFL.txt"))));
 }
 
 // ── Pages that use the IDs ─────────────────────────────────────────────
@@ -284,6 +369,8 @@ write(join(OUT, "viewer-v2-test.html"), fill(read(join(SRC, "viewer-v2-test.html
 // sat, viewer v1 reinscribed on the same sat, then the souls, each a child
 // of the parent on a sat of its own. v2 is there only when the mock is
 // started with --v2.
+const library = ["library/sheet.js", "library/key.js", ...Object.keys(FONTS).map((f) => `library/fonts/${f}.woff2`), "library/fonts/OFL.txt", "library/soul.css", "library/soul.js", "library/bestiary.json"];
+if (!realIds) {
 const TYPES = { html: "text/html;charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", woff2: "font/woff2", txt: "text/plain;charset=utf-8", jpg: "image/jpeg" };
 const typeOf = (file) => TYPES[file.split(".").pop()];
 const chain = [];
@@ -291,7 +378,6 @@ let nextSat = 1_900_000_000_000_000;
 let height = HEIGHT - 400;
 const add = (key, file, more = {}) =>
   chain.push({ id: idOf(key), key, file: relative(ROOT, file).replace(/\\/g, "/"), contentType: typeOf(file), sat: nextSat += 7919, height: height++, ...more });
-const library = ["library/sheet.js", "library/key.js", ...Object.keys(FONTS).map((f) => `library/fonts/${f}.woff2`), "library/fonts/OFL.txt", "library/soul.css", "library/soul.js", "library/bestiary.json"];
 for (const key of library) add(key, join(OUT, key));
 for (const p of bestiary) {
   add(portraitKey(p.file), join(SOULS, "bestiary", p.file), { standIn: true });
@@ -299,7 +385,17 @@ for (const p of bestiary) {
 }
 add("parent-loader.html", join(OUT, "parent-loader.html"), { sat: SAT });
 add("viewer-v1.html", join(OUT, "viewer-v1.html"), { sat: SAT });
+// The first fifty, then the draw lists at their own heights, then the
+// drawn souls, each in a block after the one that drew it.
+let listed = false;
 for (const s of souls) {
+  if (s.test && !listed) {
+    for (const l of lists) {
+      height = l.height;
+      add(l.key, join(OUT, `${l.key}.txt`), { ...(l.child ? { parent: VALUES.parent } : {}), metadata: encode(l.meta).toString("hex") });
+    }
+    listed = true;
+  }
   height = Math.max(height, (s.meta.drawHeight || 0) + 1);
   add(s.key, join(OUT, `${s.key}.html`), { parent: VALUES.parent, metadata: encode(s.meta).toString("hex") });
 }
@@ -307,6 +403,8 @@ add("viewer-v2-test.html", join(OUT, "viewer-v2-test.html"), { sat: SAT, onlyWit
 chain.forEach((x, number) => (x.number = number));
 for (let h = HEIGHT - 400; h <= height; h++) blockAt(h);
 write(join(HERE, "mock-ord/fixtures.json"), JSON.stringify({ note: "Made by ordinals/build.mjs. A fake chain: every ID, sat, height and block hash here is made up.", sat: SAT, parent: VALUES.parent, blockhashes, inscriptions: chain }, null, 1));
+console.log(`Built ${chain.length} fixture inscriptions into ordinals/inscriptions and ordinals/mock-ord/fixtures.json.`);
+}
 
 // ── Sizes ──────────────────────────────────────────────────────────────
 // What each file costs to inscribe: raw, and with brotli the way
@@ -335,8 +433,37 @@ const largest = [...soulSizes].sort((a, b) => b.br - a.br)[0];
 md += `| largest: #${commas(largest.n)}${largest.weeks ? " (with weeks)" : ""} | ${kb(largest.raw)} KB | ${kb(largest.br)} KB | ${largest.meta} B |\n`;
 for (const s of withWeeks) md += `| #${commas(s.n)}, with weeks | ${kb(s.raw)} KB | ${kb(s.br)} KB | ${s.meta} B |\n`;
 md += `\n${over.length ? `**Over 6 KB:** ${over.map((s) => `#${commas(s.n)} (${kb(s.br)} KB)`).join(", ")}` : "All fifty are within 6 KB."}\n`;
+// One draw list per batch, shared by every soul in it (decision 42).
+const listText = Buffer.byteLength("Ten Billion Souls, draw list 100.\n100 payments, numbered by the hash of the block after this one.\n");
+const listBytes = (k) => listText + encode(drawListMeta("100", Array.from({ length: k }, (_, j) => pay(`size-${j}`)))).length;
+md += `\n## Draw lists\n\nOne per batch: a line of text, and the batch's payments as 32-byte strings in its metadata.\n\n| Payments in the batch | Bytes | Bytes per soul |\n|---:|---:|---:|\n`;
+for (const k of [10, 50, 100, 250]) md += `| ${k} | ${listBytes(k).toLocaleString("en-US")} | ${Math.round(listBytes(k) / k)} |\n`;
 write(join(HERE, "SIZES.md"), md);
 
 console.log(md);
-console.log(`Draws: ${drawn.map((d) => `${d.tag} → #${commas(d.n)} (block ${d.drawHeight}, counter ${d.counter})`).join("; ")}`);
-console.log(`Built ${chain.length} fixture inscriptions into ordinals/inscriptions and ordinals/mock-ord/fixtures.json.`);
+if (drawn.length) console.log(`Draws: ${drawn.map((d) => `${d.tag} → #${commas(d.n)} (block ${d.drawHeight}, counter ${d.counter})`).join("; ")}`);
+
+// With real IDs: which files are whole, and which wait on an ID.
+if (realIds) {
+  const waiting = new Map();
+  const walk = (d) => {
+    for (const f of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.(html|css|js|json|txt)$/.test(f.name)) {
+        const need = [...new Set([...read(p).matchAll(/__NO_ID_YET\(([^)]+)\)__/g)].map((m) => m[1]))].filter((key) => key !== "..."); // "..." is from a comment, not a file
+        if (need.length) waiting.set(relative(OUT, p).split("\\").join("/"), need);
+      }
+    }
+  };
+  walk(OUT);
+  const short = (need) => (need.length > 4 ? `${need.slice(0, 4).join(", ")} and ${need.length - 4} more` : need.join(", "));
+  const groups = new Map();
+  for (const [file, need] of waiting) {
+    const group = file.startsWith("souls/") ? "souls/* (every soul page)" : file;
+    if (!groups.has(group)) groups.set(group, need);
+  }
+  console.log(`\nWith the IDs in ${process.argv[idsArg + 1]}:`);
+  console.log(groups.size ? [...groups].map(([f, need]) => `  waiting  ${f}\n           needs: ${short(need)}`).join("\n") : "  every file is whole.");
+  console.log("  Everything not listed is ready to inscribe. The fake chain was left as it was.");
+}

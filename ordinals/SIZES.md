@@ -15,8 +15,8 @@ Made by `node ordinals/build.mjs`. Brotli at quality 11, as `ord wallet inscribe
 | `library/soul.js` | 2.3 KB | 0.9 KB |
 | `library/bestiary.json` | 12.0 KB | 5.1 KB |
 | `parent-loader.html` | 1.0 KB | 0.5 KB |
-| `viewer-v1.html` | 125.6 KB | 30.0 KB |
-| **library + parent + viewer, in all** | 407.3 KB | **275.2 KB** |
+| `viewer-v1.html` | 126.9 KB | 30.4 KB |
+| **library + parent + viewer, in all** | 408.5 KB | **275.5 KB** |
 
 ## Soul pages (50)
 
@@ -32,3 +32,14 @@ Target: 6 KB or less after brotli.
 | #1,162,087,612, with weeks | 16.0 KB | 5.6 KB | 423 B |
 
 All fifty are within 6 KB.
+
+## Draw lists
+
+One per batch: a line of text, and the batch's payments as 32-byte strings in its metadata.
+
+| Payments in the batch | Bytes | Bytes per soul |
+|---:|---:|---:|
+| 10 | 473 | 47 |
+| 50 | 1,834 | 37 |
+| 100 | 3,534 | 35 |
+| 250 | 8,634 | 35 |

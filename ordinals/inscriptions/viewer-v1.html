@@ -1407,6 +1407,11 @@
         for (let k = 0; k < 8; k++) v = (v << 8n) | BigInt(d[k]);
         return Number((v % 10000000000n) + 1n);
       };
+      // Draw lists (decision 42): children of the parent that name a batch
+      // of payments before anyone can know the block that numbers them,
+      // which is the one after the list's own block.
+      const LISTS = new Map(); // list ID → { drawHeight, payments }
+      const hexOf = (b) => (typeof b === "string" ? b : Array.from(b, (x) => x.toString(16).padStart(2, "0")).join(""));
       const hashes = new Map();
       const blockhash = (height) => {
         if (!hashes.has(height)) hashes.set(height, getJSON(`/r/blockhash/${height}`));
@@ -1418,7 +1423,11 @@
         if (m.sheetVersion !== 1) return "a sheet this viewer cannot read";
         if (shown.has(m.n)) return "already lit";
         if (m.season === "genesis") return GENESIS.has(m.n) ? "" : "not one of the first fifty";
-        if (typeof m.paymentTxid !== "string" || used.has(m.paymentTxid)) return "a payment used twice";
+        const list = LISTS.get(m.list);
+        if (!list) return "not on one of the parent's draw lists";
+        if (typeof m.paymentTxid !== "string" || !list.payments.has(m.paymentTxid)) return "its payment is not on its draw list";
+        if (m.drawHeight !== list.drawHeight) return "drawn from the wrong block";
+        if (used.has(m.paymentTxid)) return "a payment used twice";
         const hash = await blockhash(m.drawHeight).catch(() => null);
         if (typeof hash !== "string") return "no such block";
         let n = 0;
@@ -1452,12 +1461,20 @@
           if (!got.more) break;
         }
         const metas = await inTurn(ids, (id) => getJSON(`/r/metadata/${id}`).then((hex) => cbor(hexBytes(hex))));
+        // The parent's draw lists, and the height the chain gives each.
+        const listAt = ids.map((id, k) => (metas[k]?.kind === "drawlist" ? k : -1)).filter((k) => k >= 0);
+        const listInfo = await inTurn(listAt, (k) => getJSON(`/r/inscription/${ids[k]}`));
+        listAt.forEach((k, j) => {
+          const height = listInfo[j]?.height, payments = metas[k].payments;
+          if (Number.isInteger(height) && Array.isArray(payments)) LISTS.set(ids[k], { drawHeight: height + 1, payments: new Set(payments.map(hexOf)) });
+        });
         await inTurn([...new Set(metas.map((m) => m?.drawHeight).filter(Number.isInteger))], blockhash);
         // In the order they were inscribed, since a number already lit is
         // drawn again with the next counter.
         const used = new Set();
         for (let k = 0; k < ids.length; k++) {
           const m = metas[k];
+          if (m?.kind === "drawlist") continue;
           const why = await check(m, used);
           if (why) {
             DARK.push({ id: ids[k], n: m?.n, why });
