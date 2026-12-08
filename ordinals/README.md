@@ -165,10 +165,12 @@ Keep one file of real IDs, for example `signet-ids.json`, and add to it after ev
 
 `sat` is the sat the parent will sit on. Pick one the signet wallet owns before step 3, because the loader's own text names it.
 
-After each step run `node ordinals/build.mjs --ids signet-ids.json`. It rebuilds the files with the IDs it has, leaves the fake chain alone, and ends with a list of which files are still waiting on an ID. Everything not on that list is ready to inscribe.
+After each step run `node ordinals/build.mjs --ids signet-ids.json` (give the path to wherever the file is kept). It rebuilds the files with the IDs it has, leaves the fake chain alone, and ends with a list of which files are still waiting on an ID. Everything not on that list is ready to inscribe. The build needs Python with `fontTools` and `brotli` as well as Node. In this mode it also removes the mock's test souls and draw lists from `inscriptions/`; a plain `node ordinals/build.mjs` brings them back.
 
-1. The library files that need no IDs: `sheet.js`, `key.js`, the four fonts, `OFL.txt`.
-2. The portrait stand-ins (or the engine, after Phase 4). Then `soul.css`, `soul.js` and `bestiary.json`, which now have their IDs.
+If Bitcoin Core's data is not in the default folder, every `ord` command also takes `--bitcoin-data-dir <folder>`, and `--data-dir <folder>` if ord's own index is kept elsewhere. `ord` 0.29.1 needs Bitcoin Core 28 or newer.
+
+1. The library files that need no IDs: `sheet.js`, `key.js`, `soul.js`, the four fonts, `OFL.txt`.
+2. The portrait stand-ins (or the engine, after Phase 4). Then `soul.css` and `bestiary.json`, which now have their IDs.
    - All fifty paintings and their thumbnails are about 4.6 MB, which is more than a signet faucet usually gives. For a first run, inscribe one painting and one thumbnail (`public/souls/bestiary/04.jpg` and `thumb/04.jpg`) and put their IDs in the ids file as `"portrait/*"` and `"portrait/thumb/*"`. Every painting not listed by its own key (`"portrait/04.jpg"`) then uses those two.
 3. The parent loader, on its sat (`--sat`).
 4. Viewer v1, reinscribed on the same sat (`--sat`, `--reinscribe`).
@@ -178,6 +180,6 @@ After each step run `node ordinals/build.mjs --ids signet-ids.json`. It rebuilds
    - Inscribe `draw-list.txt` with `--parent` and `--cbor-metadata draw-list.cbor`.
    - `node ordinals/draw-batch.mjs draw <batch> <list ID> --parent <parent ID> --ord http://<rig2>:8080` checks the list on chain, waits for the next block, draws every payment from that block's real hash, and writes `draws.json`.
    - `node ordinals/build.mjs --ids signet-ids.json --draws ordinals/batches/<batch>/draws.json` builds those souls (`souls/test-<batch>-<k>`). Inscribe them **in the order listed**, each with `--parent`, `--compress` and its `.cbor`.
-7. Open the parent on RIG2's explorer. The fifty and the batch should light. To see a soul refused, inscribe one with a made-up payment and no list: it should stay dark.
+7. Open the parent on RIG2's explorer. The fifty and the batch should light. To see a soul refused, inscribe one of the batch's souls a second time: the copy reuses a payment and should stay dark.
 
 `draw-batch.mjs` was tried against the mock: it draws the same numbers for A and B as the fixture build, and refuses a list that is not the parent's child. It has not run against a real `ord` yet.
