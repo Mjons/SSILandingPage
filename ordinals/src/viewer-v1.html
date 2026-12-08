@@ -1337,6 +1337,10 @@
       // Their season, "genesis", is not drawn; only these numbers may claim
       // it, and each only once.
       const GENESIS = new Set([{{genesis}}]);
+      // One million of the ten billion can ever be lit (decision 63), the
+      // first fifty among them. A child past that stays dark. The parent is
+      // burned when the million is reached; until then this line holds it.
+      const CAP = 1_000_000;
       let SHOWCASE = [];
       const shown = new Map(); // soul number → its entry
       let shownHere = new Map(); // place in the cluster on screen → its entry
@@ -1422,6 +1426,7 @@
         if (!m || !Number.isSafeInteger(m.n) || m.n < 1 || m.n > WHOLE) return "no number";
         if (m.sheetVersion !== 1) return "a sheet this viewer cannot read";
         if (shown.has(m.n)) return "already lit";
+        if (shown.size >= CAP) return "the million is full";
         if (m.season === "genesis") return GENESIS.has(m.n) ? "" : "not one of the first fifty";
         const list = LISTS.get(m.list);
         if (!list) return "not on one of the parent's draw lists";

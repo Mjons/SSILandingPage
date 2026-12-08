@@ -145,10 +145,12 @@ With `--v2`, the same loader runs the test viewer instead. Nothing else changed.
 
 - **No pruning.** `bitcoin.conf` must not have a `prune=` line. `ord` needs every block since inscriptions began, and a pruned node has to download the whole chain again.
 - **`txindex=1`.** If it was added after syncing started, Bitcoin Core builds the index in the background; nothing is downloaded again.
+- **Signet cannot hold these files.** `ord` 0.29.1's wallet refuses any signet inscription over 1,024 bytes ("exceeds 1024 byte limit for signet inscriptions"), and no flag lifts it. Only `soul.js`, the parent loader and a draw list fit. The first real run was therefore on regtest (`bitcoind -regtest`, `ord --regtest`, coins from `generatetoaddress 101 <address>`, one mined block wherever these steps wait for one). Regtest and mainnet have no such limit. Read "signet" below as "regtest".
 - **Signet is a separate chain:** `bitcoind -signet`, settings under `[signet]` in `bitcoin.conf`. It is small and syncs in hours.
 - **`ord`:** the latest release from https://github.com/ordinals/ord/releases. Then `ord --signet --index-sats server --http-port 8080`. The sat index is needed on signet because the loader asks `/r/sat/<SAT>/at/-1`. Mainnet can skip it.
 - **Check the flags** this plan uses against `ord wallet inscribe --help` on the installed version: `--parent`, `--compress`, `--cbor-metadata`, `--sat`, `--reinscribe`, `--fee-rate`.
 - **Wallet:** `ord --signet wallet create`, the words on paper, then `ord --signet wallet receive` and test coins from a signet faucet.
+- **Open it over HTTPS, or on the machine itself.** Chrome only accepts brotli over HTTPS or on localhost, and `ord` answers a compressed inscription with 406 otherwise ("content encoding `br` is not acceptable"). From another device, share the server with a certificate (`tailscale serve --https=443 http://127.0.0.1:8080`) or start `ord server` with `--decompress`.
 - **Wallet commands need the server.** With the server on port 8080, every wallet command takes `--server-url http://127.0.0.1:8080` before its subcommand: `ord --signet wallet --server-url http://127.0.0.1:8080 inscribe ...`.
 
 ### Inscribing
@@ -181,5 +183,7 @@ If Bitcoin Core's data is not in the default folder, every `ord` command also ta
    - `node ordinals/draw-batch.mjs draw <batch> <list ID> --parent <parent ID> --ord http://<rig2>:8080` checks the list on chain, waits for the next block, draws every payment from that block's real hash, and writes `draws.json`.
    - `node ordinals/build.mjs --ids signet-ids.json --draws ordinals/batches/<batch>/draws.json` builds those souls (`souls/test-<batch>-<k>`). Inscribe them **in the order listed**, each with `--parent`, `--compress` and its `.cbor`.
 7. Open the parent on RIG2's explorer. The fifty and the batch should light. To see a soul refused, inscribe one of the batch's souls a second time: the copy reuses a payment and should stay dark.
+   - The other refusals: add `--fakes` to the `--draws` build. It writes six more souls, `souls/test-<batch>-fake-*`, each breaking one rule (no list, payment not on the list, wrong block, a payment reused, a false claim to the first fifty, a list that is not the parent's). Inscribe `draw-lists/stray.txt` with its `.cbor` and WITHOUT `--parent`, put its ID in the ids file as `"draw-lists/stray"`, rebuild, then inscribe the six with `--parent`. All six should stay dark.
+8. A second viewer: inscribe `viewer-v2-test.html` on the parent's sat with `--reinscribe`. The parent should now show the plain list. Then inscribe `viewer-v1.html` on the sat again, and the field comes back: the newest inscription on the sat is always the one that runs.
 
-`draw-batch.mjs` was tried against the mock: it draws the same numbers for A and B as the fixture build, and refuses a list that is not the parent's child. It has not run against a real `ord` yet.
+`draw-batch.mjs` was tried against the mock: it draws the same numbers for A and B as the fixture build, and refuses a list that is not the parent's child. On 2026-12-08 it ran against a real `ord` 0.29.1 on regtest (RIG2): three of the first fifty and a batch of two lit, and a second copy of a batch soul stayed dark as "already lit". The viewer there is the one before the cap of one million was added.

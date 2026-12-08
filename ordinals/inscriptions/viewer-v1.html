@@ -1337,6 +1337,10 @@
       // Their season, "genesis", is not drawn; only these numbers may claim
       // it, and each only once.
       const GENESIS = new Set([4203118557,2060373962,4197220565,7083709773,1879953992,5733716058,191141901,4556751560,9537801735,8631195235,3064020404,4846875990,8162318328,3397421998,1953151522,8393114387,4278324952,1162087612,6568470458,7859913671,8349567000,6567157659,5512603995,4919840192,9108953341,7321472595,370206508,8158576927,8232000848,3541256786,3120465411,404512876,6651841498,4491732444,46467400,5682073859,2471465671,1384616328,3543152954,7783033599,5676495823,4618655270,5147354702,9579696320,6710782889,5798175972,9842694210,6464181246,5570855272,7053170603]);
+      // One million of the ten billion can ever be lit (decision 63), the
+      // first fifty among them. A child past that stays dark. The parent is
+      // burned when the million is reached; until then this line holds it.
+      const CAP = 1_000_000;
       let SHOWCASE = [];
       const shown = new Map(); // soul number → its entry
       let shownHere = new Map(); // place in the cluster on screen → its entry
@@ -1422,6 +1426,7 @@
         if (!m || !Number.isSafeInteger(m.n) || m.n < 1 || m.n > WHOLE) return "no number";
         if (m.sheetVersion !== 1) return "a sheet this viewer cannot read";
         if (shown.has(m.n)) return "already lit";
+        if (shown.size >= CAP) return "the million is full";
         if (m.season === "genesis") return GENESIS.has(m.n) ? "" : "not one of the first fifty";
         const list = LISTS.get(m.list);
         if (!list) return "not on one of the parent's draw lists";

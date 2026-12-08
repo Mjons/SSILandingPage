@@ -19,19 +19,22 @@ const from = html.indexOf("const PARENT ="), to = html.indexOf("const showcaseLo
 if (from < 0 || to < 0) throw new Error("Could not find the check in viewer-v1.html");
 const code = html.slice(from, to);
 
-const context = {
-  MOTES: 400000,
-  WHOLE: 10_000_000_000,
-  sheetOf: () => ({ recipe: { ages: [] } }),
-  light: () => {},
-  fetch: (path, init) => fetch(BASE + path, init),
-  console,
-  TextEncoder,
-  TextDecoder,
-};
-vm.createContext(context);
-vm.runInContext(`${code}\nthis.run = async () => { await lightChildren(); return { lit: SHOWCASE.map((e) => e.n), dark: DARK, lists: LISTS.size }; };`, context);
-const { lit, dark, lists } = await context.run();
+async function runCheck(source) {
+  const context = {
+    MOTES: 400000,
+    WHOLE: 10_000_000_000,
+    sheetOf: () => ({ recipe: { ages: [] } }),
+    light: () => {},
+    fetch: (path, init) => fetch(BASE + path, init),
+    console,
+    TextEncoder,
+    TextDecoder,
+  };
+  vm.createContext(context);
+  vm.runInContext(`${source}\nthis.run = async () => { await lightChildren(); return { lit: SHOWCASE.map((e) => e.n), dark: DARK, lists: LISTS.size }; };`, context);
+  return context.run();
+}
+const { lit, dark, lists } = await runCheck(code);
 
 const fixtures = JSON.parse(readFileSync(join(HERE, "fixtures.json"), "utf8"));
 const meta = (key) => JSON.parse(readFileSync(join(HERE, "..", "inscriptions", `${key}.json`), "utf8"));
@@ -51,6 +54,17 @@ const fifty = fixtures.inscriptions.filter((x) => x.key.startsWith("souls/") && 
 if (lit.length !== fifty + 2) {
   wrong++;
   console.log(`FAIL expected ${fifty + 2} lit (the fifty plus A and B), got ${lit.length}`);
+}
+// The cap: with room for only one more than the fifty, A is the last soul
+// lit and B is turned away.
+{
+  const line = "const CAP = 1_000_000;";
+  if (!code.includes(line)) throw new Error("Could not find the cap in viewer-v1.html");
+  const capped = await runCheck(code.replace(line, `const CAP = ${fifty + 1};`));
+  const full = capped.dark.filter((d) => d.why === "the million is full").length;
+  const ok = capped.lit.length === fifty + 1 && full > 0;
+  if (!ok) wrong++;
+  console.log(`${ok ? "ok  " : "FAIL"} cap     with room for ${fifty + 1}: ${capped.lit.length} lit, ${full} turned away as full`);
 }
 console.log(wrong ? `\n${wrong} wrong.` : "\nAll as expected.");
 process.exit(wrong ? 1 : 0);

@@ -265,6 +265,31 @@ if (realDraws)
     isLit.add(s.n);
     testSoul(`${realDraws.batch}-${k + 1}`, { n: s.n, list: realDraws.list, drawHeight: realDraws.drawHeight, paymentTxid: s.paymentTxid, label: `On draw list ${realDraws.batch}, drawn from block ${realDraws.drawHeight}, counter ${s.counter}: this one should be lit.` });
   });
+// The same tricks as the fake chain's, built against a real batch, so a real
+// ord can be seen to refuse them: --fakes with --draws. Inscribe each with
+// --parent like any soul; all of them should stay dark. The stray list is
+// inscribed WITHOUT --parent, and its ID goes in the ids file as
+// "draw-lists/stray" before its soul is built.
+if (realDraws && process.argv.includes("--fakes")) {
+  const { batch: b, blockhash: hash, drawHeight, list } = realDraws;
+  const made = (tag) => sha(`ssi-fake:${b}:${tag}`);
+  const fresh = (paymentTxid) => draw(hash, paymentTxid, (x) => isLit.has(x)).n;
+  const spare = (paymentTxid) => {
+    for (let counter = 1; ; counter++) {
+      const n = drawOnce(hash, paymentTxid, counter);
+      if (!isLit.has(n)) return n;
+    }
+  };
+  const fake = (tag, more, label) => testSoul(`${b}-fake-${tag}`, { list, drawHeight, ...more, label: `${label}: this one should stay dark.` });
+  fake("nolist", { n: fresh(made("nolist")), list: null, paymentTxid: made("nolist") }, "Its payment is on no draw list, so its number could have been chosen");
+  fake("offlist", { n: fresh(made("offlist")), paymentTxid: made("offlist") }, "It names the batch's list, but its payment is not on it");
+  fake("wrongblock", { n: spare(realDraws.souls[0].paymentTxid), drawHeight: drawHeight + 1, paymentTxid: realDraws.souls[0].paymentTxid }, "It chose its own block instead of the one after its list");
+  const last = realDraws.souls[realDraws.souls.length - 1].paymentTxid;
+  fake("reuse", { n: spare(last), paymentTxid: last }, "It reuses another soul's payment for a second number");
+  fake("genesis", { n: 1_234_567_890, season: "genesis", list: null, drawHeight: null, paymentTxid: null }, "It claims to be one of the first fifty");
+  const own = drawList("stray", { height: 0, payments: [made("stray")], child: false });
+  fake("stray", { n: fresh(made("stray")), list: own, paymentTxid: made("stray") }, "Its draw list is not one of the parent's");
+}
 // The rest is for the fake chain only.
 if (!realIds) {
 // The batch: A and B were paid for; fake-1 and fake-5 sneak onto the same

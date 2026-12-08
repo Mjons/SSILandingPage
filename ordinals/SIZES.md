@@ -15,8 +15,8 @@ Made by `node ordinals/build.mjs`. Brotli at quality 11, as `ord wallet inscribe
 | `library/soul.js` | 2.3 KB | 0.9 KB |
 | `library/bestiary.json` | 12.0 KB | 5.1 KB |
 | `parent-loader.html` | 1.0 KB | 0.5 KB |
-| `viewer-v1.html` | 126.9 KB | 30.4 KB |
-| **library + parent + viewer, in all** | 408.5 KB | **275.5 KB** |
+| `viewer-v1.html` | 127.2 KB | 30.5 KB |
+| **library + parent + viewer, in all** | 408.8 KB | **275.6 KB** |
 
 ## Soul pages (50)
 
