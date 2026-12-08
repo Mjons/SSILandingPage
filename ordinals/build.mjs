@@ -65,7 +65,8 @@ const fill = (text) =>
 // number until the real sat is bought.
 // With --ids, the sat the parent will be inscribed on: "sat" in that file.
 const SAT = realIds?.sat ?? 1_987_654_321_098_765;
-const VALUES = { sat: String(SAT), parent: idOf("parent-loader.html") };
+// No "sat" in that file yet: the loader waits, like a file missing an ID.
+const VALUES = { sat: realIds && realIds.sat == null ? MISSING("sat") : String(SAT), parent: idOf("parent-loader.html") };
 
 rmSync(OUT, { recursive: true, force: true });
 

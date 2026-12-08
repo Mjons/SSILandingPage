@@ -149,6 +149,7 @@ With `--v2`, the same loader runs the test viewer instead. Nothing else changed.
 - **`ord`:** the latest release from https://github.com/ordinals/ord/releases. Then `ord --signet --index-sats server --http-port 8080`. The sat index is needed on signet because the loader asks `/r/sat/<SAT>/at/-1`. Mainnet can skip it.
 - **Check the flags** this plan uses against `ord wallet inscribe --help` on the installed version: `--parent`, `--compress`, `--cbor-metadata`, `--sat`, `--reinscribe`, `--fee-rate`.
 - **Wallet:** `ord --signet wallet create`, the words on paper, then `ord --signet wallet receive` and test coins from a signet faucet.
+- **Wallet commands need the server.** With the server on port 8080, every wallet command takes `--server-url http://127.0.0.1:8080` before its subcommand: `ord --signet wallet --server-url http://127.0.0.1:8080 inscribe ...`.
 
 ### Inscribing
 

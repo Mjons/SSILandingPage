@@ -102,9 +102,14 @@ const routes = [
       sat: x.sat,
       content_type: x.contentType,
       content_length: bodyOf(x).raw.length,
-      parents: x.parent ? [x.parent] : [],
       timestamp: 1_796_083_200 + x.number * 600,
     });
+  }],
+  // Parents, as real ord gives them: not a field of /r/inscription.
+  [/^\/r\/parents\/([0-9a-f]{64}i\d+)(?:\/(\d+))?$/, (req, res, id, page = "0") => {
+    const x = byId.get(id);
+    if (!x) return notFound(res, "inscription");
+    json(res, { ids: x.parent && page === "0" ? [x.parent] : [], more: false, page_index: Number(page) });
   }],
   // Not ord: the front door, which leads to the parent.
   [/^\/$/, (req, res) => send(res, 302, "", { location: `/content/${fixtures.parent}` })],

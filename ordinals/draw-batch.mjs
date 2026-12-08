@@ -61,7 +61,9 @@ if (command === "list") {
   const [listId] = rest;
   if (!batch || !/^[0-9a-f]{64}i\d+$/.test(listId || "") || !PARENT) throw new Error("Usage: draw <batch> <list inscription ID> --parent <PARENT ID> [--ord URL]");
   const info = await get(`/r/inscription/${listId}`);
-  if (!(info.parents || []).includes(PARENT)) throw new Error("That list is not a child of the parent: the viewer would ignore it");
+  if (!Number.isSafeInteger(info.height)) throw new Error("That list is not in a block yet: wait for it to confirm");
+  const parents = await get(`/r/parents/${listId}`);
+  if (!(parents.ids || []).includes(PARENT)) throw new Error("That list is not a child of the parent: the viewer would ignore it");
   const meta = decode(Buffer.from(await get(`/r/metadata/${listId}`), "hex"));
   if (meta.kind !== "drawlist" || !Array.isArray(meta.payments)) throw new Error("That inscription is not a draw list");
   const payments = meta.payments.map(hex);
