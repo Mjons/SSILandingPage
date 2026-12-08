@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ten Billion Souls</title>
+<body id="ssi-loader" style="margin:0;background:#060605;color:#b3aa94;font:1rem Georgia,serif;display:grid;place-items:center;height:100vh">
+<p id="m">ten billion souls</p>
+<script>
+// The parent inscription. It holds nothing but this: it runs the newest
+// viewer inscribed on its own sat, so the field can be improved without
+// touching the parent or any of its children.
+fetch("/r/sat/1987654321098765/at/-1")
+  .then((r) => r.json())
+  .then(({ id }) => fetch("/content/" + id))
+  .then((r) => r.text())
+  .then((html) => {
+    // Until a viewer is inscribed on the sat, the newest one is this page.
+    if (html.includes('id="ssi-loader"')) throw new Error("no viewer yet");
+    document.open();
+    document.write(html);
+    document.close();
+  })
+  .catch(() => (document.getElementById("m").textContent = "ten billion souls · the viewer is not inscribed yet"));
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+ "n": 8631195235,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Noelia Cantero Ruiz",
+ "years": "born 1988",
+ "place": "Puerto Alcaraván, Spain",
+ "ages": [
+  4,
+  9,
+  13,
+  17,
+  21,
+  26,
+  32,
+  36,
+  38
+ ],
+ "painting": "vulpes",
+ "sheet": {
+  "lived": "1988 to now",
+  "where": "a ferry town, Andalusia",
+  "kind": "hungry",
+  "returns": "waiting to be chosen",
+  "recurs": "a sister, a healer, a guest who stayed"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "Andalusia",
+  "kind": "hungry",
+  "theme": "waiting to be chosen"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "n": 3543152954,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Zohra",
+ "years": "1626–1680",
+ "place": "Bou Sedra, Tunisia",
+ "ages": [
+  5,
+  12,
+  18,
+  24,
+  30,
+  37,
+  45,
+  52,
+  54
+ ],
+ "painting": "trochilus",
+ "sheet": {
+  "lived": "1626 to 1680",
+  "where": "an island with one road, the Maghreb coast",
+  "kind": "hungry",
+  "returns": "promising more than can be delivered",
+  "recurs": "a husband, a debt collector, someone known only by letter"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Maghreb coast",
+  "kind": "hungry",
+  "theme": "promising more than can be delivered"
+ }
+}

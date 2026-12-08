@@ -1,0 +1,35 @@
+{
+ "n": 4846875990,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Wattle",
+ "years": "1618–1681",
+ "place": "Mullet Spit, Queensland, Australia",
+ "ages": [
+  6,
+  14,
+  21,
+  28,
+  35,
+  43,
+  53,
+  60,
+  63
+ ],
+ "painting": "hippofelis",
+ "sheet": {
+  "lived": "1618 to 1681",
+  "where": "a camp that moves with the seasons, the Queensland coast",
+  "kind": "twice begun",
+  "returns": "keeping the peace at any cost",
+  "recurs": "a mother, a host, an enemy"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Queensland coast",
+  "kind": "twice begun",
+  "theme": "keeping the peace at any cost"
+ }
+}

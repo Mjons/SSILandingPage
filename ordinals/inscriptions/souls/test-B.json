@@ -1,0 +1,29 @@
+{
+ "n": 8152575583,
+ "season": "test",
+ "list": "ce4a64b4e2c49024b6eaf2513a25459446e71ffec4b9eac414b8157032dbeb19i0",
+ "drawHeight": 925001,
+ "paymentTxid": "fedd502dd3080818b34c4491a5d666854653238ddaa9cab479c5e16b5425e5e9",
+ "sheetVersion": 1,
+ "name": "Test B",
+ "years": "1823–1901",
+ "place": "a mining town, the Mexican highlands",
+ "ages": [
+  8,
+  18,
+  26,
+  35,
+  43,
+  53,
+  66,
+  75,
+  78
+ ],
+ "painting": "elephasnautilus",
+ "traits": {
+  "century": "1800s",
+  "region": "the Mexican highlands",
+  "kind": "loud",
+  "theme": "pride in front of the people who could help"
+ }
+}

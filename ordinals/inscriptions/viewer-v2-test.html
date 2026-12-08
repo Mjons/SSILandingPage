@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ten Billion Souls · v2 test</title>
+<style>
+  body { margin: 0; padding: 2rem 1.25rem; background: #060605; color: #e9e0cd; font: 1.05rem/1.5 Georgia, serif; }
+  h1 { font-weight: normal; margin: 0 0 0.3rem; }
+  p { color: #b3aa94; font-style: italic; margin: 0 0 1.5rem; }
+  ol { padding-left: 1.4rem; columns: 16rem; }
+  a { color: inherit; }
+</style>
+<!-- A stand-in for a second viewer, reinscribed on the parent's sat to show
+     that the loader always runs the newest one. It lists the children
+     plainly and does no check, so it is never meant for the chain. -->
+<h1>Viewer v2 (a test)</h1>
+<p>The loader found this page on the parent's sat, newer than v1.</p>
+<ol id="list"></ol>
+<script>
+  const PARENT = "ea8b95fdd45b25912b273f37b588d70d5646a03596fcabc7dbb799cd932de986i0";
+  (async () => {
+    for (let page = 0; ; page++) {
+      const got = await fetch(`/r/children/${PARENT}/${page}`).then((r) => r.json());
+      for (const id of got.ids) {
+        const item = document.createElement("li");
+        item.innerHTML = `<a href="/content/${id}" target="_blank" rel="noopener">${id.slice(0, 10)}…</a>`;
+        document.getElementById("list").append(item);
+      }
+      if (!got.more) break;
+    }
+  })();
+</script>
+</html>

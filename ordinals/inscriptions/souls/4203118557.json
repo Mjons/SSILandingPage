@@ -1,0 +1,40 @@
+{
+ "n": 4203118557,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Tordis Aune",
+ "years": "1951–2020",
+ "place": "Ternevåg, Norway",
+ "ages": [
+  7,
+  16,
+  23,
+  31,
+  38,
+  47,
+  58,
+  66,
+  69
+ ],
+ "painting": "pharos",
+ "sheet": {
+  "lived": "1951 to 2020",
+  "where": "a ferry town, west Norway",
+  "kind": "quiet",
+  "returns": "things left unsaid until it is too late",
+  "recurs": "a brother, a husband, a stranger on the ferry"
+ },
+ "look": {
+  "family": 0,
+  "second": 7,
+  "pigment": 1
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "west Norway",
+  "kind": "quiet",
+  "theme": "things left unsaid until it is too late"
+ }
+}

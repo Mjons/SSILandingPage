@@ -1,0 +1,35 @@
+{
+ "n": 8232000848,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Guri Olavsdotter",
+ "years": "1516–1560",
+ "place": "Kaupnes, west Norway",
+ "ages": [
+  4,
+  10,
+  15,
+  20,
+  24,
+  30,
+  37,
+  42,
+  44
+ ],
+ "painting": "rana",
+ "sheet": {
+  "lived": "1516 to 1560",
+  "where": "a market town, west Norway",
+  "kind": "slow",
+  "returns": "starting over",
+  "recurs": "a cousin, a ship’s cook, a child not their own"
+ },
+ "traits": {
+  "century": "1500s",
+  "region": "west Norway",
+  "kind": "slow",
+  "theme": "starting over"
+ }
+}

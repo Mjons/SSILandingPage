@@ -1,0 +1,35 @@
+{
+ "n": 9108953341,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Gawie Terblanche",
+ "years": "1881–1941",
+ "place": "Meulkloof, the Cape, South Africa",
+ "ages": [
+  6,
+  14,
+  20,
+  27,
+  33,
+  41,
+  50,
+  58,
+  60
+ ],
+ "painting": "pavo2",
+ "sheet": {
+  "lived": "1881 to 1941",
+  "where": "a valley with one pass, the Cape",
+  "kind": "loud",
+  "returns": "saying yes to be liked",
+  "recurs": "a twin, a neighbour, a judge"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Cape",
+  "kind": "loud",
+  "theme": "saying yes to be liked"
+ }
+}

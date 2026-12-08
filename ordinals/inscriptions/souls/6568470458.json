@@ -1,0 +1,35 @@
+{
+ "n": 6568470458,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Purificacion Dumlao",
+ "years": "born 1955",
+ "place": "Santa Prisca, Luzon, Philippines",
+ "ages": [
+  7,
+  16,
+  23,
+  32,
+  39,
+  48,
+  60,
+  68,
+  71
+ ],
+ "painting": "crocodylus",
+ "sheet": {
+  "lived": "1955 to now",
+  "where": "a mining town, Luzon",
+  "kind": "solitary",
+  "returns": "waiting to be chosen",
+  "recurs": "an aunt, a landlady, a dog"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "Luzon",
+  "kind": "solitary",
+  "theme": "waiting to be chosen"
+ }
+}

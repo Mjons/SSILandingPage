@@ -1,0 +1,35 @@
+{
+ "n": 9579696320,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Anselmo Arévalo",
+ "years": "1871–1955",
+ "place": "Puerto Mendívil, Peru",
+ "ages": [
+  8,
+  19,
+  28,
+  38,
+  46,
+  57,
+  71,
+  81,
+  84
+ ],
+ "painting": "cetussol",
+ "sheet": {
+  "lived": "1871 to 1955",
+  "where": "a river port, the Andes of Peru",
+  "kind": "crowded",
+  "returns": "anger that arrives a day late",
+  "recurs": "a first love, a neighbour, a guest who stayed"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Andes of Peru",
+  "kind": "crowded",
+  "theme": "anger that arrives a day late"
+ }
+}

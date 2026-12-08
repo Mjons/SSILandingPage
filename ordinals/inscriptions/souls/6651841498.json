@@ -1,0 +1,35 @@
+{
+ "n": 6651841498,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Lu Jianping",
+ "years": "born 1956",
+ "place": "Zeyang, the Yangtze delta, China",
+ "ages": [
+  7,
+  16,
+  23,
+  32,
+  39,
+  48,
+  59,
+  67,
+  70
+ ],
+ "painting": "primalux2",
+ "sheet": {
+  "lived": "1956 to now",
+  "where": "a city of eleven million, the Yangtze delta",
+  "kind": "quiet",
+  "returns": "waiting to be chosen",
+  "recurs": "a wife, an apprentice, a dog"
+ },
+ "traits": {
+  "century": "1900s",
+  "region": "the Yangtze delta",
+  "kind": "quiet",
+  "theme": "waiting to be chosen"
+ }
+}

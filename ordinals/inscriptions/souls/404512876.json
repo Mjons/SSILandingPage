@@ -1,0 +1,35 @@
+{
+ "n": 404512876,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Kahu",
+ "years": "1456–1529",
+ "place": "Te Rae Kawau, the South Island of New Zealand",
+ "ages": [
+  7,
+  17,
+  24,
+  33,
+  40,
+  50,
+  61,
+  70,
+  73
+ ],
+ "painting": "testudo",
+ "sheet": {
+  "lived": "1456 to 1529",
+  "where": "a fishing village, the South Island of New Zealand",
+  "kind": "patient",
+  "returns": "promising more than can be delivered",
+  "recurs": "a son, an elder, a child not their own"
+ },
+ "traits": {
+  "century": "1400s",
+  "region": "the South Island of New Zealand",
+  "kind": "patient",
+  "theme": "promising more than can be delivered"
+ }
+}

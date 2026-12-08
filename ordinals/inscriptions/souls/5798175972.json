@@ -1,0 +1,35 @@
+{
+ "n": 5798175972,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Elin Larsdotter",
+ "years": "1646–1695",
+ "place": "Grindnäs, the Baltic coast of Sweden",
+ "ages": [
+  5,
+  11,
+  16,
+  22,
+  27,
+  33,
+  41,
+  47,
+  49
+ ],
+ "painting": "nuitetoilee2",
+ "sheet": {
+  "lived": "1646 to 1695",
+  "where": "a farm a day’s walk from the road, the Baltic coast",
+  "kind": "interrupted",
+  "returns": "wanting what a sibling has",
+  "recurs": "an uncle, a moneylender, a judge"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Baltic coast",
+  "kind": "interrupted",
+  "theme": "wanting what a sibling has"
+ }
+}

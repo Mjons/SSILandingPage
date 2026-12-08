@@ -1,0 +1,35 @@
+{
+ "n": 2471465671,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Nkanga",
+ "years": "1603–1681",
+ "place": "Nsangalu, Angola",
+ "ages": [
+  8,
+  18,
+  26,
+  35,
+  43,
+  53,
+  66,
+  75,
+  78
+ ],
+ "painting": "elephasnautilus",
+ "sheet": {
+  "lived": "1603 to 1681",
+  "where": "a town where two rivers meet, the Congo river",
+  "kind": "restless",
+  "returns": "measuring everything against a parent",
+  "recurs": "an aunt, a moneylender, a namesake"
+ },
+ "traits": {
+  "century": "1600s",
+  "region": "the Congo river",
+  "kind": "restless",
+  "theme": "measuring everything against a parent"
+ }
+}

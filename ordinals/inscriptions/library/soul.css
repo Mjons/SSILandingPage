@@ -1,0 +1,113 @@
+/* Shared by every soul page. Inscribed once; each soul's own page carries
+   only its words and links here, so it stays small. The c1fab6b460c04d94ba155ec5696c50efe818ea435848e03b5cf4814b6d0a49d4i0 marks
+   become inscription IDs when the files are built. */
+@font-face{font-family:"IM Fell English";src:url(/content/a36218ffddcce968e26dec6158622c55dda2250b433d7cbfb461d8a1f1fdefc4i0) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English";font-style:italic;src:url(/content/686b1792a259c4028245c1a1ec06e01a92584ac7369fdc854f65b9a4b3aabda3i0) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell English SC";src:url(/content/9c3b2af4b0ca3cc33ad2678f22bc53a727be87e518fce4225d024deedd9dbb6di0) format("woff2");font-display:swap}
+@font-face{font-family:"IM Fell French Canon";src:url(/content/13019a08ee0975d0e10857f93ec21e5793541de5cfa93434e478fae5a0add5aei0) format("woff2");font-display:swap}
+
+:root {
+  --ground: #0c0b09;
+  --vellum: #e9e0cd;
+  --dim: #b3aa94;
+  --rubric: #e4492e;
+  --gilt: #b99a5b;
+  --rule: rgb(233 224 205 / 0.16);
+  --text: "IM Fell English", Georgia, serif;
+  --caps: "IM Fell English SC", Georgia, serif;
+  --display: "IM Fell French Canon", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--vellum);
+  font: 1.1rem/1.6 var(--text);
+  padding-bottom: 4.5rem;
+}
+a { color: inherit; }
+
+/* The portrait comes first and fills the width of a phone. */
+.p { margin: 0; background: #060605; }
+.p img {
+  display: block;
+  width: 100%;
+  max-height: 72svh;
+  object-fit: contain;
+  margin: auto;
+}
+
+header, article, .c, .note { max-width: 36rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 1.4rem; padding-bottom: 0.6rem; }
+.k, h2 small, h3, .bar, .c > h2 + p {
+  font-family: var(--caps);
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+  font-size: 0.82rem;
+  color: var(--gilt);
+}
+.k { margin: 0; }
+.k a { text-decoration: none; }
+h1 {
+  font: normal clamp(2.1rem, 9vw, 3.2rem)/1.05 var(--display);
+  margin: 0.2rem 0 0.35rem;
+}
+.y { margin: 0; font-style: italic; color: var(--dim); }
+
+section { padding-top: 2.4rem; }
+h2 {
+  font: normal 1.65rem/1.15 var(--display);
+  margin: 0 0 0.3rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.2rem;
+}
+h2 small { display: block; margin-bottom: 0.35rem; color: var(--rubric); }
+.w { margin: 0 0 1rem; font-style: italic; color: var(--dim); }
+article p, .c p { white-space: pre-line; margin: 0 0 0.9rem; hyphens: auto; }
+
+/* The nine weeks. */
+.c { padding-top: 3rem; }
+.c > h2 { font-size: 2rem; }
+.c ol { list-style: none; margin: 1.4rem 0 0; padding: 0; counter-reset: w; }
+.c li { counter-increment: w; padding: 1rem 0 0.4rem; border-top: 1px solid var(--rule); }
+h3 { margin: 0 0 0.4rem; font-weight: normal; color: var(--dim); }
+h3::before { content: "week " counter(w) " · "; color: var(--rubric); }
+.q { font-style: italic; font-size: 1.2rem; line-height: 1.4; }
+.d::before { content: "this week · "; font: 0.82rem var(--caps); letter-spacing: 0.18em; color: var(--gilt); }
+
+.note { padding-top: 2.5rem; color: var(--dim); font-size: 0.95rem; }
+.note b { font-weight: normal; font-family: var(--caps); letter-spacing: 0.14em; text-transform: lowercase; color: var(--vellum); }
+
+/* Within reach of a thumb: share, and the way to a soul of one's own. */
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.25rem calc(0.8rem + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--ground) 35%);
+}
+.bar a, .bar button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--vellum);
+  background: rgb(12 11 9 / 0.85);
+  border: 1px solid var(--gilt);
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bar a { border-color: var(--rubric); }
+
+/* On a wide screen the portrait stays beside the words. */
+@media (min-width: 900px) {
+  body { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  body > * { grid-column: 2; }
+  .p { grid-column: 1; grid-row: 1 / 99; position: sticky; top: 0; height: 100vh; display: grid; }
+  .p img { max-height: 100vh; height: 100%; }
+  header, article, .c, .note { margin: 0; padding-inline: 3rem; }
+  .bar { left: 42%; }
+}

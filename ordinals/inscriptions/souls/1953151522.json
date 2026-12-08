@@ -1,0 +1,35 @@
+{
+ "n": 1953151522,
+ "season": "genesis",
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Gohar",
+ "years": "1836–1902",
+ "place": "Chenar-e Tanha, Iran",
+ "ages": [
+  7,
+  15,
+  22,
+  30,
+  36,
+  45,
+  55,
+  63,
+  66
+ ],
+ "painting": "display",
+ "sheet": {
+  "lived": "1836 to 1902",
+  "where": "a farm a day’s walk from the road, the Persian plateau",
+  "kind": "hungry",
+  "returns": "things left unsaid until it is too late",
+  "recurs": "a husband, a business partner, a dog"
+ },
+ "traits": {
+  "century": "1800s",
+  "region": "the Persian plateau",
+  "kind": "hungry",
+  "theme": "things left unsaid until it is too late"
+ }
+}

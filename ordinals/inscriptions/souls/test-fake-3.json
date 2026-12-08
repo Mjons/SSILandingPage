@@ -1,0 +1,29 @@
+{
+ "n": 1234567890,
+ "season": "genesis",
+ "list": null,
+ "drawHeight": null,
+ "paymentTxid": null,
+ "sheetVersion": 1,
+ "name": "Test fake-3",
+ "years": "1948–2005",
+ "place": "a market town, the Congo river",
+ "ages": [
+  6,
+  13,
+  19,
+  26,
+  31,
+  39,
+  48,
+  55,
+  57
+ ],
+ "painting": "trochilus",
+ "traits": {
+  "century": "1900s",
+  "region": "the Congo river",
+  "kind": "twice begun",
+  "theme": "looking after everyone else first"
+ }
+}

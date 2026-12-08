@@ -1,0 +1,3126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ten Billion Souls</title>
+    <!-- Viewer v1, for the chain. Forked from public/souls/index.html; see
+         ordinals/README.md for every change. It asks for nothing outside
+         /content and /r: the c1fab6b460c04d94ba155ec5696c50efe818ea435848e03b5cf4814b6d0a49d4i0 marks become inscription IDs when
+         it is built, and ea8b95fdd45b25912b273f37b588d70d5646a03596fcabc7dbb799cd932de986i0 the parent's. -->
+    <style>
+      @font-face { font-family: "IM Fell English"; src: url(/content/a36218ffddcce968e26dec6158622c55dda2250b433d7cbfb461d8a1f1fdefc4i0) format("woff2"); font-display: swap; }
+      @font-face { font-family: "IM Fell English"; font-style: italic; src: url(/content/686b1792a259c4028245c1a1ec06e01a92584ac7369fdc854f65b9a4b3aabda3i0) format("woff2"); font-display: swap; }
+      @font-face { font-family: "IM Fell English SC"; src: url(/content/9c3b2af4b0ca3cc33ad2678f22bc53a727be87e518fce4225d024deedd9dbb6di0) format("woff2"); font-display: swap; }
+      @font-face { font-family: "IM Fell French Canon"; src: url(/content/13019a08ee0975d0e10857f93ec21e5793541de5cfa93434e478fae5a0add5aei0) format("woff2"); font-display: swap; }
+      :root {
+        --ground: #060605;
+        --vellum: #e9e0cd;
+        --dim: #b3aa94;
+        --rubric: #e4492e;
+        --gilt: #b99a5b;
+        --rule: rgb(233 224 205 / 0.16);
+        --text: "IM Fell English", Georgia, serif;
+        --caps: "IM Fell English SC", Georgia, serif;
+        --display: "IM Fell French Canon", Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--vellum);
+        font-family: var(--text);
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas.is-dragging {
+        cursor: grabbing;
+      }
+      canvas.is-over {
+        cursor: pointer;
+      }
+      .vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 75% 70% at 50% 50%,
+          transparent 55%,
+          rgb(6 6 5 / 0.85)
+        );
+      }
+      .caps {
+        font-family: var(--caps);
+        letter-spacing: 0.2em;
+        text-transform: lowercase;
+      }
+      .head {
+        position: fixed;
+        top: 1.25rem;
+        inset-inline: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--dim);
+        pointer-events: none;
+      }
+      .head a {
+        pointer-events: auto;
+        color: inherit;
+        text-decoration: none;
+      }
+      .head a:hover {
+        color: var(--vellum);
+      }
+      .head-end {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+      /* The "?" that opens the key (../key.js). It hangs from the line of
+         the head so it clears the buttons below. */
+      .head .key-open {
+        pointer-events: auto;
+        width: 1.7rem;
+        height: 1.7rem;
+        margin-block: -0.45rem;
+      }
+      .count {
+        text-shadow:
+          0 0 4px var(--ground),
+          0 0 14px var(--ground),
+          0 0 28px var(--ground);
+        position: fixed;
+        top: 2.85rem;
+        left: 50%;
+        translate: -50% 0;
+        text-align: center;
+        pointer-events: none;
+        transition: opacity 0.8s;
+        padding: 0.4rem 3rem 0.9rem;
+        background: radial-gradient(closest-side, rgb(6 6 5 / 0.72), rgb(6 6 5 / 0.5) 60%, transparent);
+      }
+      .count b {
+        display: block;
+        font-family: var(--display);
+        font-weight: normal;
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        line-height: 1;
+      }
+      .count span {
+        font-style: italic;
+        color: var(--dim);
+      }
+      .count .caps {
+        font-size: 0.9rem;
+        color: var(--gilt);
+      }
+      body.in-soul .count {
+        opacity: 0;
+      }
+      .hint {
+        position: fixed;
+        bottom: 1.25rem;
+        left: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--dim);
+        pointer-events: none;
+      }
+      .scale {
+        position: fixed;
+        bottom: 1.25rem;
+        right: 1.5rem;
+        max-width: 20rem;
+        text-align: right;
+        font-style: italic;
+        font-size: 0.9rem;
+        color: var(--dim);
+        pointer-events: none;
+      }
+      body.in-soul .scale,
+      body.in-soul .hint {
+        display: none;
+      }
+      .tag {
+        position: fixed;
+        left: 0;
+        top: 0;
+        padding: 0.2rem 0.55rem;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        color: var(--vellum);
+        background: rgb(6 6 5 / 0.7);
+        border: 1px solid var(--rule);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .tag.is-shown {
+        opacity: 1;
+      }
+
+      /* Where you are: the whole › a cluster › a soul › a day. */
+      .trail {
+        position: fixed;
+        top: 3.25rem;
+        left: 1.5rem;
+        max-width: calc(50vw - 11rem);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 0.5rem;
+        font-size: 0.9rem;
+        color: var(--vellum);
+        text-shadow:
+          0 0 4px var(--ground),
+          0 0 14px var(--ground);
+      }
+      .trail button {
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: var(--dim);
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-color: var(--rule);
+        text-underline-offset: 0.3em;
+      }
+      .trail button:hover {
+        color: var(--vellum);
+        text-decoration-color: var(--rubric);
+      }
+      .trail i {
+        font-style: normal;
+        color: var(--gilt);
+      }
+      .trail span {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      /* A soul's portrait, from the Impasto Bestiary. */
+      .portrait {
+        position: fixed;
+        left: 1.5rem;
+        top: 50%;
+        translate: 0 -50%;
+        width: min(17rem, 23vw);
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s;
+      }
+      body.in-soul .portrait {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .portrait a {
+        display: block;
+        border: 1px solid var(--rule);
+        background: #0a0e0e;
+        overflow: hidden;
+      }
+      .portrait a[href]:hover {
+        border-color: var(--rubric);
+      }
+      .portrait img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        transition:
+          filter 3s ease-out,
+          scale 3s ease-out;
+      }
+      .portrait.is-sealed img {
+        filter: grayscale(1) brightness(0.42) contrast(0.8) blur(9px);
+        scale: 1.12;
+      }
+      .portrait figcaption {
+        margin-top: 0.6rem;
+        line-height: 1.35;
+        color: var(--dim);
+        font-style: italic;
+      }
+      .portrait figcaption .caps {
+        display: block;
+        font-style: normal;
+        font-size: 0.85rem;
+        color: var(--gilt);
+      }
+      .portrait figcaption b {
+        display: block;
+        font-family: var(--display);
+        font-weight: normal;
+        font-style: normal;
+        font-size: 1.35rem;
+        color: var(--vellum);
+      }
+
+      .card {
+        position: fixed;
+        right: 1.5rem;
+        top: 50%;
+        translate: 0 -50%;
+        width: min(22rem, calc(100vw - 3rem));
+        padding: 1.5rem 1.5rem 1.4rem;
+        background: rgb(6 6 5 / 0.78);
+        border: 1px solid var(--rule);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s;
+      }
+      body.in-soul .card {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .card .caps {
+        font-size: 0.9rem;
+        color: var(--gilt);
+      }
+      .card h1 {
+        margin: 0.3rem 0 0.9rem;
+        font-family: var(--display);
+        font-weight: normal;
+        font-size: 2rem;
+        line-height: 1.05;
+      }
+      .card dl {
+        margin: 0;
+      }
+      .card dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.45rem 0;
+        border-top: 1px solid var(--rule);
+      }
+      .card dt {
+        flex-shrink: 0;
+        font-family: var(--caps);
+        font-size: 0.85rem;
+        letter-spacing: 0.16em;
+        text-transform: lowercase;
+        color: var(--gilt);
+      }
+      .card dd {
+        margin: 0;
+        text-align: right;
+        line-height: 1.3;
+      }
+      .card p {
+        margin: 0.9rem 0 0;
+        font-style: italic;
+        line-height: 1.4;
+        color: var(--dim);
+      }
+      .card .who {
+        margin: -0.5rem 0 0.9rem;
+        font-style: normal;
+        font-size: 1.1rem;
+        line-height: 1.3;
+        color: var(--vellum);
+      }
+      .read {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 1rem;
+        border: 1px solid var(--rubric);
+        background: none;
+        color: var(--vellum);
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .read:hover {
+        background: rgb(228 73 46 / 0.16);
+      }
+      .seal {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 1rem;
+        border: 0;
+        background: var(--rubric);
+        color: var(--ground);
+        font-size: 1.05rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .seal:hover {
+        background: #f05a3e;
+      }
+      .seal:focus-visible,
+      .read:focus-visible,
+      .index button:focus-visible,
+      .jump button:focus-visible,
+      .trail button:focus-visible,
+      .portrait a:focus-visible {
+        outline: 2px solid var(--vellum);
+        outline-offset: 3px;
+      }
+      .seal[hidden] {
+        display: none;
+      }
+      .card.is-reading {
+        width: min(27rem, calc(100vw - 3rem));
+      }
+      .card .with {
+        margin: -0.4rem 0 0.8rem;
+      }
+      .card .text {
+        max-height: 44vh;
+        overflow-y: auto;
+        padding-right: 0.5rem;
+      }
+      .card .text p {
+        margin: 0 0 0.75rem;
+        font-style: normal;
+        font-size: 1.05rem;
+        line-height: 1.5;
+        color: var(--vellum);
+        white-space: pre-line;
+      }
+      .steps {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+      }
+      .step {
+        flex: 1;
+        min-height: 44px;
+        border: 1px solid var(--rule);
+        background: transparent;
+        color: var(--dim);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .step:hover:not(:disabled) {
+        color: var(--vellum);
+        border-color: var(--rubric);
+      }
+      .step:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      /* Straight to a soul. */
+      .jump {
+        position: fixed;
+        top: 3.25rem;
+        right: 1.5rem;
+        width: 15.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+      }
+      .jump button,
+      .jump form {
+        min-height: 44px;
+        border: 1px solid var(--rule);
+        background: rgb(6 6 5 / 0.6);
+        color: var(--dim);
+        font: inherit;
+        font-size: 0.9rem;
+        letter-spacing: inherit;
+        text-transform: inherit;
+      }
+      .jump button {
+        padding: 0 0.9rem;
+        text-align: left;
+        cursor: pointer;
+      }
+      .jump button:hover,
+      .jump form:focus-within {
+        color: var(--vellum);
+        border-color: var(--rubric);
+      }
+      .jump form {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-left: 0.9rem;
+      }
+      .jump form.is-wrong {
+        border-color: var(--rubric);
+      }
+      .jump input {
+        flex: 1;
+        min-width: 0;
+        height: 42px;
+        border: 0;
+        background: none;
+        color: var(--vellum);
+        font: 1rem var(--text);
+        letter-spacing: 0;
+      }
+      .jump input::placeholder {
+        color: rgb(179 170 148 / 0.45);
+      }
+      .jump input:focus {
+        outline: none;
+      }
+      .jump form button {
+        min-height: 42px;
+        border: 0;
+        border-left: 1px solid var(--rule);
+        background: none;
+      }
+      .jump .give {
+        color: var(--rubric);
+        border-color: var(--rubric);
+      }
+
+      /* From what is lit today to what the whole becomes. */
+      .stage {
+        position: fixed;
+        bottom: 3.3rem;
+        left: 50%;
+        translate: -50% 0;
+        width: min(34rem, calc(100vw - 3rem));
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 0 0.9rem;
+        font-size: 0.85rem;
+        color: var(--dim);
+        text-shadow:
+          0 0 4px var(--ground),
+          0 0 14px var(--ground);
+      }
+      .stage output {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-family: var(--text);
+        font-style: italic;
+        font-size: 0.9rem;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      .stage input {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        appearance: none;
+        background: none;
+        cursor: pointer;
+      }
+      .stage input::-webkit-slider-runnable-track {
+        height: 1px;
+        background: var(--gilt);
+      }
+      .stage input::-moz-range-track {
+        height: 1px;
+        background: var(--gilt);
+      }
+      .stage input::-webkit-slider-thumb {
+        appearance: none;
+        width: 13px;
+        height: 13px;
+        margin-top: -6px;
+        rotate: 45deg;
+        background: var(--rubric);
+        border: 0;
+      }
+      .stage input::-moz-range-thumb {
+        width: 13px;
+        height: 13px;
+        rotate: 45deg;
+        background: var(--rubric);
+        border: 0;
+        border-radius: 0;
+      }
+      .stage input:focus-visible {
+        outline: 2px solid var(--vellum);
+        outline-offset: 2px;
+      }
+      body.in-soul .jump,
+      body.in-soul .stage {
+        display: none;
+      }
+
+      /* The tour: captions, a title card, and a mark on what is pressed. */
+      .say {
+        position: fixed;
+        bottom: 7.2rem;
+        left: 50%;
+        translate: -50% 0;
+        width: min(38rem, calc(100vw - 4rem));
+        text-align: center;
+        font-family: var(--display);
+        font-size: 1.55rem;
+        line-height: 1.3;
+        text-wrap: balance;
+        opacity: 0;
+        pointer-events: none;
+        text-shadow:
+          0 0 6px var(--ground),
+          0 0 18px var(--ground),
+          0 0 36px var(--ground);
+      }
+      body.in-soul .say {
+        bottom: 2.4rem;
+        width: min(30rem, calc(100vw - 46rem));
+        font-size: 1.3rem;
+      }
+      .plate {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        gap: 0.9rem;
+        text-align: center;
+        background: radial-gradient(ellipse 60% 55% at 50% 50%, rgb(6 6 5 / 0.9), rgb(6 6 5 / 0.55));
+        opacity: 0;
+        pointer-events: none;
+      }
+      .plate b {
+        font-family: var(--display);
+        font-weight: normal;
+        font-size: clamp(2.6rem, 6vw, 4.6rem);
+        line-height: 1.05;
+      }
+      .plate span {
+        font-size: 0.95rem;
+        color: var(--gilt);
+      }
+      .plate i {
+        font-size: 1.15rem;
+        color: var(--dim);
+      }
+      .is-pressed {
+        outline: 2px solid var(--vellum) !important;
+        outline-offset: 3px;
+        color: var(--vellum) !important;
+      }
+      body.is-touring canvas {
+        cursor: default;
+      }
+      /* ?card: the picture that goes with a shared link. */
+      body.is-card > :not(canvas, .vignette, .plate) {
+        display: none;
+      }
+      body.is-card .plate {
+        opacity: 1;
+        background: radial-gradient(ellipse 70% 62% at 50% 50%, rgb(6 6 5 / 0.62), transparent);
+        text-shadow:
+          0 0 6px var(--ground),
+          0 0 22px var(--ground);
+      }
+      body.is-touring .key-open,
+      body.is-touring .hint,
+      body.is-touring .scale {
+        display: none;
+      }
+
+      /* The first fifty, and a portrait seen large. */
+      dialog {
+        color: var(--vellum);
+        font-family: var(--text);
+      }
+      dialog::backdrop {
+        background: rgb(6 6 5 / 0.74);
+      }
+      .index {
+        width: min(66rem, calc(100vw - 2rem));
+        max-height: calc(100vh - 2rem);
+        padding: 1.5rem;
+        border: 1px solid var(--rule);
+        background: rgb(6 6 5 / 0.95);
+      }
+      .index header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .index header .caps {
+        font-size: 0.9rem;
+        color: var(--gilt);
+      }
+      .index h2 {
+        margin: 0.2rem 0 0;
+        font-family: var(--display);
+        font-weight: normal;
+        font-size: 2.2rem;
+        line-height: 1.05;
+      }
+      .index header button {
+        min-height: 44px;
+        padding: 0 0.9rem;
+        border: 1px solid var(--rule);
+        background: none;
+        color: var(--dim);
+        cursor: pointer;
+      }
+      .index header button:hover {
+        color: var(--vellum);
+        border-color: var(--rubric);
+      }
+      .index > p {
+        max-width: 42rem;
+        margin: 0.8rem 0 1.2rem;
+        font-style: italic;
+        line-height: 1.4;
+        color: var(--dim);
+      }
+      .index ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: 0.5rem;
+      }
+      .index li button,
+      .index li a {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: 3.4rem minmax(0, 1fr);
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.45rem;
+        border: 1px solid var(--rule);
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .index li button:hover,
+      .index li a:hover {
+        border-color: var(--rubric);
+      }
+      .index li img {
+        display: block;
+        width: 3.4rem;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        background: #0a0e0e;
+      }
+      .index li b {
+        display: block;
+        font-family: var(--display);
+        font-weight: normal;
+        font-size: 1.15rem;
+        line-height: 1.15;
+      }
+      .index li i {
+        display: block;
+        font-size: 0.92rem;
+        line-height: 1.3;
+        color: var(--dim);
+      }
+      .index li small {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.75rem;
+        color: var(--gilt);
+      }
+      .look {
+        max-width: min(92vw, 36rem);
+        padding: 0;
+        border: 1px solid var(--rule);
+        background: var(--ground);
+        cursor: zoom-out;
+      }
+      .look img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: min(78vh, 700px);
+        margin: 0 auto;
+      }
+      .look p {
+        margin: 0;
+        padding: 0.8rem 1rem 1rem;
+        text-align: center;
+        font-style: italic;
+        color: var(--dim);
+      }
+      .look b {
+        display: block;
+        font-family: var(--display);
+        font-weight: normal;
+        font-style: normal;
+        font-size: 1.4rem;
+        color: var(--vellum);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      .nogl {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+      /* Without WebGL2 the field is drawn once, still, with the lit souls
+         marked, and the list of them leads to each one's own page. */
+      .is-still .nogl {
+        display: flex;
+        inset: auto 0 0;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1.2rem 1.25rem calc(1.4rem + env(safe-area-inset-bottom));
+        font-size: 1rem;
+        font-style: italic;
+        color: var(--dim);
+        background: linear-gradient(transparent, var(--ground) 30%);
+      }
+      .is-still .nogl p {
+        margin: 0;
+      }
+      .is-still .nogl button {
+        font: 1rem var(--caps);
+        letter-spacing: 0.2em;
+        text-transform: lowercase;
+        color: var(--vellum);
+        background: none;
+        border: 1px solid var(--rubric);
+        min-height: 48px;
+        padding: 0 1.4rem;
+        cursor: pointer;
+      }
+      .is-still .count,
+      .is-still .trail,
+      .is-still .jump,
+      .is-still .stage,
+      .is-still .hint,
+      .is-still .scale,
+      .is-still .key-open {
+        display: none;
+      }
+      .index a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a.read {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        min-height: 44px;
+        border-color: var(--rule);
+        font-size: 0.9rem;
+        margin-top: 0.6rem;
+      }
+      @media (max-width: 44rem) {
+        .card {
+          top: auto;
+          bottom: 1rem;
+          right: 50%;
+          translate: 50% 0;
+          padding: 1.1rem 1.2rem;
+          max-height: 58vh;
+          overflow-y: auto;
+        }
+        .card .text {
+          max-height: 30vh;
+        }
+        /* The way into the life comes before the sheet, so it is in reach. */
+        #sheetView {
+          display: flex;
+          flex-direction: column;
+        }
+        #sheet,
+        #note,
+        #seal {
+          order: 2;
+        }
+        .read {
+          order: 1;
+          margin: 0 0 0.9rem;
+        }
+        .card h1 {
+          font-size: 1.6rem;
+        }
+        .scale,
+        .hint {
+          display: none;
+        }
+        .trail {
+          max-width: calc(100vw - 8rem);
+        }
+        .count {
+          top: 5.6rem;
+          width: calc(100vw - 2rem);
+          padding-inline: 0.5rem;
+        }
+        .index {
+          padding: 1rem;
+        }
+        .jump {
+          top: auto;
+          bottom: 7.6rem;
+          left: 1rem;
+          right: 1rem;
+          width: auto;
+          grid-template-columns: 1fr 1fr;
+        }
+        .jump form {
+          grid-column: 1 / -1;
+        }
+        .stage {
+          bottom: 1rem;
+        }
+        .portrait {
+          top: 3.3rem;
+          left: auto;
+          right: 1rem;
+          translate: none;
+          width: 4.6rem;
+        }
+        .portrait figcaption {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky" aria-label="A void of suspended souls. Most are dark. A few are lit."></canvas>
+    <div class="vignette"></div>
+
+    <div class="head caps">
+      <a href="https://ssi.design/" target="_blank" rel="noopener">S · S · I</a>
+      <span class="head-end"><span>souls · a preview</span><button type="button" class="key-open" data-key-open data-key-window aria-label="What is what on this map" title="What is what">?</button></span>
+    </div>
+
+    <div class="count" data-key-name="the count" data-key="Souls lit so far, out of ten billion.">
+      <span class="caps" id="where">the whole</span>
+      <b id="count">50</b>
+      <span id="of">of 10,000,000,000 souls lit</span>
+    </div>
+
+    <nav class="trail caps" id="trail" aria-label="Where you are" data-key-name="where you are" data-key="Click a step to go back out."></nav>
+    <div class="tag" id="tag"></div>
+
+    <div class="jump caps">
+      <form id="goto" data-key="Any soul, by its number." data-key-at="left">
+        <label for="num">soul №</label>
+        <input id="num" inputmode="numeric" autocomplete="off" placeholder="4,203,118,557" />
+        <button type="submit">go →</button>
+      </form>
+      <button type="button" id="mine" hidden data-key="Back to the soul you opened." data-key-at="left">my soul →</button>
+      <button type="button" class="give" id="give" data-key="Be given one at random. A preview." data-key-at="left">unlock a soul →</button>
+      <button type="button" id="lucky">a random lit soul →</button>
+      <button type="button" id="visit">today’s soul →</button>
+      <button type="button" id="first" data-key="The lives you can read. Start here." data-key-at="left">the first fifty →</button>
+    </div>
+
+    <figure class="portrait" id="portrait" hidden data-key-name="its portrait" data-key="Painted when the seal is broken." data-key-at="right">
+      <a id="pLink"><img id="pImg" alt="" /></a>
+      <figcaption>
+        <span class="caps" id="pKind">portrait</span>
+        <b id="pName"></b>
+        <span id="pWhat"></span>
+      </figcaption>
+    </figure>
+
+    <aside class="card" aria-live="polite" data-key-name="its sheet" data-key="What its number tells. A lit soul has a life to read." data-key-at="left">
+      <div id="sheetView">
+        <span class="caps" id="state">sealed soul</span>
+        <h1 id="number">#0</h1>
+        <p class="who" id="who" hidden></p>
+        <dl id="sheet"></dl>
+        <p id="note"></p>
+        <button type="button" class="seal caps" id="seal">
+          <span>Break the seal</span><span>a preview</span>
+        </button>
+        <button type="button" class="read caps" id="read" hidden>read from the first day →</button>
+        <a class="read caps" id="page" hidden target="_blank" rel="noopener">its own page →</a>
+      </div>
+      <div id="momentView" hidden>
+        <span class="caps" id="mAge"></span>
+        <h1 id="mTitle"></h1>
+        <p class="with" id="mWith"></p>
+        <div class="text" id="mText" tabindex="0"></div>
+        <div class="steps">
+          <button type="button" class="step caps" id="mPrev">← earlier</button>
+          <button type="button" class="step caps" id="mSheet">the sheet</button>
+          <button type="button" class="step caps" id="mNext">later →</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="stage caps" data-key-name="the slider" data-key="From today to every soul lit." data-key-at="above">
+      <label for="stage">today</label>
+      <input id="stage" type="range" min="0" max="1000" value="0" aria-describedby="stageNote" />
+      <span>what it becomes</span>
+      <output id="stageNote" for="stage"></output>
+    </div>
+
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="plate" id="plate"><span class="caps" id="plateOver"></span><b id="plateTitle"></b><i id="plateUnder"></i></div>
+
+    <dialog class="index" id="index" aria-labelledby="indexTitle">
+      <header>
+        <div><span class="caps">lit today</span><h2 id="indexTitle">The first fifty</h2></div>
+        <button type="button" class="caps" id="indexClose">close ×</button>
+      </header>
+      <p>Each of these souls has a life of nine moments that anyone can read, and a portrait. They are scattered across the whole, one to a cluster. Oldest first.</p>
+      <ol id="indexList"></ol>
+    </dialog>
+    <dialog class="look" id="look" aria-label="The portrait, larger">
+      <img id="lookImg" alt="" />
+      <p><b id="lookName"></b><span id="lookWhat"></span></p>
+    </dialog>
+
+    <div class="hint caps" id="hint"></div>
+    <div class="scale" id="scale"></div>
+    <div class="nogl" id="nogl">This page needs WebGL2, which this browser does not have switched on.</div>
+
+    <!-- The key's card (../key.js). Kept short: a glance, not a read. -->
+    <template id="key" data-store="ssi.key.souls" data-first="manual" data-panel="left" data-label="What is what on this map">
+      <p class="key-kicker">a key to the map</p>
+      <h2>Ten Billion Souls</h2>
+      <p class="key-lede">Every point is a sealed life. Most are dark. The lit ones can be read.</p>
+      <dl class="key-moves key-mouse">
+        <div><dt>drag</dt><dd>turn</dd></div>
+        <div><dt>scroll</dt><dd>come closer</dd></div>
+        <div><dt>click</dt><dd>go in</dd></div>
+        <div><dt>esc</dt><dd>back out</dd></div>
+      </dl>
+      <dl class="key-moves key-touch">
+        <div><dt>drag</dt><dd>turn</dd></div>
+        <div><dt>pinch</dt><dd>come closer</dd></div>
+        <div><dt>tap</dt><dd>go in</dd></div>
+      </dl>
+      <button type="button" class="key-go" data-key-close autofocus>Begin</button>
+      <p class="key-foot">The ? at the top brings this back.</p>
+    </template>
+    <script src="/content/44aea3a178bffe2c0d35f6c6a4b72eead96b1a2aac25f3cdcb9cd59cf2e28f8di0"></script>
+    <script src="/content/7e8daf3fe982dcf889c4bd0ddfdce7500159df4c1d7e8f0abf6de2581b93ace3i0"></script>
+    <script>
+      // Ten Billion Souls: a preview of the substrate. Unlocking is not open
+      // yet. The field is a stand-in drawn in the manner of Giverny
+      // Phos (soft additive points, a halo and a core), with a share of it
+      // laid down as brush strokes in the manner of the Impasto Bestiary.
+      // Each soul's universe turns by a formula, not by gravity.
+
+      // ?tour plays a guided tour. ?tour=render plays the same tour one
+      // frame at a time, on a clock the render script moves, so a video of
+      // it comes out smooth however slow the machine is.
+      const TOURING = new URLSearchParams(location.search).get("tour");
+      const RENDER = TOURING === "render";
+      // On a phone a cluster draws about one soul in three, and every lit
+      // one, so it stays smooth. ?light and ?full force either way.
+      const ASKED = new URLSearchParams(location.search);
+      const LIGHT = ASKED.has("light") || (!ASKED.has("full") && !RENDER && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820);
+      const SPARE = 0.3; // the share of a cluster's sealed souls drawn in light mode
+      let virtual = 0; // the stepped clock, in seconds
+      let stepLength = 1 / 60;
+
+      const MOTES = 400000; // souls in one cluster
+      const CLUSTERS = 25000; // 25,000 clusters of 400,000 make ten billion
+      const WHOLE = MOTES * CLUSTERS;
+      const HOME_CLUSTER = 10507; // the cluster that holds soul #4,203,118,557
+      const TORDIS = 318556; // that soul's place in its cluster
+      let LIT_TODAY = 1; // how many souls have a life; set when the list arrives
+      const MAX_DAYS = 32000;
+      const SPIN = 0.22;
+      const FOV = (45 * Math.PI) / 180;
+      const STROKES = 0.13; // the share of the void laid down as brush strokes
+      const NEAR = LIGHT ? 24 : 64; // how many of the nearest souls show their shape
+      const MINI = 480; // points in one of those small shapes
+
+      // ── Seeded numbers ────────────────────────────────────────────────
+      // mulberry32 comes from sheet.js, beside the sheet formula.
+      const gauss = (r) => {
+        const u = Math.max(r(), 1e-9);
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r());
+      };
+      const onSphere = (r) => {
+        const z = r() * 2 - 1;
+        const a = r() * Math.PI * 2;
+        const s = Math.sqrt(1 - z * z);
+        return [s * Math.cos(a), z, s * Math.sin(a)];
+      };
+
+      // ── What tells one cluster from another ──────────────────────────
+      // Its form, and the two pigments most of its souls are mixed from.
+      const PIGMENT = [
+        ["viridian", [0.22, 0.78, 0.58]],
+        ["ultramarine", [0.3, 0.44, 1.0]],
+        ["violet", [0.64, 0.44, 0.98]],
+        ["ochre", [0.98, 0.74, 0.32]],
+        ["vermilion", [0.98, 0.36, 0.2]],
+        ["rose", [0.98, 0.52, 0.68]],
+        ["teal", [0.2, 0.72, 0.84]],
+        ["bone", [0.92, 0.88, 0.78]],
+      ];
+      const FORM = ["broken shell", "spiral", "ring", "filaments", "cloud", "ribbon"];
+      const clusterForm = new Uint8Array(CLUSTERS);
+      const clusterMain = new Uint8Array(CLUSTERS);
+      const clusterAccent = new Uint8Array(CLUSTERS);
+      const clusterLean = new Float32Array(CLUSTERS); // how early it wakes
+      const clusterStep = new Float64Array(CLUSTERS); // the order its souls light in
+      const clusterShift = new Float64Array(CLUSTERS);
+      for (let c = 0; c < CLUSTERS; c++) {
+        const r = mulberry32(Math.imul(c + 1, 2246822519));
+        clusterForm[c] = Math.floor(r() * FORM.length);
+        clusterMain[c] = Math.floor(r() * 8);
+        clusterAccent[c] = (clusterMain[c] + 1 + Math.floor(r() * 7)) % 8;
+        clusterLean[c] = gauss(r);
+        // A step that shares no factor with 400,000 visits every soul once.
+        clusterStep[c] = 10 * Math.floor(r() * 20000) + 3;
+        clusterShift[c] = Math.floor(r() * MOTES);
+      }
+
+      // ── The field ────────────────────────────────────────────────────
+      // The whole and every cluster are drawn the same way: points hung in
+      // the dark, broken by cracks. In the whole each point is a cluster. In
+      // a cluster each point is a soul.
+      const pos = new Float32Array(MOTES * 3);
+      const seed = new Float32Array(MOTES);
+      const lit = new Float32Array(MOTES);
+      const tint = new Float32Array(MOTES * 3);
+      const pig = new Uint8Array(MOTES); // a soul's own pigment
+      let fieldCount = 0;
+      let litCount = 0;
+      let litShare = 0; // how bright the field is, from 0 to 1
+
+      const dust = (rand, p) => {
+        const d = onSphere(rand);
+        const r = 20 + Math.pow(rand(), 0.6) * 130;
+        p[0] = d[0] * r;
+        p[1] = d[1] * r;
+        p[2] = d[2] * r;
+      };
+
+      // Each form hands back a function that puts one point somewhere in it.
+      const FORMS = [
+        // A shell broken into shards, with a thin dust through the middle.
+        (rand) => {
+          const shards = [];
+          for (let i = 0; i < 46; i++) {
+            const n = onSphere(rand);
+            // Two directions lying in the shard's own plane.
+            const h = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+            const t1 = norm(cross(n, h));
+            const t2 = cross(n, t1);
+            shards.push({ n, t1, t2, radius: 92 + rand() * 30, spread: 9 + rand() * 13, weight: 0.4 + rand() });
+          }
+          const totalWeight = shards.reduce((sum, f) => sum + f.weight, 0);
+          return (p) => {
+            if (rand() < 0.12) return dust(rand, p);
+            let pick = rand() * totalWeight;
+            let f = shards[0];
+            for (const shard of shards) {
+              pick -= shard.weight;
+              if (pick <= 0) {
+                f = shard;
+                break;
+              }
+            }
+            const a = gauss(rand) * f.spread;
+            const b = gauss(rand) * f.spread;
+            const r = f.radius + gauss(rand) * 3.5;
+            for (let k = 0; k < 3; k++) p[k] = f.n[k] * r + f.t1[k] * a + f.t2[k] * b;
+          };
+        },
+        // A disc wound into arms round a small bright middle.
+        (rand) => {
+          const arms = 2 + Math.floor(rand() * 3);
+          const twist = 2.4 + rand() * 2.4;
+          const start = rand() * Math.PI * 2;
+          return (p) => {
+            const u = rand();
+            if (u < 0.08) return dust(rand, p);
+            if (u < 0.24) {
+              p[0] = gauss(rand) * 15;
+              p[1] = gauss(rand) * 9;
+              p[2] = gauss(rand) * 15;
+              return;
+            }
+            const t = Math.pow(rand(), 0.75);
+            const rad = 16 + 112 * t;
+            const ang = start + (Math.floor(rand() * arms) * Math.PI * 2) / arms + twist * t + gauss(rand) * (0.14 + 0.1 * t);
+            p[0] = Math.cos(ang) * rad;
+            p[1] = gauss(rand) * (2.5 + 4 * (1 - t));
+            p[2] = Math.sin(ang) * rad;
+          };
+        },
+        // A wide ring with a smaller one leaning inside it.
+        (rand) => {
+          const outer = 84 + rand() * 18;
+          const inner = 38 + rand() * 18;
+          const lean = (rand() - 0.5) * 1.3;
+          const cl = Math.cos(lean), sl = Math.sin(lean);
+          return (p) => {
+            const u = rand();
+            if (u < 0.1) return dust(rand, p);
+            const small = u < 0.3;
+            const a = rand() * Math.PI * 2;
+            const r = (small ? inner : outer) + gauss(rand) * (small ? 4 : 7.5);
+            const y = gauss(rand) * (small ? 3 : 6);
+            const z = Math.sin(a) * r;
+            p[0] = Math.cos(a) * r;
+            p[1] = small ? y * cl - z * sl : y;
+            p[2] = small ? y * sl + z * cl : z;
+          };
+        },
+        // Knots joined by long threads.
+        (rand) => {
+          const knots = [];
+          for (let i = 0, n = 6 + Math.floor(rand() * 4); i < n; i++) {
+            const d = onSphere(rand);
+            const r = 58 + rand() * 56;
+            knots.push([d[0] * r, d[1] * r, d[2] * r]);
+          }
+          const threads = [];
+          for (let i = 0, n = 9 + Math.floor(rand() * 6); i < n; i++) {
+            const a = knots[Math.floor(rand() * knots.length)];
+            let b = a;
+            while (b === a) b = knots[Math.floor(rand() * knots.length)];
+            const pull = 0.25 + rand() * 0.8;
+            threads.push([a, b, [0, 1, 2].map((k) => ((a[k] + b[k]) / 2) * pull + gauss(rand) * 16)]);
+          }
+          return (p) => {
+            const u = rand();
+            if (u < 0.08) return dust(rand, p);
+            if (u < 0.3) {
+              const k = knots[Math.floor(rand() * knots.length)];
+              for (let a = 0; a < 3; a++) p[a] = k[a] + gauss(rand) * 7;
+              return;
+            }
+            const [a, b, c] = threads[Math.floor(rand() * threads.length)];
+            const t = rand(), s = 1 - t;
+            for (let k = 0; k < 3; k++) p[k] = s * s * a[k] + 2 * s * t * c[k] + t * t * b[k] + gauss(rand) * 2.6;
+          };
+        },
+        // Loose clumps of different sizes.
+        (rand) => {
+          const clumps = [];
+          let totalWeight = 0;
+          for (let i = 0, n = 7 + Math.floor(rand() * 6); i < n; i++) {
+            const d = onSphere(rand);
+            const r = Math.pow(rand(), 0.7) * 88;
+            const spread = 9 + rand() * 17;
+            const weight = spread * spread * (0.5 + rand());
+            totalWeight += weight;
+            clumps.push({ at: [d[0] * r, d[1] * r, d[2] * r], spread, weight });
+          }
+          return (p) => {
+            if (rand() < 0.08) return dust(rand, p);
+            let pick = rand() * totalWeight;
+            let c = clumps[0];
+            for (const clump of clumps) {
+              pick -= clump.weight;
+              if (pick <= 0) {
+                c = clump;
+                break;
+              }
+            }
+            for (let k = 0; k < 3; k++) p[k] = c.at[k] + gauss(rand) * c.spread;
+          };
+        },
+        // One band, twisted as it goes round.
+        (rand) => {
+          const radius = 80 + rand() * 14;
+          const wave = 14 + rand() * 20;
+          const lobes = 1 + Math.floor(rand() * 3);
+          const twists = 1 + Math.floor(rand() * 3);
+          const breadth = 20 + rand() * 10;
+          const phase = rand() * Math.PI * 2;
+          return (p) => {
+            if (rand() < 0.08) return dust(rand, p);
+            const u = rand() * Math.PI * 2;
+            const across = (rand() * 2 - 1) * breadth;
+            const turn = (twists * u) / 2 + phase;
+            const r = radius + across * Math.cos(turn);
+            p[0] = Math.cos(u) * r + gauss(rand) * 1.6;
+            p[1] = wave * Math.sin(lobes * u + phase) + across * Math.sin(turn) + gauss(rand) * 1.6;
+            p[2] = Math.sin(u) * r + gauss(rand) * 1.6;
+          };
+        },
+      ];
+
+      function buildField(fieldSeed, count, form) {
+        const rand = mulberry32(fieldSeed);
+        const place = FORMS[form](rand);
+        // Whatever its form, a cluster is broken: dark cracks run through
+        // it. The shell is already in shards.
+        const cracks = [];
+        let turn = null;
+        if (form !== 0) {
+          for (let k = 0; k < 5; k++) cracks.push([...onSphere(rand), 0.012 + rand() * 0.03]);
+          // And each lies at its own angle.
+          const a = (rand() - 0.5) * 2.2, b = (rand() - 0.5) * 2.2;
+          turn = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
+        }
+        const p = [0, 0, 0];
+        for (let i = 0; i < count; i++) {
+          for (let tries = 0; tries < 6; tries++) {
+            place(p);
+            const far = Math.hypot(p[0], p[1], p[2]) || 1;
+            if (!cracks.some((c) => Math.abs(p[0] * c[0] + p[1] * c[1] + p[2] * c[2]) / far < c[3])) break;
+          }
+          if (turn) {
+            const y = p[1] * turn[0] - p[2] * turn[1];
+            const z = p[1] * turn[1] + p[2] * turn[0];
+            const x = p[0] * turn[2] - y * turn[3];
+            p[1] = p[0] * turn[3] + y * turn[2];
+            p[0] = x;
+            p[2] = z;
+          }
+          pos[i * 3] = p[0];
+          pos[i * 3 + 1] = p[1];
+          pos[i * 3 + 2] = p[2];
+          seed[i] = rand();
+        }
+        fieldCount = count;
+      }
+
+      // Colour every point: a cluster by its main pigment, a soul by its own.
+      function paintField() {
+        for (let i = 0; i < fieldCount; i++) {
+          let k;
+          if (level === "whole") k = clusterMain[i];
+          else {
+            const u = (seed[i] * 91.7) % 1;
+            k = u < 0.62 ? clusterMain[clusterId] : u < 0.87 ? clusterAccent[clusterId] : Math.floor(((seed[i] * 517.3) % 1) * 8);
+            // A soul whose life was written before the formula keeps its colour.
+            const look = shownHere.get(i)?.look;
+            if (look) k = look.pigment;
+            pig[i] = k;
+          }
+          const c = PIGMENT[k][1];
+          tint[i * 3] = c[0];
+          tint[i * 3 + 1] = c[1];
+          tint[i * 3 + 2] = c[2];
+        }
+      }
+
+      // ── What is lit ──────────────────────────────────────────────────
+      // Today: the souls that have really been given out, kept per cluster
+      // for as long as the page is open.
+      const litByCluster = new Map();
+      const light = (c, i) => {
+        if (!litByCluster.has(c)) litByCluster.set(c, new Set());
+        litByCluster.get(c).add(i);
+      };
+      // The souls that have a life anyone can read: the parent's children.
+      // They were given out at random, so they are scattered across the
+      // whole. Each child names the block and the payment its number was
+      // drawn from. The number is drawn again here, and a child whose number
+      // does not match stays dark, so whoever holds the parent cannot pick
+      // a number.
+      const PARENT = "ea8b95fdd45b25912b273f37b588d70d5646a03596fcabc7dbb799cd932de986i0";
+      // The first fifty were lit before there was a chain to draw from.
+      // Their season, "genesis", is not drawn; only these numbers may claim
+      // it, and each only once.
+      const GENESIS = new Set([4203118557,2060373962,4197220565,7083709773,1879953992,5733716058,191141901,4556751560,9537801735,8631195235,3064020404,4846875990,8162318328,3397421998,1953151522,8393114387,4278324952,1162087612,6568470458,7859913671,8349567000,6567157659,5512603995,4919840192,9108953341,7321472595,370206508,8158576927,8232000848,3541256786,3120465411,404512876,6651841498,4491732444,46467400,5682073859,2471465671,1384616328,3543152954,7783033599,5676495823,4618655270,5147354702,9579696320,6710782889,5798175972,9842694210,6464181246,5570855272,7053170603]);
+      // One million of the ten billion can ever be lit (decision 63), the
+      // first fifty among them. A child past that stays dark. The parent is
+      // burned when the million is reached; until then this line holds it.
+      const CAP = 1_000_000;
+      let SHOWCASE = [];
+      const shown = new Map(); // soul number → its entry
+      let shownHere = new Map(); // place in the cluster on screen → its entry
+      const DARK = []; // children that failed the check, and why
+      const getJSON = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${path}: ${r.status}`))));
+
+      // CBOR, as ord keeps metadata: enough for maps, arrays, text and numbers.
+      function cbor(bytes) {
+        let at = 0;
+        const take = () => {
+          const first = bytes[at++], major = first >> 5, info = first & 31;
+          let n = info;
+          if (info >= 24 && info <= 27) {
+            n = 0;
+            for (let k = 0; k < 1 << (info - 24); k++) n = n * 256 + bytes[at++];
+          }
+          if (major === 0) return n;
+          if (major === 1) return -1 - n;
+          if (major === 2) return bytes.slice(at, (at += n));
+          if (major === 3) return new TextDecoder().decode(bytes.slice(at, (at += n)));
+          if (major === 4) return Array.from({ length: n }, take);
+          if (major === 5) {
+            const o = {};
+            for (let k = 0; k < n; k++) o[take()] = take();
+            return o;
+          }
+          if (major === 7) return info === 21 ? true : info === 20 ? false : null;
+          throw new Error("CBOR item not understood");
+        };
+        return take();
+      }
+      const hexBytes = (hex) => Uint8Array.from(hex.match(/../g) || [], (h) => parseInt(h, 16));
+
+      // SHA-256, written out so the check also runs on a plain-http node,
+      // where the browser keeps its own crypto.subtle away.
+      const K256 = Uint32Array.from("428a2f98 71374491 b5c0fbcf e9b5dba5 3956c25b 59f111f1 923f82a4 ab1c5ed5 d807aa98 12835b01 243185be 550c7dc3 72be5d74 80deb1fe 9bdc06a7 c19bf174 e49b69c1 efbe4786 0fc19dc6 240ca1cc 2de92c6f 4a7484aa 5cb0a9dc 76f988da 983e5152 a831c66d b00327c8 bf597fc7 c6e00bf3 d5a79147 06ca6351 14292967 27b70a85 2e1b2138 4d2c6dfc 53380d13 650a7354 766a0abb 81c2c92e 92722c85 a2bfe8a1 a81a664b c24b8b70 c76c51a3 d192e819 d6990624 f40e3585 106aa070 19a4c116 1e376c08 2748774c 34b0bcb5 391c0cb3 4ed8aa4a 5b9cca4f 682e6ff3 748f82ee 78a5636f 84c87814 8cc70208 90befffa a4506ceb bef9a3f7 c67178f2".split(" "), (h) => parseInt(h, 16));
+      function sha256(data) {
+        const bits = data.length * 8, len = ((data.length + 9 + 63) >> 6) << 6;
+        const m = new Uint8Array(len);
+        m.set(data);
+        m[data.length] = 0x80;
+        new DataView(m.buffer).setUint32(len - 4, bits >>> 0);
+        new DataView(m.buffer).setUint32(len - 8, Math.floor(bits / 2 ** 32));
+        const h = Uint32Array.of(0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19);
+        const w = new Uint32Array(64), v = new DataView(m.buffer);
+        const ror = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let o = 0; o < len; o += 64) {
+          for (let i = 0; i < 16; i++) w[i] = v.getUint32(o + i * 4);
+          for (let i = 16; i < 64; i++)
+            w[i] = (ror(w[i - 15], 7) ^ ror(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (ror(w[i - 2], 17) ^ ror(w[i - 2], 19) ^ (w[i - 2] >>> 10)) + w[i - 16];
+          let [a, b, c, d, e, f, g, k] = h;
+          for (let i = 0; i < 64; i++) {
+            const t1 = (k + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K256[i] + w[i]) >>> 0;
+            const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+            [k, g, f, e, d, c, b, a] = [g, f, e, (d + t1) >>> 0, c, b, a, (t1 + t2) >>> 0];
+          }
+          [a, b, c, d, e, f, g, k].forEach((x, i) => (h[i] = (h[i] + x) >>> 0));
+        }
+        const out = new Uint8Array(32);
+        h.forEach((x, i) => new DataView(out.buffer).setUint32(i * 4, x));
+        return out;
+      }
+      // The draw: SHA-256 of "blockhash:txid:counter", its first eight bytes
+      // as one number, into ten billion. The same as ordinals/lib/draw.mjs.
+      const drawOnce = (hash, txid, counter) => {
+        const d = sha256(new TextEncoder().encode(`${hash}:${txid}:${counter}`));
+        let v = 0n;
+        for (let k = 0; k < 8; k++) v = (v << 8n) | BigInt(d[k]);
+        return Number((v % 10000000000n) + 1n);
+      };
+      // Draw lists (decision 42): children of the parent that name a batch
+      // of payments before anyone can know the block that numbers them,
+      // which is the one after the list's own block.
+      const LISTS = new Map(); // list ID → { drawHeight, payments }
+      const hexOf = (b) => (typeof b === "string" ? b : Array.from(b, (x) => x.toString(16).padStart(2, "0")).join(""));
+      const hashes = new Map();
+      const blockhash = (height) => {
+        if (!hashes.has(height)) hashes.set(height, getJSON(`/r/blockhash/${height}`));
+        return hashes.get(height);
+      };
+      // Why a child stays dark, or "" if it is lit.
+      async function check(m, used) {
+        if (!m || !Number.isSafeInteger(m.n) || m.n < 1 || m.n > WHOLE) return "no number";
+        if (m.sheetVersion !== 1) return "a sheet this viewer cannot read";
+        if (shown.has(m.n)) return "already lit";
+        if (shown.size >= CAP) return "the million is full";
+        if (m.season === "genesis") return GENESIS.has(m.n) ? "" : "not one of the first fifty";
+        const list = LISTS.get(m.list);
+        if (!list) return "not on one of the parent's draw lists";
+        if (typeof m.paymentTxid !== "string" || !list.payments.has(m.paymentTxid)) return "its payment is not on its draw list";
+        if (m.drawHeight !== list.drawHeight) return "drawn from the wrong block";
+        if (used.has(m.paymentTxid)) return "a payment used twice";
+        const hash = await blockhash(m.drawHeight).catch(() => null);
+        if (typeof hash !== "string") return "no such block";
+        let n = 0;
+        for (let counter = 0; counter < 64; counter++) {
+          n = drawOnce(hash, m.paymentTxid, counter);
+          if (!shown.has(n)) break;
+        }
+        if (n !== m.n) return "its number does not match its draw";
+        used.add(m.paymentTxid);
+        return "";
+      }
+      // A few requests at a time; the answers keep their order.
+      async function inTurn(list, ask, width = 8) {
+        const out = new Array(list.length);
+        let next = 0;
+        await Promise.all(
+          Array.from({ length: width }, async () => {
+            while (next < list.length) {
+              const k = next++;
+              out[k] = await ask(list[k]).catch(() => null);
+            }
+          }),
+        );
+        return out;
+      }
+      async function lightChildren() {
+        const ids = [];
+        for (let page = 0; ; page++) {
+          const got = await getJSON(`/r/children/${PARENT}/${page}`);
+          ids.push(...got.ids);
+          if (!got.more) break;
+        }
+        const metas = await inTurn(ids, (id) => getJSON(`/r/metadata/${id}`).then((hex) => cbor(hexBytes(hex))));
+        // The parent's draw lists, and the height the chain gives each.
+        const listAt = ids.map((id, k) => (metas[k]?.kind === "drawlist" ? k : -1)).filter((k) => k >= 0);
+        const listInfo = await inTurn(listAt, (k) => getJSON(`/r/inscription/${ids[k]}`));
+        listAt.forEach((k, j) => {
+          const height = listInfo[j]?.height, payments = metas[k].payments;
+          if (Number.isInteger(height) && Array.isArray(payments)) LISTS.set(ids[k], { drawHeight: height + 1, payments: new Set(payments.map(hexOf)) });
+        });
+        await inTurn([...new Set(metas.map((m) => m?.drawHeight).filter(Number.isInteger))], blockhash);
+        // In the order they were inscribed, since a number already lit is
+        // drawn again with the next counter.
+        const used = new Set();
+        for (let k = 0; k < ids.length; k++) {
+          const m = metas[k];
+          if (m?.kind === "drawlist") continue;
+          const why = await check(m, used);
+          if (why) {
+            DARK.push({ id: ids[k], n: m?.n, why });
+            continue;
+          }
+          const entry = { ...m, id: ids[k], cluster: Math.floor((m.n - 1) / MOTES), index: (m.n - 1) % MOTES };
+          entry.ages ||= sheetOf(entry.cluster, entry.index).recipe.ages;
+          SHOWCASE.push(entry);
+          shown.set(entry.n, entry);
+          light(entry.cluster, entry.index);
+        }
+      }
+      const showcaseLoaded = lightChildren()
+        .catch((e) => console.warn("The field could not read its children.", e))
+        .then(() => (LIT_TODAY = Math.max(1, SHOWCASE.length)));
+      // The souls this visitor has opened are kept between visits.
+      const KEEP = "souls.mine";
+      let mine = [];
+      try {
+        const kept = TOURING === null ? JSON.parse(localStorage.getItem(KEEP) || "[]") : [];
+        mine = kept.filter((m) => Number.isInteger(m.cluster) && Number.isInteger(m.index) && m.cluster >= 0 && m.cluster < CLUSTERS && m.index >= 0 && m.index < MOTES);
+      } catch {
+        // Storage is switched off; opened souls last until the page closes.
+      }
+      for (const m of mine) light(m.cluster, m.index);
+      const givenOut = (c) => litByCluster.get(c)?.size || 0;
+
+      // Later: the slider runs from today to the day the whole is lit. Each
+      // cluster wakes at its own pace, and inside one its souls light in a
+      // fixed order, so moving the slider forward never puts a soul out.
+      let stage = 0; // 0 is today, 1 is all ten billion
+      const woken = new Int32Array(CLUSTERS);
+      let totalLit = 0, litClusters = 0;
+      function restage() {
+        const today = LIT_TODAY / WHOLE;
+        const grown = stage <= 0 ? 0 : (Math.pow(today, 1 - stage) - today) / (1 - today);
+        const spread = 1.6 * (1 - stage);
+        totalLit = 0;
+        litClusters = 0;
+        for (let c = 0; c < CLUSTERS; c++) {
+          woken[c] = Math.round(Math.min(1, grown * Math.exp(spread * clusterLean[c] - (spread * spread) / 2)) * MOTES);
+          const n = litIn(c);
+          totalLit += n;
+          if (n) litClusters++;
+        }
+      }
+      const orderOf = (c, i) => (i * clusterStep[c] + clusterShift[c]) % MOTES;
+      const litIn = (c) => Math.min(MOTES, woken[c] + givenOut(c));
+      const isLit = (c, i) => !!litByCluster.get(c)?.has(i) || orderOf(c, i) < woken[c];
+
+      let level = "cluster"; // or "whole"
+      let clusterId = HOME_CLUSTER;
+
+      // Where a mote is right now: it breathes with its shard and floats.
+      function moteAt(i, t, out) {
+        const s = seed[i];
+        const k = 1 + breath(t) * (0.6 + 0.4 * ((s * 7.13) % 1));
+        out[0] = pos[i * 3] * k + 0.9 * Math.sin(t * 0.11 + s * 61);
+        out[1] = pos[i * 3 + 1] * k + 0.9 * Math.sin(t * 0.09 + s * 37);
+        out[2] = pos[i * 3 + 2] * k + 0.9 * Math.sin(t * 0.13 + s * 17);
+        return out;
+      }
+      const breath = (t) => 0.03 * Math.sin(t * 0.16);
+
+      // ── A soul's sheet, worked out from its number ───────────────────
+      const yearsOf = (lived) => {
+        const [from, to] = lived.split(" to ");
+        return (to === "now" ? SHEET_NOW : +to) - +from;
+      };
+      const BEATS = SHEET_BEATS; // where in a life the nine moments fall
+      const FAMILY = SHEET_FAMILIES;
+      const PALE = [1.0, 0.97, 0.9];
+
+      // A life is the soul's own inscription: a page of nine moments. It is
+      // fetched the first time its soul is visited, and read without being
+      // shown.
+      const lives = new Map(); // soul number → its moments
+      const fetching = new Map();
+      const parseLife = (html) =>
+        [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("article section")]
+          .map((part) => {
+            const head = part.querySelector("h2");
+            const age = +((head?.querySelector("small")?.textContent || "").match(/\d+/) || [0])[0];
+            const title = [...(head?.childNodes || [])].filter((node) => node.nodeType === 3).map((node) => node.textContent).join("").trim();
+            const withLine = (part.querySelector(".w")?.textContent || "").replace(/^with /, "");
+            const paras = [...part.querySelectorAll("p:not(.w)")].map((p) => p.textContent.trim()).filter(Boolean);
+            return { age, title, with: withLine, paras };
+          })
+          .filter((m) => m.age);
+      function lifeOf(n) {
+        if (!fetching.has(n))
+          fetching.set(
+            n,
+            (shown.has(n) ? fetch(`/content/${shown.get(n).id}`) : Promise.resolve({ ok: false }))
+              .then((r) => (r.ok ? r.text() : ""))
+              .then((md) => {
+                const moments = parseLife(md);
+                lives.set(n, moments);
+                return moments;
+              })
+              .catch(() => []),
+          );
+        return fetching.get(n);
+      }
+      const tordisLoaded = showcaseLoaded.then(() => lifeOf(HOME_CLUSTER * MOTES + TORDIS + 1));
+
+      // The fifty paintings of the Impasto Bestiary. Each soul is given one
+      // as its portrait.
+      let BESTIARY = [];
+      // On the chain each painting is its own inscription, full size and a
+      // thumbnail; this list says which is which.
+      const bestiaryLoaded = fetch("/content/570d626e98720e3d9696db77966046cdf7dda87b6ffb03cf7042f157799de46di0")
+        .then((r) => (r.ok ? r.json() : []))
+        .then((list) => {
+          BESTIARY = list;
+          if (chosen) showPortrait();
+        })
+        .catch(() => {});
+
+      // Each universe sits at its own tilt and starts at its own turn.
+      function tiltOf(starSeed) {
+        const r = mulberry32(starSeed + 5);
+        const a = 0.5 + r() * 0.7, b = r() * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+        return { tilt: [[cb, 0, -sb], [sa * sb, ca, sa * cb], [ca * sb, -sa, ca * cb]], phase: r() * 40 };
+      }
+
+      const sheets = new Map(); // the souls of this cluster met so far
+      function soulOf(i) {
+        if (sheets.has(i)) return sheets.get(i);
+        // The formula gives every soul a sheet. A soul whose life is written
+        // keeps the sheet it was written from.
+        const f = sheetOf(clusterId, i);
+        const entry = shown.get(f.number) || null;
+        const sheet = { lived: f.lived, where: f.where, kind: f.kind, returns: f.returns, recurs: f.recurs, family: f.family, ...(entry ? entry.sheet : {}) };
+        if (entry?.look) sheet.family = entry.look.family;
+        const years = yearsOf(sheet.lived);
+        const other = PIGMENT[entry?.look ? entry.look.second : f.second][1];
+        const s = {
+          number: "#" + f.number.toLocaleString("en-US"),
+          n: f.number,
+          sheet,
+          starSeed: f.starSeed,
+          years,
+          days: Math.min(MAX_DAYS, Math.round(years * 365.25)),
+          ages: entry ? entry.ages : f.recipe.ages,
+          entry,
+          pigment: PIGMENT[pig[i]][0],
+          // Its universe runs from its own pigment at the rim to a paler
+          // second one at the middle.
+          colA: PIGMENT[pig[i]][1],
+          colB: other.map((v, k) => (v + PALE[k]) / 2),
+          portrait: f.portrait,
+          ...tiltOf(f.starSeed),
+        };
+        sheets.set(i, s);
+        return s;
+      }
+      // The fifty have their own portraits. Any other soul is shown one of
+      // the same paintings, standing in.
+      const portraitOf = (s) =>
+        BESTIARY.length ? (s.entry && BESTIARY.find((p) => p.id === s.entry.painting)) || BESTIARY[Math.floor(s.portrait * BESTIARY.length)] : null;
+
+      // The stars of one soul's universe, in its own small frame.
+      function soulStars(family, starSeed, count) {
+        const r = mulberry32(starSeed);
+        const out = new Float32Array(count * 4);
+        for (let i = 0; i < count; i++) {
+          let x, y, z;
+          if (family === 1) {
+            if (r() < 0.25) {
+              x = gauss(r) * 0.22;
+              y = gauss(r) * 0.14;
+              z = gauss(r) * 0.22;
+            } else {
+              const t = Math.pow(r(), 0.8);
+              const rad = 0.18 + 1.75 * t;
+              const ang = (r() < 0.5 ? 0 : Math.PI) + 3.4 * t + gauss(r) * 0.22;
+              x = Math.cos(ang) * rad;
+              z = Math.sin(ang) * rad;
+              y = gauss(r) * 0.05;
+            }
+          } else if (family === 2) {
+            const d = onSphere(r);
+            const rad = Math.min(0.55 / Math.sqrt(Math.pow(Math.max(r(), 1e-4), -2 / 3) - 1 + 1e-4), 2.2);
+            x = d[0] * rad;
+            y = d[1] * rad;
+            z = d[2] * rad;
+          } else if (family === 3) {
+            const side = r() < 0.55 ? -1 : 1;
+            const rad = Math.pow(r(), 1.4) * 1.1;
+            const ang = r() * Math.PI * 2;
+            x = side * 0.75 + Math.cos(ang) * rad;
+            z = side * 0.25 + Math.sin(ang) * rad;
+            y = gauss(r) * 0.12 + side * 0.18 * rad;
+          } else {
+            const rad = Math.pow(r(), 1.15) * 2.0;
+            const d = onSphere(r);
+            x = d[0] * rad;
+            y = d[1] * rad * 0.42;
+            z = d[2] * rad;
+          }
+          out[i * 4] = x;
+          out[i * 4 + 1] = y;
+          out[i * 4 + 2] = z;
+          out[i * 4 + 3] = r();
+        }
+        // A life is read from the centre out: its first day is the innermost
+        // point and its last day is at the rim.
+        const far = (i) => Math.hypot(out[i * 4], out[i * 4 + 1], out[i * 4 + 2]);
+        const order = Array.from({ length: count }, (_, i) => i).sort((a, b) => far(a) - far(b));
+        const sorted = new Float32Array(count * 4);
+        order.forEach((from, to) => sorted.set(out.subarray(from * 4, from * 4 + 4), to * 4));
+        return sorted;
+      }
+
+      // ── Small vector and matrix helpers ──────────────────────────────
+      function cross(a, b) {
+        return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      }
+      function norm(a) {
+        const l = Math.hypot(a[0], a[1], a[2]) || 1;
+        return [a[0] / l, a[1] / l, a[2] / l];
+      }
+      function perspective(fovy, aspect, near, far) {
+        const f = 1 / Math.tan(fovy / 2);
+        const m = new Float32Array(16);
+        m[0] = f / aspect;
+        m[5] = f;
+        m[10] = (far + near) / (near - far);
+        m[11] = -1;
+        m[14] = (2 * far * near) / (near - far);
+        return m;
+      }
+      function lookAt(eye, target) {
+        const z = norm([eye[0] - target[0], eye[1] - target[1], eye[2] - target[2]]);
+        const x = norm(cross([0, 1, 0], z));
+        const y = cross(z, x);
+        const m = new Float32Array(16);
+        m[0] = x[0]; m[4] = x[1]; m[8] = x[2];
+        m[1] = y[0]; m[5] = y[1]; m[9] = y[2];
+        m[2] = z[0]; m[6] = z[1]; m[10] = z[2];
+        m[12] = -(x[0] * eye[0] + x[1] * eye[1] + x[2] * eye[2]);
+        m[13] = -(y[0] * eye[0] + y[1] * eye[1] + y[2] * eye[2]);
+        m[14] = -(z[0] * eye[0] + z[1] * eye[1] + z[2] * eye[2]);
+        m[15] = 1;
+        return { m, right: x, up: y, back: z };
+      }
+      function multiply(a, b) {
+        const o = new Float32Array(16);
+        for (let c = 0; c < 4; c++)
+          for (let r = 0; r < 4; r++)
+            o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+        return o;
+      }
+
+      // ── WebGL ────────────────────────────────────────────────────────
+      const canvas = document.getElementById("sky");
+      const gl = new URLSearchParams(location.search).has("nogl") ? null : canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: RENDER });
+      if (!gl) {
+        stillField();
+        throw new Error("WebGL2 is not available, so the field is drawn still");
+      }
+
+      // Without WebGL2: the whole drawn once, seen a little from above, with
+      // each cluster that holds a lit soul ringed, and a list that leads to
+      // each lit soul's own page. Everything it uses is set up above.
+      function stillField() {
+        const $ = (id) => document.getElementById(id);
+        const sky = $("sky"), note = $("nogl");
+        document.body.classList.add("is-still");
+        note.innerHTML = "<p>This browser has no WebGL2, so the field is drawn still. The lit souls are ringed in red.</p>";
+        const open = document.createElement("button");
+        open.type = "button";
+        open.textContent = "the lit souls →";
+        open.addEventListener("click", () => $("index").showModal());
+        note.append(open);
+        $("indexClose").addEventListener("click", () => $("index").close());
+        Promise.all([showcaseLoaded, bestiaryLoaded]).then(() => {
+          buildField(7, CLUSTERS, 0);
+          const ctx = sky.getContext("2d");
+          const draw = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = sky.clientWidth, h = sky.clientHeight, k = Math.min(w, h * 1.1) / 330;
+            sky.width = Math.round(w * dpr);
+            sky.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.fillStyle = "#060605";
+            ctx.fillRect(0, 0, w, h);
+            const tilt = 0.4, ct = Math.cos(tilt), st = Math.sin(tilt);
+            const at = (c) => [w / 2 + pos[c * 3] * k, h * 0.42 + (pos[c * 3 + 1] * ct - pos[c * 3 + 2] * st) * k];
+            for (let c = 0; c < CLUSTERS; c++) {
+              const [x, y] = at(c), [r, g, b] = PIGMENT[clusterMain[c]][1];
+              ctx.fillStyle = `rgb(${r * 120} ${g * 120} ${b * 120} / 0.8)`;
+              ctx.fillRect(x, y, 1.3, 1.3);
+            }
+            for (const c of litByCluster.keys()) {
+              const [x, y] = at(c);
+              ctx.fillStyle = "#e9e0cd";
+              ctx.fillRect(x - 1, y - 1, 2.5, 2.5);
+              ctx.strokeStyle = "rgb(228 73 46 / 0.9)";
+              ctx.beginPath();
+              ctx.arc(x, y, 5, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          };
+          draw();
+          window.addEventListener("resize", draw);
+          const born = (entry) => Number((String(entry.years).match(/\d{4}/) || [0])[0]);
+          $("indexList").replaceChildren(
+            ...[...SHOWCASE]
+              .sort((a, b) => born(a) - born(b))
+              .map((entry) => {
+                const item = document.createElement("li");
+                const go = document.createElement("a");
+                const painting = BESTIARY.find((p) => p.id === entry.painting);
+                go.href = `/content/${entry.id}`;
+                go.target = "_blank";
+                go.rel = "noopener";
+                go.innerHTML = `<img loading="lazy" alt="" width="140" height="175"><span><b></b><i></i><small class="caps"></small></span>`;
+                if (painting) go.querySelector("img").src = `/content/${painting.thumb}`;
+                go.querySelector("b").textContent = entry.name;
+                go.querySelector("i").textContent = `${entry.years} · ${entry.place}`;
+                go.querySelector("small").textContent = "#" + entry.n.toLocaleString("en-US");
+                item.append(go);
+                return item;
+              }),
+          );
+        });
+      }
+
+      function program(vs, fs) {
+        const p = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, "#version 300 es\nprecision highp float;\n" + src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+          gl.attachShader(p, s);
+        }
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        return p;
+      }
+      const uniforms = (p, names) => Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(p, n)]));
+
+      // A halo and a core, as Giverny Phos draws a star.
+      const SPRITE = `
+        float sprite(vec2 pc) {
+          vec2 c = pc * 2.0 - 1.0;
+          float x2 = dot(c, c);
+          if (x2 > 1.0) discard;
+          return exp(-x2 * 3.2) * 0.55 + exp(-x2 * 26.0);
+        }`;
+
+      // Light is added to what is behind it. Paint covers it. Both go
+      // through one blend: a colour with no alpha adds, one with alpha covers.
+      const field = program(
+        `in vec3 aPos; in float aSeed; in float aLit; in vec3 aTint;
+         uniform mat4 uVP; uniform float uTime, uPx, uBreath, uDim, uGrain, uFade, uAspect, uStroke;
+         out float vLit, vSeed, vFade, vStroke, vPx; out vec3 vTint; out vec2 vDir;
+         void main() {
+           vec3 p = aPos * (1.0 + uBreath * (0.6 + 0.4 * fract(aSeed * 7.13)));
+           p += 0.9 * vec3(sin(uTime * 0.11 + aSeed * 61.0), sin(uTime * 0.09 + aSeed * 37.0), sin(uTime * 0.13 + aSeed * 17.0));
+           gl_Position = uVP * vec4(p, 1.0);
+           float w = max(gl_Position.w, 0.001);
+           vStroke = step(fract(aSeed * 13.37), uStroke);
+           vDir = vec2(1.0, 0.0);
+           if (vStroke > 0.5) {
+             // A stroke lies along the surface it sits on, and its
+             // neighbours lean the same way, as a brush would leave them.
+             vec3 n = normalize(aPos + 1e-4);
+             vec3 lean = normalize(vec3(sin(aPos.y * 0.031 + 1.0), cos(aPos.z * 0.027), sin(aPos.x * 0.029 + 2.0)) + 1e-3);
+             vec3 along = normalize(cross(n, lean) + 1e-4);
+             vec4 ahead = uVP * vec4(p + along * 0.5, 1.0);
+             vec2 d = ahead.xy / max(ahead.w, 0.001) - gl_Position.xy / w;
+             d.x *= uAspect;
+             vDir = normalize(d + vec2(1e-6, 0.0));
+             float px = uPx * uGrain * mix(1.5, 2.7, aLit) / w;
+             vFade = smoothstep(2.5, 6.0, px) * (1.0 - 0.88 * smoothstep(28.0, 90.0, px)) * mix(uDim, 1.0, aLit) * uFade;
+             gl_PointSize = clamp(px, 1.0, 110.0);
+           } else {
+             float px = uPx * uGrain * mix(0.62, 1.5, aLit) / w;
+             // Tiny motes fade instead of flickering; near ones go soft.
+             vFade = clamp(px / 1.6, 0.18, 1.0) * (1.0 - 0.8 * smoothstep(14.0, 44.0, px)) * mix(uDim, 1.0, aLit) * uFade;
+             gl_PointSize = clamp(px, 1.0, 44.0);
+           }
+           vPx = gl_PointSize;
+           vLit = aLit; vSeed = aSeed; vTint = aTint;
+         }`,
+        `in float vLit, vSeed, vFade, vStroke, vPx; in vec3 vTint; in vec2 vDir;
+         uniform float uTime, uHue, uGlow; out vec4 o;
+         ${SPRITE}
+         float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+         float vn(vec2 p) {
+           vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+           return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+         }
+         void main() {
+           vec3 grey = vec3(0.21, 0.24, 0.36);
+           float on = step(0.01, vLit);
+           if (vStroke > 0.5) {
+             // One loaded brush stroke: round where it lands, ragged where
+             // it lifts, furrowed by the bristles, thick enough to catch light.
+             vec2 pc = gl_PointCoord * 2.0 - 1.0; pc.y = -pc.y;
+             const float HALF = 0.27, REACH = 0.9;
+             float v = dot(pc, vec2(-vDir.y, vDir.x)) / HALF;
+             float A = 2.0 * REACH / HALF, x = (dot(pc, vDir) + REACH) / HALF;
+             float sd = vSeed * 31.0;
+             float b1 = vn(vec2(v * 3.0 + sd * 17.3, x * 0.22 + sd * 3.1));
+             float b2 = vn(vec2(v * 9.0 + sd * 5.7, x * 0.50 + sd * 9.2));
+             float b3 = vn(vec2(v * 2.1 + sd * 2.9, x * 0.16 + sd * 1.3));
+             float en = vn(vec2(x * 0.9 + sd * 7.0, sd * 13.0 + step(0.0, v) * 5.0)) - 0.5;
+             float capS = length(vec2(max(0.0, 1.0 - x), v));
+             float capE = length(vec2(max(0.0, 1.0 - (A - x)), v));
+             float edge = max(max(capS, capE), abs(v));
+             float a = 1.0 - smoothstep(0.80, 0.98, edge + en * 0.24);
+             float tail = smoothstep(A * 0.55 - 0.5, A, x);
+             a *= smoothstep(tail * 1.05 - 0.10, tail * 1.05 + 0.05, 0.55 * b1 + 0.45 * b2);
+             float e = 1.0 - edge;
+             float h = smoothstep(0.0, 0.2, e) * (0.50 + 0.60 * exp(-e * e * 18.0) + 0.45 * exp(-x * 0.7)) * (0.5 + 0.5 * b2) * (0.7 + 0.3 * b1);
+             // The slope of the paint, in the stroke's own measure.
+             vec2 g = vec2(dFdx(h), dFdy(h)) * vPx * 0.5;
+             if (a < 0.004) discard;
+             vec3 paint = mix(mix(grey, vTint, uHue + 0.12) * 0.27, vTint * (0.3 + 0.7 * vLit) * mix(1.0, uGlow, 0.5), on);
+             vec3 loaded = mix(paint * 0.6, mix(paint, vec3(0.93, 0.89, 0.80), 0.18) * 1.25, step(0.5, fract(vSeed * 7.7)));
+             vec3 col = mix(paint, loaded, smoothstep(0.35, 0.65, b3 + 0.25 * (b2 - 0.5))) * (0.93 + 0.14 * b2);
+             float close = smoothstep(5.0, 16.0, vPx);
+             vec3 N = normalize(vec3(-g * 0.5, 1.0));
+             vec3 L = normalize(vec3(-0.45, 0.55, 0.70));
+             float shade = 1.0 + (dot(N, L) - L.z) * 0.95 * close;
+             vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+             float sp = max(pow(max(dot(N, H), 0.0), 40.0) - pow(H.z, 40.0), 0.0) * close;
+             col = col * shade + vec3(1.0, 0.97, 0.88) * sp * 0.3;
+             float al = a * vFade;
+             o = vec4(col * al, al * 0.9);
+             return;
+           }
+           float a = sprite(gl_PointCoord);
+           vec3 sealed = mix(grey, vTint, uHue) * 0.46;
+           float twinkle = 0.8 + 0.2 * sin(uTime * 1.3 + vSeed * 40.0);
+           vec3 glow = mix(vTint, vec3(0.93, 0.89, 0.80), 0.3 * fract(vSeed * 3.7)) * 1.15 * twinkle * (0.34 + 0.66 * vLit) * uGlow;
+           o = vec4(mix(sealed, glow, on) * a * vFade, 0.0);
+         }`,
+      );
+      const fieldU = uniforms(field, ["uVP", "uTime", "uPx", "uBreath", "uDim", "uGrain", "uFade", "uAspect", "uStroke", "uHue", "uGlow"]);
+
+      const soul = program(
+        `in vec4 aStar;
+         uniform mat4 uVP; uniform vec3 uCenter, uTiltX, uTiltY, uTiltZ;
+         uniform float uPx, uPhase, uSpin, uLit, uSize, uScale, uGather;
+         out float vSeed, vR;
+         void main() {
+           // Sealed, a soul is loose dust that only hints at its shape.
+           // Opened, the dust gathers into its universe.
+           vec3 loose = normalize(fract(aStar.w * vec3(443.9, 397.3, 491.2)) - 0.5 + 1e-4) * (0.5 + 1.7 * fract(aStar.w * 71.7));
+           vec3 star = mix(loose, aStar.xyz, uGather);
+           float r = length(star.xz);
+           float ang = uSpin * uPhase / (0.35 + r);
+           float c = cos(ang), s = sin(ang);
+           vec3 q = vec3(c * star.x - s * star.z, star.y, s * star.x + c * star.z);
+           q = (uTiltX * q.x + uTiltY * q.y + uTiltZ * q.z) * uScale;
+           gl_Position = uVP * vec4(uCenter + q, 1.0);
+           float px = uPx * uSize * (0.55 + 0.9 * fract(aStar.w * 5.3)) / max(gl_Position.w, 0.001);
+           gl_PointSize = clamp(px * mix(0.8, 1.0, uLit), 1.0, 72.0);
+           vSeed = aStar.w; vR = length(aStar.xyz);
+         }`,
+        `in float vSeed, vR;
+         uniform vec3 uColA, uColB, uTint; uniform float uLit, uFlash, uMoment, uGain; out vec4 o;
+         ${SPRITE}
+         void main() {
+           float a = sprite(gl_PointCoord);
+           vec3 dust = mix(vec3(0.20, 0.21, 0.26), uColA, 0.22) * 0.2;
+           vec3 live = mix(uColB, uColA, clamp(vR * 0.7 + (fract(vSeed * 9.1) - 0.5) * 0.5, 0.0, 1.0)) * 0.15;
+           vec3 col = mix(mix(dust, live, uLit) * (1.0 + uFlash * 2.5), uTint * uLit, uMoment);
+           o = vec4(col * a * uGain, 0.0);
+         }`,
+      );
+      const soulU = uniforms(soul, ["uVP", "uCenter", "uTiltX", "uTiltY", "uTiltZ", "uPx", "uPhase", "uSpin", "uLit", "uColA", "uColB", "uFlash", "uSize", "uTint", "uMoment", "uScale", "uGather", "uGain"]);
+
+      const ring = program(
+        `in vec3 aPos; uniform mat4 uVP; void main() { gl_Position = uVP * vec4(aPos, 1.0); }`,
+        `uniform vec4 uCol; out vec4 o; void main() { o = vec4(uCol.rgb * uCol.a, 0.0); }`,
+      );
+      const ringU = uniforms(ring, ["uVP", "uCol"]);
+
+      function attrib(p, name, size, stride, offset) {
+        const loc = gl.getAttribLocation(p, name);
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, offset);
+      }
+      function fieldBuffer(data, name, size) {
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+        attrib(field, name, size, 0, 0);
+        return buffer;
+      }
+
+      const fieldVAO = gl.createVertexArray();
+      gl.bindVertexArray(fieldVAO);
+      const posBuffer = fieldBuffer(pos, "aPos", 3);
+      const seedBuffer = fieldBuffer(seed, "aSeed", 1);
+      const litBuffer = fieldBuffer(lit, "aLit", 1);
+      const tintBuffer = fieldBuffer(tint, "aTint", 3);
+      // Light mode: which of a cluster's points are drawn, as a list the
+      // field is drawn from, and as a mark each search can skip on.
+      const kept = new Uint8Array(MOTES);
+      const keptList = new Uint32Array(MOTES);
+      let keptCount = 0;
+      let thin = false; // true while a cluster is drawn in light mode
+      const keptBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, keptBuffer);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, MOTES * 4, gl.DYNAMIC_DRAW);
+      function rekeep() {
+        thin = LIGHT && level === "cluster";
+        if (!thin) return;
+        keptCount = 0;
+        for (let i = 0; i < fieldCount; i++) {
+          kept[i] = lit[i] > 0 || (seed[i] * 53.17) % 1 < SPARE ? 1 : 0;
+          if (kept[i]) keptList[keptCount++] = i;
+        }
+        gl.bindVertexArray(fieldVAO);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, keptBuffer);
+        gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER, 0, keptList, 0, keptCount);
+      }
+
+      const soulVAO = gl.createVertexArray();
+      gl.bindVertexArray(soulVAO);
+      const soulBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, soulBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, MAX_DAYS * 16, gl.DYNAMIC_DRAW);
+      attrib(soul, "aStar", 4, 0, 0);
+
+      const momentVAO = gl.createVertexArray();
+      gl.bindVertexArray(momentVAO);
+      const momentBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, momentBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, 9 * 16, gl.DYNAMIC_DRAW);
+      attrib(soul, "aStar", 4, 0, 0);
+
+      // One small universe of each family, for the souls nearest the eye.
+      const miniVAO = gl.createVertexArray();
+      gl.bindVertexArray(miniVAO);
+      {
+        const all = new Float32Array(FAMILY.length * MINI * 4);
+        FAMILY.forEach((_, f) => all.set(soulStars(f, 99 + f, MINI), f * MINI * 4));
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW);
+        attrib(soul, "aStar", 4, 0, 0);
+      }
+
+      const RING_STEPS = 160;
+      const ringData = new Float32Array(RING_STEPS * 3);
+      const ringVAO = gl.createVertexArray();
+      gl.bindVertexArray(ringVAO);
+      const ringBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, ringBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, ringData, gl.DYNAMIC_DRAW);
+      attrib(ring, "aPos", 3, 0, 0);
+
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0.024, 0.024, 0.02, 1);
+
+      // Fill the field with one level: the whole, where points are clusters,
+      // or one cluster, where points are souls.
+      function showLevel(next, id) {
+        level = next;
+        sheets.clear();
+        near.length = 0;
+        if (next === "whole") buildField(7, CLUSTERS, 0);
+        else {
+          clusterId = id;
+          buildField(1000 + id, MOTES, clusterForm[id]);
+        }
+        shownHere = new Map(next === "whole" ? [] : SHOWCASE.filter((entry) => entry.cluster === id).map((entry) => [entry.index, entry]));
+        paintField();
+        for (const [buffer, data, size] of [[posBuffer, pos, 3], [seedBuffer, seed, 1], [tintBuffer, tint, 3]]) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, fieldCount * size);
+        }
+        relight();
+      }
+
+      // Work out what is lit at this level and this stage.
+      function relight() {
+        litCount = 0;
+        if (level === "whole") {
+          // A cluster glows by how much of it is lit: one soul in 400,000
+          // is an ember, not a star.
+          for (let c = 0; c < CLUSTERS; c++) {
+            const n = litIn(c);
+            lit[c] = n ? 0.2 + (0.8 * Math.log10(n)) / Math.log10(MOTES) : 0;
+          }
+        } else {
+          const n = woken[clusterId], step = clusterStep[clusterId], shift = clusterShift[clusterId];
+          for (let i = 0; i < MOTES; i++) lit[i] = (i * step + shift) % MOTES < n ? 1 : 0;
+          for (const i of litByCluster.get(clusterId) || []) lit[i] = 1;
+          for (let i = 0; i < MOTES; i++) litCount += lit[i];
+        }
+        litShare = 0;
+        for (let i = 0; i < fieldCount; i++) litShare += lit[i];
+        litShare /= fieldCount;
+        gl.bindBuffer(gl.ARRAY_BUFFER, litBuffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, lit, 0, fieldCount);
+        rekeep();
+        describe();
+      }
+
+      // The words on screen for the level we are at.
+      const count = (n) => n.toLocaleString("en-US");
+      function describe() {
+        const whole = level === "whole";
+        document.body.classList.toggle("at-cluster", !whole);
+        el("where").textContent = whole
+          ? "the whole"
+          : `cluster ${count(clusterId + 1)} of ${count(CLUSTERS)} · ${FORM[clusterForm[clusterId]]} in ${PIGMENT[clusterMain[clusterId]][0]}`;
+        // Souls opened here as a preview are lit on this device only, so
+        // they are counted apart from the ones lit for everyone.
+        const here = stage > 0 ? 0 : whole ? mine.length : mine.filter((m) => m.cluster === clusterId).length;
+        el("count").textContent = count((whole ? totalLit : litCount) - here);
+        el("of").textContent =
+          (whole ? `of ${count(WHOLE)} souls lit` : `of ${count(MOTES)} souls lit in this cluster`) +
+          (here ? `, and ${count(here)} more on this device` : whole ? `, in ${count(litClusters)} of ${count(CLUSTERS)} clusters` : "");
+        el("hint").textContent = whole
+          ? "drag to turn · scroll to move · click a cluster"
+          : "drag to turn · scroll to move · click a soul · scroll out to leave";
+        el("scale").textContent = whole
+          ? "Each point is a cluster of 400,000 souls. 25,000 clusters make ten billion."
+          : "Each point is one soul. Come close and the nearest show their shapes.";
+        el("stageNote").textContent =
+          stage <= 0
+            ? "today: what is lit so far"
+            : stage >= 1
+              ? "the whole, with every soul lit"
+              : `a projection: about one soul in ${count(Math.max(1, Math.round(WHOLE / totalLit)))} lit`;
+        el("mine").hidden = !mine.length;
+        showTrail();
+      }
+
+      // The trail: every level above this one is a way back to it.
+      function showTrail() {
+        const crumbs = [["the whole", level === "whole" ? null : () => (chosen ? leave(() => leaveCluster()) : leaveCluster())]];
+        if (level === "cluster") crumbs.push([`cluster ${count(clusterId + 1)}`, chosen ? () => leave() : null]);
+        if (chosen) {
+          crumbs.push([`soul ${chosen.soul.number}`, chosen.open >= 0 ? () => showCard() : null]);
+          if (chosen.open >= 0) crumbs.push([`age ${chosen.moments[chosen.open].age}`, null]);
+        }
+        el("trail").replaceChildren(
+          ...crumbs.flatMap(([words, go], k) => {
+            const step = document.createElement(go ? "button" : "span");
+            step.textContent = words;
+            if (go) {
+              step.type = "button";
+              step.addEventListener("click", () => !fly && go());
+            } else step.setAttribute("aria-current", "page");
+            if (!k) return [step];
+            const mark = document.createElement("i");
+            mark.textContent = "›";
+            mark.setAttribute("aria-hidden", "true");
+            return [mark, step];
+          }),
+        );
+      }
+
+      // ── Camera and state ─────────────────────────────────────────────
+      const HOME = { dist: 330, pitch: 0.22 };
+      const cam = { target: [0, 0, 0], dist: HOME.dist, yaw: 0.6, pitch: HOME.pitch };
+      let fly = null; // { from, to, start, length }
+      let chosen = null; // { index, soul, litAmount, phase, flash, opening, grow }
+      let width = 1, height = 1, vp = null, basis = null, now = 0;
+      let dragging = false, moved = 0, lastX = 0, lastY = 0, idleSince = 0;
+      let fade = 1;
+      let lifted = 0; // how far the view is raised, on a narrow screen
+      let given = null; // the soul this visitor was handed, until they open it
+      let hold = false;
+      let frozen = false; // set from the console, for checking
+      let pointer = null; // where the pointer last moved to, until looked under
+      let frames = 0;
+      const near = []; // the souls nearest the eye: { i, w }
+      const eye = [0, 0, 0];
+
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const clock = () => (RENDER ? virtual : performance.now() / 1000);
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const scratch = [0, 0, 0];
+      function toScreen(p) {
+        const w = vp[3] * p[0] + vp[7] * p[1] + vp[11] * p[2] + vp[15];
+        if (w <= 0.01) return null;
+        const x = (vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12]) / w;
+        const y = (vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13]) / w;
+        return [(x * 0.5 + 0.5) * width, (1 - (y * 0.5 + 0.5)) * height, w];
+      }
+
+      // The point under the pointer. Lit ones are easier to catch than dark.
+      function soulUnder(x, y, wide) {
+        let best = -1, bestScore = Infinity;
+        const m = vp, b = breath(now);
+        const more = wide ? 2.2 : 1; // a finger is blunter than a pointer
+        const dark = (level === "whole" ? 10 : 7) * more;
+        const float = (1.6 * height) / (2 * Math.tan(FOV / 2)); // how far a mote drifts, on screen, one unit away
+        for (let i = 0; i < fieldCount; i++) {
+          if (thin && !kept[i]) continue; // not drawn in light mode
+          // First where it rests, which is cheap, then where it really is.
+          const k = 1 + b * (0.6 + 0.4 * ((seed[i] * 7.13) % 1));
+          const X = pos[i * 3] * k, Y = pos[i * 3 + 1] * k, Z = pos[i * 3 + 2] * k;
+          const w = m[3] * X + m[7] * Y + m[11] * Z + m[15];
+          if (w <= 0.05) continue;
+          const reach = lit[i] > 0 ? 16 * more : dark;
+          const slack = reach + float / w;
+          if (Math.abs(((m[0] * X + m[4] * Y + m[8] * Z + m[12]) / w * 0.5 + 0.5) * width - x) > slack) continue;
+          if (Math.abs((1 - ((m[1] * X + m[5] * Y + m[9] * Z + m[13]) / w * 0.5 + 0.5)) * height - y) > slack) continue;
+          const s = toScreen(moteAt(i, now, scratch));
+          if (!s) continue;
+          const d = Math.hypot(s[0] - x, s[1] - y);
+          if (d >= reach) continue;
+          const score = d + s[2] * 0.02 - (lit[i] > 0 ? 9 : 0);
+          if (score < bestScore) {
+            bestScore = score;
+            best = i;
+          }
+        }
+        return best;
+      }
+
+      // The souls nearest the eye and in view. They are the ones drawn as
+      // small shapes instead of single points.
+      function findNear() {
+        near.length = 0;
+        const { right, up, back } = basis;
+        const tanY = Math.tan(FOV / 2) * 1.15, tanX = tanY * (width / height);
+        let worst = 26;
+        for (let i = 0; i < fieldCount; i++) {
+          if (thin && !kept[i]) continue;
+          const dx = pos[i * 3] - eye[0], dy = pos[i * 3 + 1] - eye[1], dz = pos[i * 3 + 2] - eye[2];
+          // Too close and a shape is only a blur, so they start a little way
+          // off. Lit souls are shown before sealed ones.
+          const depth = -(dx * back[0] + dy * back[1] + dz * back[2]);
+          const w = depth + (lit[i] > 0 ? 0 : 6);
+          if (depth < 5 || w >= worst) continue;
+          if (Math.abs(dx * right[0] + dy * right[1] + dz * right[2]) > depth * tanX) continue;
+          if (Math.abs(dx * up[0] + dy * up[1] + dz * up[2]) > depth * tanY) continue;
+          let at = near.length;
+          while (at > 0 && near[at - 1].w > w) at--;
+          near.splice(at, 0, { i, w });
+          if (near.length > NEAR) near.pop();
+          if (near.length === NEAR) worst = near[NEAR - 1].w;
+        }
+      }
+
+      // Where one of the nine days is on screen right now.
+      function momentOnScreen(k) {
+        const [x, y, z] = chosen.moments[k].local;
+        const ang = (SPIN * chosen.phase) / (0.35 + Math.hypot(x, z));
+        const c = Math.cos(ang), s = Math.sin(ang);
+        const q = [c * x - s * z, y, s * x + c * z];
+        const t = chosen.soul.tilt;
+        for (let a = 0; a < 3; a++) scratch[a] = center[a] + t[0][a] * q[0] + t[1][a] * q[1] + t[2][a] * q[2];
+        return toScreen(scratch);
+      }
+      function momentUnder(x, y, wide) {
+        if (!chosen || fly || chosen.litAmount < 0.6) return -1;
+        let best = -1, reach = wide ? 44 : 30;
+        for (let k = 0; k < 9; k++) {
+          const at = momentOnScreen(k);
+          if (!at) continue;
+          const d = Math.hypot(at[0] - x, at[1] - y);
+          if (d < reach) {
+            reach = d;
+            best = k;
+          }
+        }
+        return best;
+      }
+
+      // ── The card and the portrait ────────────────────────────────────
+      const el = (id) => document.getElementById(id);
+      const isMine = (c, i) => mine.some((m) => m.cluster === c && m.index === i);
+      function showCard() {
+        const { soul: s, index } = chosen;
+        chosen.open = -1;
+        el("sheetView").hidden = false;
+        el("momentView").hidden = true;
+        document.querySelector(".card").classList.remove("is-reading");
+        const isLit = lit[index] === 1;
+        const waiting = !!given && given.cluster === clusterId && given.index === index;
+        const own = isMine(clusterId, index);
+        const entry = s.entry;
+        // Lit for everyone, lit here as a preview, or lit only because the
+        // slider has been moved forward.
+        const projected = isLit && !entry && !own;
+        el("state").textContent = entry ? "lit soul" : own ? "your soul · a preview" : projected ? "lit soul · a projection" : waiting ? "your soul, sealed" : "sealed soul";
+        el("number").textContent = s.number;
+        el("who").hidden = !entry;
+        if (entry) el("who").textContent = `${entry.name} · ${entry.years} · ${entry.place}`;
+        const rows = [["lived", s.sheet.lived], ["where", s.sheet.where], ["kind of life", s.sheet.kind], ["keeps returning", s.sheet.returns], ["who recurs", s.sheet.recurs], ["universe", `${FAMILY[s.sheet.family]}, in ${s.pigment}`], ["days", count(s.days) + (entry ? " · 9 can be read" : "")]];
+        el("sheet").replaceChildren(
+          ...rows.map(([k, v]) => {
+            const row = document.createElement("div");
+            const dt = document.createElement("dt");
+            const dd = document.createElement("dd");
+            dt.textContent = k;
+            dd.textContent = v;
+            row.append(dt, dd);
+            return row;
+          }),
+        );
+        el("seal").hidden = isLit || !waiting;
+        el("read").hidden = !entry;
+        el("page").hidden = !entry;
+        if (entry) el("page").href = `/content/${entry.id}`;
+        el("note").textContent = entry
+          ? "A generated life, written from this sheet. Every point is a day of it, and the nine bright ones can be opened."
+          : own
+            ? "The seal is open on this device only. Unlocking is not open yet, so no life is written here and nothing was charged."
+            : projected
+              ? "Lit only while the slider is moved forward. Nothing is written here yet."
+              : waiting
+                ? "This is the soul you were given. Nobody has looked inside. Its days hang loose until the seal is broken. For now that is a preview, on this device only."
+                : "Sealed. Souls are given at random, so nobody can pick a number. Fly back out and press “unlock a soul” to be given one.";
+        showPortrait();
+        showTrail();
+      }
+
+      // A soul's portrait is painted when its seal is broken. Until then
+      // there is only a primed canvas with a shape behind it. The
+      // Bestiary's fifty paintings are the portraits of the first fifty
+      // souls, and stand in for any other soul that is lit.
+      function showPortrait() {
+        const painting = chosen && portraitOf(chosen.soul);
+        el("portrait").hidden = !painting;
+        if (!painting) return;
+        const open = lit[chosen.index] === 1;
+        const own = !!chosen.soul.entry; // its own portrait, or a stand-in
+        const src = `/content/${painting.full}`;
+        if (el("pImg").getAttribute("src") !== src) el("pImg").src = src;
+        el("pImg").alt = open ? `${painting.name}: ${painting.what}, painted in thick brush strokes` : "A primed canvas, not yet painted";
+        el("portrait").classList.toggle("is-sealed", !open);
+        el("pKind").textContent = !open ? "portrait, not yet painted" : own ? "portrait" : "portrait · a stand-in";
+        el("pName").textContent = open ? painting.name : "";
+        el("pWhat").textContent = !open
+          ? "It is painted when the seal is broken."
+          : own
+            ? `${painting.what}.`
+            : `${painting.what}. One of the first fifty, standing in. Each soul’s own portrait is painted when it is unlocked.`;
+        if (open) el("pLink").href = src;
+        else el("pLink").removeAttribute("href");
+      }
+      // A painted portrait opens larger, over the page.
+      el("pLink").addEventListener("click", (e) => {
+        const painting = chosen && portraitOf(chosen.soul);
+        if (!painting || !el("pLink").hasAttribute("href")) return;
+        e.preventDefault();
+        el("lookImg").src = el("pLink").href;
+        el("lookImg").alt = el("pImg").alt;
+        el("lookName").textContent = painting.name;
+        el("lookWhat").textContent = painting.what;
+        el("look").showModal();
+      });
+      el("look").addEventListener("click", () => el("look").close());
+      // A soul's own address, so that a link can lead straight to it.
+      const address = (n) => TOURING === null && history.replaceState(null, "", n ? "#" + n : location.pathname + location.search);
+
+      const flight = (toTarget, toDist, length, extra) => ({
+        from: { target: [...cam.target], dist: cam.dist },
+        toTarget,
+        toDist,
+        start: clock(),
+        length,
+        follow: false,
+        ...extra,
+      });
+
+      // Into a cluster: fall toward its point, then arrive outside it.
+      function enterCluster(id, then) {
+        if (fly || level !== "whole") return;
+        el("tag").classList.remove("is-shown");
+        fly = flight(moteAt(id, now, [0, 0, 0]), 14, 1.9, {
+          fade: "out",
+          then: () => {
+            showLevel("cluster", id);
+            cam.target = [0, 0, 0];
+            cam.dist = HOME.dist * 2.6;
+            fly = flight([0, 0, 0], HOME.dist, 2.2, { fade: "in", then });
+          },
+        });
+      }
+
+      // Back out: the cluster shrinks to one point among the others.
+      function leaveCluster(then) {
+        if (fly || level !== "cluster") return;
+        if (chosen) {
+          chosen = null;
+          document.body.classList.remove("in-soul");
+          address(0);
+        }
+        const was = clusterId;
+        fly = flight([0, 0, 0], HOME.dist * 2.6, 1.7, {
+          fade: "out",
+          then: () => {
+            showLevel("whole");
+            cam.target = moteAt(was, now, [0, 0, 0]);
+            cam.dist = 14;
+            fly = flight([0, 0, 0], HOME.dist, 2.8, { fade: "in", then: typeof then === "function" ? then : undefined });
+          },
+        });
+      }
+
+      function choose(index) {
+        if (level !== "cluster" || index < 0) return;
+        const s = soulOf(index);
+        chosen = {
+          index,
+          soul: s,
+          litAmount: lit[index],
+          phase: s.phase + now * lit[index],
+          flash: 0,
+          opening: 0,
+          grow: 0,
+          open: -1,
+        };
+        // Every point is a day of the life. Nine of them can be opened.
+        const stars = soulStars(s.sheet.family, s.starSeed, s.days);
+        gl.bindBuffer(gl.ARRAY_BUFFER, soulBuffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, stars);
+        const written = s.entry ? lives.get(s.entry.n) || [] : [];
+        const reach = (i) => Math.hypot(stars[i * 4], stars[i * 4 + 1], stars[i * 4 + 2]);
+        const rim = reach(Math.floor(s.days * 0.97));
+        chosen.moments = BEATS.map((share, k) => {
+          const age = s.ages[k];
+          const day = Math.min(s.days - 1, Math.round(age * 365.25));
+          // Its place: the later in the life, the further from the centre.
+          const want = (0.14 + 0.82 * share) * rim;
+          let lo = 0, hi = s.days - 1;
+          while (lo < hi) {
+            const mid = (lo + hi) >> 1;
+            if (reach(mid) < want) lo = mid + 1;
+            else hi = mid;
+          }
+          return { ...(written[k] || {}), age, day, local: stars.slice(lo * 4, lo * 4 + 3) };
+        });
+        const nine = new Float32Array(9 * 4);
+        chosen.moments.forEach((m, k) => nine.set([m.local[0], m.local[1], m.local[2], 0.5], k * 4));
+        gl.bindBuffer(gl.ARRAY_BUFFER, momentBuffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, nine);
+        fly = { from: { ...cam, target: [...cam.target] }, toDist: 8.5, start: clock(), length: 2.6, follow: true, grow: true };
+        document.body.classList.add("in-soul");
+        el("tag").classList.remove("is-shown");
+        showCard();
+        address(s.n);
+        // The words arrive a moment after the soul does, the first time.
+        if (s.entry && !lives.has(s.entry.n))
+          lifeOf(s.entry.n).then((moments) => {
+            if (!chosen || chosen.soul !== s) return;
+            chosen.moments.forEach((m, k) => moments[k] && Object.assign(m, { title: moments[k].title, with: moments[k].with, paras: moments[k].paras }));
+            if (chosen.open >= 0) openMoment(chosen.open);
+          });
+      }
+
+      function leave(then) {
+        if (!chosen) return;
+        address(0);
+        fly = { from: { ...cam, target: [...cam.target] }, toDist: HOME.dist, toTarget: [0, 0, 0], start: clock(), length: 2.4, follow: false, then: typeof then === "function" ? then : undefined };
+        chosen = null;
+        document.body.classList.remove("in-soul");
+        showTrail();
+      }
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key !== "Escape" || fly || performance.now() - closedAt < 400 || document.querySelector("dialog[open]")) return;
+        if (chosen) chosen.open >= 0 ? showCard() : leave();
+        else leaveCluster();
+      });
+      el("seal").addEventListener("click", () => {
+        if (!chosen || lit[chosen.index]) return;
+        chosen.opening = clock();
+        given = null;
+        mine.push({ cluster: clusterId, index: chosen.index });
+        try {
+          if (TOURING === null) localStorage.setItem(KEEP, JSON.stringify(mine));
+        } catch {
+          // Storage is switched off; the soul stays open until the page closes.
+        }
+        lit[chosen.index] = 1;
+        litCount++;
+        gl.bindBuffer(gl.ARRAY_BUFFER, litBuffer);
+        gl.bufferSubData(gl.ARRAY_BUFFER, chosen.index * 4, new Float32Array([1]));
+        light(clusterId, chosen.index);
+        restage();
+        describe();
+        showCard();
+      });
+
+      function openMoment(k) {
+        const m = chosen.moments[k];
+        chosen.open = k;
+        el("sheetView").hidden = true;
+        el("momentView").hidden = false;
+        document.querySelector(".card").classList.add("is-reading");
+        el("mAge").textContent = `age ${m.age} · day ${count(m.day + 1)} of ${count(chosen.soul.days)}`;
+        el("mTitle").textContent = m.title || "A lit day";
+        el("mWith").textContent = m.with && m.with !== "no one" ? "with " + m.with : "";
+        const paras =
+          m.paras ||
+          (chosen.soul.entry
+            ? ["…"]
+            : ["This day is lit, but nothing is written in it yet.", "Fifty souls have a life that can be read. Fly back out and press “the first fifty” to see them."]);
+        el("mText").replaceChildren(
+          ...paras.map((t) => {
+            const para = document.createElement("p");
+            para.textContent = t;
+            return para;
+          }),
+        );
+        el("mText").scrollTop = 0;
+        el("mPrev").disabled = k === 0;
+        el("mNext").disabled = k === 8;
+        showTrail();
+      }
+      el("mPrev").addEventListener("click", () => chosen && chosen.open > 0 && openMoment(chosen.open - 1));
+      el("mNext").addEventListener("click", () => chosen && chosen.open < 8 && openMoment(chosen.open + 1));
+      el("mSheet").addEventListener("click", () => chosen && showCard());
+
+      // ── Straight to a soul ───────────────────────────────────────────
+      // From wherever we are: out of the soul we are in, out to the whole
+      // if need be, into its cluster, then to the soul. The place can be a
+      // function, for a soul that can only be picked once its cluster is here.
+      let ready = false; // set once the first field is built
+      function travelTo(cluster, index) {
+        if (fly || !ready) return;
+        const arrive = () => choose(typeof index === "function" ? index() : index);
+        if (chosen) {
+          if (clusterId === cluster && chosen.index === index) return;
+          return leave(() => travelTo(cluster, index));
+        }
+        if (level === "whole") enterCluster(cluster, arrive);
+        else if (clusterId === cluster) arrive();
+        else leaveCluster(() => enterCluster(cluster, arrive));
+      }
+      // One of the fifty is put forward each day.
+      el("visit").addEventListener("click", () => {
+        const today = SHOWCASE[Math.floor(Date.now() / 86400000) % SHOWCASE.length];
+        if (today) travelTo(today.cluster, today.index);
+      });
+      el("read").addEventListener("click", () => chosen && !fly && openMoment(0));
+
+      // The first fifty, listed, oldest first.
+      function fillIndex() {
+        const born = (entry) => Number((entry.years.match(/\d{4}/) || [0])[0]);
+        el("indexList").replaceChildren(
+          ...[...SHOWCASE]
+            .sort((a, b) => born(a) - born(b))
+            .map((entry) => {
+              const item = document.createElement("li");
+              const go = document.createElement("button");
+              const img = document.createElement("img");
+              const words = document.createElement("span");
+              const name = document.createElement("b");
+              const life = document.createElement("i");
+              const num = document.createElement("small");
+              const painting = BESTIARY.find((p) => p.id === entry.painting);
+              go.type = "button";
+              img.loading = "lazy";
+              img.alt = "";
+              img.width = 140;
+              img.height = 175;
+              if (painting) img.src = `/content/${painting.thumb}`;
+              name.textContent = entry.name;
+              life.textContent = `${entry.years} · ${entry.place}`;
+              num.className = "caps";
+              num.textContent = "#" + count(entry.n);
+              words.append(name, life, num);
+              go.append(img, words);
+              go.addEventListener("click", () => {
+                el("index").close();
+                travelTo(entry.cluster, entry.index);
+              });
+              item.append(go);
+              return item;
+            }),
+        );
+      }
+      el("first").addEventListener("click", () => !fly && el("index").showModal());
+      el("indexClose").addEventListener("click", () => el("index").close());
+      // Escape closes a list or a portrait, and only that.
+      let closedAt = -1e9;
+      for (const id of ["index", "look"]) el(id).addEventListener("close", () => (closedAt = performance.now()));
+      el("mine").addEventListener("click", () => {
+        const last = mine[mine.length - 1];
+        if (last) travelTo(last.cluster, last.index);
+      });
+      el("give").addEventListener("click", () => {
+        if (fly) return;
+        // Whoever was handed a soul and has not opened it goes back to it.
+        if (given && isLit(given.cluster, given.index)) given = null;
+        if (!given && totalLit < WHOLE) {
+          let cluster, index;
+          do {
+            cluster = Math.floor(Math.random() * CLUSTERS);
+            index = Math.floor(Math.random() * MOTES);
+          } while (isLit(cluster, index));
+          given = { cluster, index };
+        }
+        if (given) travelTo(given.cluster, given.index);
+      });
+      el("lucky").addEventListener("click", () => {
+        if (fly) return;
+        let cluster = -1;
+        if (stage <= 0 && litByCluster.size) {
+          // Today so few are lit that guessing would never find one.
+          const litOnes = [...litByCluster.keys()];
+          cluster = litOnes[Math.floor(Math.random() * litOnes.length)];
+        }
+        for (let tries = 0; tries < 600 && cluster < 0; tries++) {
+          const c = Math.floor(Math.random() * CLUSTERS);
+          if (litIn(c)) cluster = c;
+        }
+        if (cluster < 0) cluster = HOME_CLUSTER;
+        travelTo(cluster, () => {
+          // Any one of the cluster's lit souls, each as likely as the next.
+          let pick = -1, seen = 0;
+          for (let i = 0; i < MOTES; i++) if (lit[i] && Math.random() * ++seen < 1) pick = i;
+          return pick;
+        });
+      });
+      el("goto").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const n = Number(el("num").value.replace(/\D/g, ""));
+        const ok = n >= 1 && n <= WHOLE;
+        el("goto").classList.toggle("is-wrong", !ok);
+        el("num").setAttribute("aria-invalid", String(!ok));
+        if (!ok) {
+          el("num").value = "";
+          el("num").placeholder = "1 to 10,000,000,000";
+          return;
+        }
+        el("num").blur();
+        travelTo(Math.floor((n - 1) / MOTES), (n - 1) % MOTES);
+      });
+      el("stage").addEventListener("input", (e) => {
+        stage = e.target.value / 1000;
+        restage();
+        relight();
+      });
+
+      // ── Pointer ──────────────────────────────────────────────────────
+      // Two fingers: how far apart they were, and how far off the eye was,
+      // when the second one came down.
+      const fingers = new Map();
+      let pinch = null;
+      const apart = () => {
+        const [a, b] = [...fingers.values()];
+        return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+      };
+      const reachOf = () => (chosen ? [3.5, 60] : [12, 520]);
+      canvas.addEventListener("pointerdown", (e) => {
+        fingers.set(e.pointerId, [e.clientX, e.clientY]);
+        if (fingers.size === 2) {
+          pinch = { apart: apart(), dist: cam.dist };
+          moved = 99; // a pinch is never a click
+          return;
+        }
+        dragging = true;
+        moved = 0;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch {
+          // A pointer the browser no longer tracks; dragging still works.
+        }
+        canvas.classList.add("is-dragging");
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pinch && fingers.size === 2) {
+          if (fly) return;
+          const [close, far] = reachOf();
+          const want = (pinch.dist * pinch.apart) / apart();
+          // Pinching out past the edge of a cluster leaves it.
+          if (!chosen && level === "cluster" && want > far * 1.2) {
+            pinch = null;
+            fingers.clear();
+            dragging = false;
+            canvas.classList.remove("is-dragging");
+            return leaveCluster();
+          }
+          cam.dist = Math.max(close, Math.min(far, want));
+          idleSince = now;
+          return;
+        }
+        if (dragging) {
+          const dx = e.clientX - lastX, dy = e.clientY - lastY;
+          moved += Math.abs(dx) + Math.abs(dy);
+          cam.yaw -= dx * 0.005;
+          cam.pitch = Math.max(-1.4, Math.min(1.4, cam.pitch + dy * 0.005));
+          lastX = e.clientX;
+          lastY = e.clientY;
+          idleSince = now;
+          return;
+        }
+        // Looked under once a frame, however often the pointer moves.
+        pointer = [e.clientX, e.clientY];
+      });
+      function lookUnder(x, y) {
+        const tag = el("tag");
+        const k = momentUnder(x, y);
+        hold = k >= 0;
+        let words = "";
+        if (k >= 0) {
+          const m = chosen.moments[k];
+          words = `age ${m.age}` + (m.title ? ` · ${m.title}` : "");
+        } else if (!chosen) {
+          const i = soulUnder(x, y);
+          if (i >= 0 && level === "whole") {
+            const n = litIn(i);
+            words = `cluster ${count(i + 1)} · ${FORM[clusterForm[i]]} in ${PIGMENT[clusterMain[i]][0]} · ${n ? count(n) + " lit" : "dark"}`;
+          } else if (i >= 0) words = `#${count(clusterId * MOTES + i + 1)} · ${lit[i] ? "lit" : "sealed"}`;
+        }
+        canvas.classList.toggle("is-over", !!words);
+        tag.classList.toggle("is-shown", !!words);
+        if (words) {
+          tag.textContent = words;
+          tag.style.translate = `${x + 14}px ${y + 14}px`;
+        }
+      }
+      // A finger or the button comes up. True while another finger stays.
+      const lift = (e) => {
+        fingers.delete(e.pointerId);
+        pinch = null;
+        if (fingers.size) {
+          // The finger still down goes on turning from where it is.
+          [lastX, lastY] = [...fingers.values()][0];
+          return true;
+        }
+        dragging = false;
+        canvas.classList.remove("is-dragging");
+        return false;
+      };
+      canvas.addEventListener("pointercancel", lift);
+      canvas.addEventListener("pointerup", (e) => {
+        if (lift(e) || moved > 6 || !vp || fly) return;
+        const touch = e.pointerType === "touch";
+        const k = momentUnder(e.clientX, e.clientY, touch);
+        if (k >= 0) return openMoment(k);
+        // Inside a soul a click only opens days, so a miss does not send the
+        // reader across the void. Other souls are picked from the cluster.
+        if (chosen) return;
+        const i = soulUnder(e.clientX, e.clientY, touch);
+        if (i >= 0) level === "whole" ? enterCluster(i) : choose(i);
+      });
+      canvas.addEventListener("pointerleave", () => {
+        hold = false;
+        pointer = null;
+        el("tag").classList.remove("is-shown");
+      });
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          if (fly) return;
+          const [close, far] = chosen ? [3.5, 60] : [12, 520];
+          // Scrolling out past the edge of a cluster leaves it.
+          if (!chosen && level === "cluster" && e.deltaY > 0 && cam.dist >= far - 1) return leaveCluster();
+          cam.dist = Math.max(close, Math.min(far, cam.dist * Math.exp(e.deltaY * 0.0012)));
+          idleSince = now;
+        },
+        { passive: false },
+      );
+
+      // ── Frame ────────────────────────────────────────────────────────
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let last = performance.now();
+      const center = [0, 0, 0];
+      const spot = [0, 0, 0];
+
+      // Everything one soul's universe needs except where and how big.
+      function setSoul(s, phase, litAmount) {
+        gl.uniform3fv(soulU.uTiltX, s.tilt[0]);
+        gl.uniform3fv(soulU.uTiltY, s.tilt[1]);
+        gl.uniform3fv(soulU.uTiltZ, s.tilt[2]);
+        gl.uniform1f(soulU.uPhase, phase);
+        gl.uniform1f(soulU.uLit, litAmount);
+        gl.uniform1f(soulU.uGather, 0.5 + 0.5 * litAmount);
+        gl.uniform3fv(soulU.uColA, s.colA);
+        gl.uniform3fv(soulU.uColB, s.colB);
+      }
+
+      // A hidden tab draws nothing, wherever it is open, and picks up where
+      // it left off when it is seen again.
+      let asleep = false;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden || !asleep) return;
+        asleep = false;
+        last = performance.now();
+        requestAnimationFrame(frame);
+      });
+
+      function frame(ms) {
+        if (document.hidden && !RENDER) {
+          asleep = true;
+          return;
+        }
+        const dt = RENDER ? stepLength : Math.min((ms - last) / 1000, 0.05);
+        last = ms;
+        now += dt;
+        frames++;
+        if (tour) tourTick(dt);
+
+        if (chosen) moteAt(chosen.index, now, center);
+
+        if (fly) {
+          const t = Math.min((clock() - fly.start) / fly.length, 1);
+          const k = ease(t);
+          const to = fly.follow ? center : fly.toTarget;
+          for (let a = 0; a < 3; a++) cam.target[a] = lerp(fly.from.target[a], to[a], k);
+          cam.dist = lerp(fly.from.dist, fly.toDist, k);
+          if (fly.fade === "out") fade = 1 - Math.max(0, (t - 0.45) / 0.55);
+          if (fly.fade === "in") fade = Math.min(1, t / 0.6);
+          if (fly.grow && chosen) chosen.grow = k;
+          if (t >= 1) {
+            const then = fly.then;
+            fly = null;
+            if (then) then();
+          }
+        } else if (chosen) {
+          for (let a = 0; a < 3; a++) cam.target[a] = center[a];
+        }
+        if (!dragging && !still && !hold && !frozen && now - idleSince > 1.5) cam.yaw += dt * (chosen ? 0.05 : 0.018);
+
+        const cp = Math.cos(cam.pitch);
+        eye[0] = cam.target[0] + cam.dist * cp * Math.sin(cam.yaw);
+        eye[1] = cam.target[1] + cam.dist * Math.sin(cam.pitch);
+        eye[2] = cam.target[2] + cam.dist * cp * Math.cos(cam.yaw);
+        basis = lookAt(eye, cam.target);
+        vp = multiply(perspective(FOV, width / height, 0.1, 2000), basis.m);
+        // On a narrow screen the card covers the lower half, so the soul
+        // being looked at is lifted into the upper half.
+        lifted += ((chosen && width < 704 ? 0.5 : 0) - lifted) * Math.min(1, dt * 2.5);
+        if (lifted > 0.001) for (let c = 0; c < 4; c++) vp[c * 4 + 1] += vp[c * 4 + 3] * lifted;
+        const px = canvas.height / (2 * Math.tan(FOV / 2));
+
+        if (pointer && !fly && !dragging) {
+          lookUnder(pointer[0], pointer[1]);
+          pointer = null;
+        }
+        if (level !== "cluster") near.length = 0;
+        else if (frames % 5 === 0) findNear();
+
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        gl.useProgram(field);
+        gl.bindVertexArray(fieldVAO);
+        gl.uniformMatrix4fv(fieldU.uVP, false, vp);
+        gl.uniform1f(fieldU.uTime, now);
+        gl.uniform1f(fieldU.uPx, px);
+        gl.uniform1f(fieldU.uBreath, breath(now));
+        gl.uniform1f(fieldU.uDim, level === "whole" ? 0.95 : 1);
+        gl.uniform1f(fieldU.uGrain, level === "whole" ? 2.3 : 1);
+        gl.uniform1f(fieldU.uHue, level === "whole" ? 0.34 : 0.3);
+        // Inside a soul the field steps back so the one universe can be seen.
+        gl.uniform1f(fieldU.uFade, fade * (chosen ? 1 - 0.6 * chosen.grow : 1));
+        gl.uniform1f(fieldU.uAspect, width / height);
+        gl.uniform1f(fieldU.uStroke, STROKES);
+        // The more of the field is lit, the less each point gives, so a full
+        // sky keeps its colours instead of burning out to white.
+        gl.uniform1f(fieldU.uGlow, 1 / (1 + 3.2 * litShare));
+        if (thin) gl.drawElements(gl.POINTS, keptCount, gl.UNSIGNED_INT, 0);
+        else gl.drawArrays(gl.POINTS, 0, fieldCount);
+
+        gl.useProgram(soul);
+        gl.uniformMatrix4fv(soulU.uVP, false, vp);
+        gl.uniform1f(soulU.uPx, px);
+        gl.uniform1f(soulU.uSpin, SPIN);
+        gl.uniform1f(soulU.uFlash, 0);
+        gl.uniform1f(soulU.uMoment, 0);
+        gl.uniform3f(soulU.uTint, 0, 0, 0);
+
+        // The nearest souls show their shapes: loose grey dust where sealed,
+        // a small universe in its own colours where lit.
+        if (near.length) {
+          gl.bindVertexArray(miniVAO);
+          gl.uniform1f(soulU.uScale, 0.17);
+          gl.uniform1f(soulU.uSize, 0.022);
+          for (const { i, w } of near) {
+            if (chosen && chosen.index === i) continue;
+            const s = soulOf(i);
+            const on = lit[i] > 0 ? 1 : 0;
+            const closeness = 1 - Math.min(1, Math.max(0, (w - 17) / 9));
+            setSoul(s, s.phase + now * on, on);
+            gl.uniform3fv(soulU.uCenter, moteAt(i, now, spot));
+            gl.uniform1f(soulU.uGain, fade * closeness * (on ? 7 : 2.6) * (chosen ? 0.4 : 1));
+            gl.drawArrays(gl.POINTS, s.sheet.family * MINI, MINI);
+          }
+        }
+
+        if (chosen) {
+          if (chosen.opening) {
+            const t = Math.min((clock() - chosen.opening) / 3, 1);
+            chosen.litAmount = ease(t);
+            chosen.flash = Math.sin(Math.PI * Math.min(t * 1.6, 1)) * (1 - t);
+          }
+          if (!hold && !frozen) chosen.phase += dt * chosen.litAmount;
+          const size = 0.17 + 0.83 * chosen.grow;
+
+          gl.bindVertexArray(soulVAO);
+          setSoul(chosen.soul, chosen.phase, chosen.litAmount);
+          gl.uniform3fv(soulU.uCenter, center);
+          gl.uniform1f(soulU.uFlash, chosen.flash);
+          gl.uniform1f(soulU.uScale, size);
+          gl.uniform1f(soulU.uSize, 0.034 * (0.5 + 0.5 * chosen.grow));
+          gl.uniform1f(soulU.uGain, 1);
+          gl.drawArrays(gl.POINTS, 0, chosen.soul.days);
+
+          // The nine days that can be opened, and the one being read.
+          gl.bindVertexArray(momentVAO);
+          const pulse = 0.85 + 0.15 * Math.sin(now * 1.6);
+          gl.uniform1f(soulU.uGather, 1);
+          gl.uniform1f(soulU.uMoment, 1);
+          gl.uniform1f(soulU.uSize, 0.5 * size);
+          gl.uniform3f(soulU.uTint, 0.5 * pulse, 0.17 * pulse, 0.1 * pulse);
+          gl.drawArrays(gl.POINTS, 0, 9);
+          gl.uniform1f(soulU.uSize, 0.16 * size);
+          gl.uniform3f(soulU.uTint, 1.5, 1.38, 1.15);
+          gl.drawArrays(gl.POINTS, 0, 9);
+          if (chosen.open >= 0) {
+            gl.uniform1f(soulU.uSize, 0.9);
+            gl.uniform3f(soulU.uTint, 0.9, 0.29, 0.18);
+            gl.drawArrays(gl.POINTS, chosen.open, 1);
+          }
+
+          // The seal: a ring facing the viewer that widens and goes as the
+          // soul is opened.
+          const open = chosen.litAmount;
+          const alpha = (1 - open) * 0.75 * chosen.grow;
+          if (alpha > 0.01) {
+            const radius = 2.5 + open * 3.5;
+            for (let i = 0; i < RING_STEPS; i++) {
+              const a = (i / RING_STEPS) * Math.PI * 2;
+              const c = Math.cos(a) * radius, s = Math.sin(a) * radius;
+              for (let k = 0; k < 3; k++) ringData[i * 3 + k] = center[k] + basis.right[k] * c + basis.up[k] * s;
+            }
+            gl.useProgram(ring);
+            gl.bindVertexArray(ringVAO);
+            gl.bindBuffer(gl.ARRAY_BUFFER, ringBuffer);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, ringData);
+            gl.uniformMatrix4fv(ringU.uVP, false, vp);
+            gl.uniform4f(ringU.uCol, 0.725, 0.604, 0.357, alpha);
+            gl.drawArrays(gl.LINE_LOOP, 0, RING_STEPS);
+          }
+        }
+
+        if (!RENDER) requestAnimationFrame(frame);
+      }
+
+      // ── The tour ─────────────────────────────────────────────────────
+      // A list of steps. Each one says something, does something, waits for
+      // any flight to land, then holds for a while. While it holds it can
+      // move the camera or the slider.
+      let tour = null;
+      const glide = (to) => {
+        let from = null;
+        return (t) => {
+          from ||= { dist: cam.dist, yaw: cam.yaw, pitch: cam.pitch };
+          const k = ease(t);
+          for (const key in to) cam[key] = lerp(from[key], to[key], k);
+          idleSince = now; // the tour is steering, so the idle turn waits
+        };
+      };
+      const slide = (from, to) => (t) => {
+        el("stage").value = Math.round(lerp(from, to, ease(t)) * 1000);
+        el("stage").dispatchEvent(new Event("input"));
+      };
+      const press = (id) => tour.pressed.push({ node: el(id), left: 0.7 });
+      // A sealed soul in this cluster whose universe is a spiral and whose
+      // portrait is a particular painting, so the tour always opens the same one.
+      const tourSoul = (painting) => {
+        for (let i = 0; i < MOTES; i++) {
+          if (lit[i]) continue;
+          const s = soulOf(i);
+          if (s.sheet.family === 1 && portraitOf(s)?.name === painting) return i;
+        }
+        return 0;
+      };
+      const TOUR = [
+        { plate: ["a tour of the preview", "Ten Billion Souls", "ssi.design/souls"], hold: 4.5 },
+        { say: "This is the whole. Each point is a cluster of 400,000 souls, and 25,000 clusters make ten billion.", hold: 7, move: glide({ dist: 270 }) },
+        { say: "Today almost all of it is dark. Fifty souls are lit.", hold: 4.5 },
+        { say: "Every cluster has its own form and its own colours.", go: () => enterCluster(7), hold: 4.5, move: glide({ dist: 250 }) },
+        {
+          say: "Souls are given at random. Nobody picks a number.",
+          go: () => {
+            press("give");
+            given = { cluster: clusterId, index: tourSoul("Equus nebula") };
+            travelTo(given.cluster, given.index);
+          },
+          hold: 3,
+        },
+        { say: "A sealed soul is loose dust. Its sheet can be read, but its portrait is not painted yet.", hold: 5.5 },
+        { say: "Break the seal.", go: () => press("seal"), hold: 1.2 },
+        { say: "The dust gathers into its universe. Its portrait is painted then; here one of the first fifty stands in.", go: () => el("seal").click(), hold: 7 },
+        { say: "Out to the whole and into another cluster, to a life that is already written.", go: () => travelTo(HOME_CLUSTER, TORDIS), hold: 1.5 },
+        { say: "Every point is one day of this life. The nine bright ones can be opened.", hold: 5.5 },
+        { say: "", go: () => openMoment(3), hold: 8, move: (t) => (el("mText").scrollTop = ease(t) * 150) },
+        {
+          say: "",
+          go: () => {
+            press("mNext");
+            openMoment(4);
+          },
+          hold: 4.5,
+        },
+        { say: "The trail at the top leads back out: day, soul, cluster, the whole.", go: () => leave(() => leaveCluster()), hold: 2 },
+        { say: "The slider runs from today to what it becomes.", hold: 8.5, move: slide(0, 1) },
+        { say: "All ten billion, lit.", hold: 2.5 },
+        { say: "A cluster on the way there.", go: () => enterCluster(3456), hold: 2.5, move: slide(1, 0.86) },
+        { say: "Come close, and the nearest souls show their own small universes.", hold: 11, move: glide({ dist: 80, yaw: 1.4 + Math.PI * 2, pitch: -0.5 }) },
+        { plate: ["ten billion souls", "The whole is unfinished without you.", "ssi.design/souls"], hold: 5.5 },
+      ];
+      function tourTick(dt) {
+        // Captions and the title card fade by hand, so they keep time with
+        // the stepped clock.
+        const say = el("say"), plate = el("plate");
+        const toward = (node, on) => (node.style.opacity = Math.max(0, Math.min(1, (+node.style.opacity || 0) + (on ? dt / 0.5 : -dt / 0.35))));
+        for (const mark of tour.pressed) {
+          mark.left -= dt;
+          mark.node.classList.toggle("is-pressed", mark.left > 0);
+        }
+        tour.pressed = tour.pressed.filter((mark) => mark.left > 0);
+        const step = TOUR[tour.at];
+        if (!step) {
+          tour.done = true;
+          return;
+        }
+        if (!tour.begun) {
+          tour.begun = true;
+          tour.held = 0;
+          if (step.go) step.go();
+        }
+        const words = step.say || "";
+        if (say.textContent !== words && toward(say, false) === 0) say.textContent = words;
+        else if (say.textContent === words) toward(say, !!words);
+        if (step.plate && !tour.plate) {
+          tour.plate = step.plate;
+          [el("plateOver").textContent, el("plateTitle").textContent, el("plateUnder").textContent] = step.plate;
+        }
+        // The last card stays up; any other clears before its step ends.
+        toward(plate, !!step.plate && (tour.at === TOUR.length - 1 || tour.held < step.hold - 0.8));
+        if (!step.plate && +plate.style.opacity === 0) tour.plate = null;
+        if (fly) return;
+        tour.held += dt;
+        if (step.move) step.move(Math.min(tour.held / step.hold, 1));
+        if (tour.held >= step.hold) {
+          tour.at++;
+          tour.begun = false;
+        }
+      }
+
+      // An address that ends in a soul's number leads to that soul.
+      function followAddress() {
+        const n = Number(location.hash.replace(/\D/g, ""));
+        if (n >= 1 && n <= WHOLE && !(chosen && chosen.soul.n === n)) travelTo(Math.floor((n - 1) / MOTES), (n - 1) % MOTES);
+      }
+      window.addEventListener("hashchange", followAddress);
+
+      // Begin once the list of lit souls and the paintings have arrived.
+      const begun = Promise.all([showcaseLoaded, bestiaryLoaded]).then(() => {
+        restage();
+        showLevel("whole");
+        fillIndex();
+        ready = true;
+        if (new URLSearchParams(location.search).has("card")) {
+          document.body.classList.add("is-card");
+          [el("plateOver").textContent, el("plateTitle").textContent, el("plateUnder").textContent] = ["s · s · i", "Ten Billion Souls", `${SHOWCASE.length === 50 ? "Fifty" : SHOWCASE.length} are lit. The whole is unfinished without you.`];
+          cam.dist = 215;
+          cam.pitch = 0.5;
+        }
+        if (TOURING !== null) {
+          tour = { at: 0, begun: false, held: 0, pressed: [], plate: null, done: false };
+          document.body.classList.add("is-touring");
+        } else {
+          followAddress();
+          // On a first visit the key opens, once nothing is moving.
+          const firstKey = () => (fly ? setTimeout(firstKey, 300) : setTimeout(() => !fly && window.ssiKey?.first(), 900));
+          firstKey();
+        }
+        if (!RENDER) requestAnimationFrame(frame);
+      });
+
+      // For the render script: wait until everything has arrived, then
+      // move the clock on by one frame and draw it.
+      window.__tour = {
+        ready: Promise.all([document.fonts.ready, tordisLoaded, bestiaryLoaded, begun]).then(() => true),
+        async step(fps) {
+          stepLength = 1 / fps;
+          virtual += stepLength;
+          frame(0);
+          // The page's own fades are moved on by the same amount.
+          for (const fadeOf of document.getAnimations()) {
+            fadeOf.pause();
+            fadeOf.currentTime = (Number(fadeOf.currentTime) || 0) + stepLength * 1000;
+          }
+          await Promise.all([...document.images].filter((image) => image.src && !image.complete).map((image) => image.decode().catch(() => {})));
+          return tour ? tour.done : true;
+        },
+      };
+
+      // For checking the page from the console.
+      window.__souls = {
+        choose,
+        leave,
+        enterCluster,
+        leaveCluster,
+        travelTo,
+        TORDIS,
+        HOME_CLUSTER,
+        cam,
+        openMoment,
+        momentOnScreen,
+        freeze: (on) => (frozen = on),
+        formOf: (c) => FORM[clusterForm[c]],
+        setStage: (s) => {
+          el("stage").value = s * 1000;
+          el("stage").dispatchEvent(new Event("input"));
+        },
+        state: () => ({ level, clusterId, form: level === "cluster" ? FORM[clusterForm[clusterId]] : null, points: fieldCount, lit: level === "whole" ? totalLit : litCount, stage, near: near.length, fade, flying: !!fly, given, soul: chosen && chosen.soul.number }),
+      };
+    </script>
+  </body>
+</html>

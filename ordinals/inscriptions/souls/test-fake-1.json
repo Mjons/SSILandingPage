@@ -1,0 +1,29 @@
+{
+ "n": 4906611194,
+ "season": "test",
+ "list": "ce4a64b4e2c49024b6eaf2513a25459446e71ffec4b9eac414b8157032dbeb19i0",
+ "drawHeight": 925001,
+ "paymentTxid": "72db4fb8a3143934765bf4234240de7a155de192c631bcc0abbb5d3f766fd468",
+ "sheetVersion": 1,
+ "name": "Test fake-1",
+ "years": "1987–now",
+ "place": "a mining town, the Tibetan plateau",
+ "ages": [
+  4,
+  9,
+  13,
+  18,
+  21,
+  27,
+  33,
+  37,
+  39
+ ],
+ "painting": "elephasnautilus",
+ "traits": {
+  "century": "1900s",
+  "region": "the Tibetan plateau",
+  "kind": "lucky",
+  "theme": "being right too early"
+ }
+}
