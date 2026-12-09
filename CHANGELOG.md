@@ -1,0 +1,45 @@
+# Changelog
+
+What has changed on [ssi.design](https://ssi.design), newest first.
+
+## 2026-12-09
+
+- **Music on the souls map.** The map at /souls now has music, made in the
+  browser as you move through it, with no recordings.
+  - The whole has a low drone and an occasional bell.
+  - Each cluster plays in the key of its colour, and its shape sets how the
+    music moves: a spiral climbs, a ring repeats.
+  - Each soul has a tune of nine notes, one for each lit day, taken from its
+    number. A sealed soul sounds muffled and loose until its seal is broken.
+  - Opening a day rings that day's note.
+  - The music starts with your first click. A round button beside the ? turns
+    it off, and the choice is kept on your device.
+- The guide lists the new music button.
+
+## 2026-12-05
+
+- The souls map says "coming soon": souls can't be claimed yet, but the map is
+  open to explore.
+- A "what is what" key on the front page and the souls map, opened with the ?
+  button.
+
+## 2026-12-04
+
+- A guide to the site, linked from the title page.
+
+## 2026-12-03
+
+- Ten Billion Souls opens at /souls, with the first fifty lives to read and a
+  portrait for each.
+- The homepage links to it.
+
+## 2026-12-01
+
+- An online reader for the book, an EPUB, and a share preview.
+- The reader shows how long the page is and where you are in it.
+
+## 2026-11-30
+
+- The site is redesigned as a recovered star atlas, around the Second Edition
+  of the book.
+- The Second Edition is hosted with the site.

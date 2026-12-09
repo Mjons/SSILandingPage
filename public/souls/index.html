@@ -105,6 +105,65 @@
         height: 1.7rem;
         margin-block: -0.45rem;
       }
+      /* Music on or off (./music.js). Four strokes that sway while it plays
+         and lie flat when it is off. */
+      .head .sound {
+        pointer-events: auto;
+        display: inline-grid;
+        place-items: center;
+        width: 1.7rem;
+        height: 1.7rem;
+        margin-block: -0.45rem;
+        padding: 0;
+        border: 1px solid rgb(185 154 91 / 0.6);
+        border-radius: 50%;
+        background: rgb(12 11 9 / 0.65);
+        color: var(--gilt);
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .head .sound:hover,
+      .head .sound:focus-visible {
+        border-color: var(--vellum);
+        color: var(--vellum);
+        outline: none;
+      }
+      .sound svg {
+        width: 1.05rem;
+        height: 1.05rem;
+        overflow: visible;
+        transition: transform 0.6s;
+      }
+      .sound path {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+      }
+      .sound.is-on path {
+        animation: sway 2.6s ease-in-out infinite alternate;
+      }
+      .sound:not(.is-on) {
+        opacity: 0.7;
+      }
+      .sound:not(.is-on) svg {
+        transform: scaleY(0.3);
+      }
+      @keyframes sway {
+        from {
+          d: path("M4 9v2M8 6v8M12 8v4M16 7v6");
+        }
+        to {
+          d: path("M4 7v6M8 9v2M12 5v10M16 8.5v3");
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sound.is-on path {
+          animation: none;
+        }
+      }
       .count {
         text-shadow:
           0 0 4px var(--ground),
@@ -635,6 +694,7 @@
           0 0 22px var(--ground);
       }
       body.is-touring .key-open,
+      body.is-touring .sound,
       body.is-touring .hint,
       body.is-touring .scale {
         display: none;
@@ -941,7 +1001,7 @@
 
     <div class="head caps">
       <a href="../">S · S · I</a>
-      <span class="head-end"><span>souls · a preview</span><button type="button" class="key-open" data-key-open data-key-window aria-label="What is what on this map" title="What is what">?</button></span>
+      <span class="head-end"><span>souls · a preview</span><button type="button" class="key-open" data-key-open data-key-window aria-label="What is what on this map" title="What is what">?</button><button type="button" class="sound" id="sound" aria-label="Music" aria-pressed="true" title="Music on" data-key-name="music" data-key="Made from the map. On or off." data-key-at="left"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8v4M8 6v8M12 7v6M16 8v4" /></svg></button></span>
     </div>
 
     <div class="count" data-key-name="the count" data-key="Souls lit so far, out of ten billion.">
@@ -1057,6 +1117,7 @@
     </template>
     <script src="../key.js"></script>
     <script src="./sheet.js"></script>
+    <script src="./music.js"></script>
     <script>
       // Ten Billion Souls: a preview of the substrate. Unlocking is not open
       // yet. The field is a stand-in drawn in the manner of Giverny
@@ -1068,6 +1129,7 @@
       // frame at a time, on a clock the render script moves, so a video of
       // it comes out smooth however slow the machine is.
       const TOURING = new URLSearchParams(location.search).get("tour");
+      const music = window.ssiMusic; // ./music.js
       const RENDER = TOURING === "render";
       let virtual = 0; // the stepped clock, in seconds
       let stepLength = 1 / 60;
@@ -2165,6 +2227,7 @@
       function enterCluster(id, then) {
         if (fly || level !== "whole") return;
         el("tag").classList.remove("is-shown");
+        music?.travel(4.1);
         fly = flight(moteAt(id, now, [0, 0, 0]), 14, 1.9, {
           fade: "out",
           then: () => {
@@ -2185,6 +2248,7 @@
           address(0);
         }
         const was = clusterId;
+        music?.travel(4.5);
         fly = flight([0, 0, 0], HOME.dist * 2.6, 1.7, {
           fade: "out",
           then: () => {
@@ -2264,6 +2328,7 @@
       el("seal").addEventListener("click", () => {
         if (!chosen || lit[chosen.index]) return;
         chosen.opening = clock();
+        music?.ignite();
         given = null;
         mine.push({ cluster: clusterId, index: chosen.index });
         try {
@@ -2283,6 +2348,7 @@
 
       function openMoment(k) {
         const m = chosen.moments[k];
+        if (k !== chosen.open) music?.moment(k);
         chosen.open = k;
         el("sheetView").hidden = true;
         el("momentView").hidden = false;
@@ -2444,6 +2510,7 @@
       });
       el("stage").addEventListener("input", (e) => {
         stage = e.target.value / 1000;
+        music?.fill(stage);
         restage();
         relight();
       });
@@ -2597,6 +2664,11 @@
         now += dt;
         frames++;
         if (tour) tourTick(dt);
+        music?.follow(
+          level,
+          level === "cluster" && { id: clusterId, pigment: clusterMain[clusterId], accent: clusterAccent[clusterId], form: clusterForm[clusterId] },
+          chosen && { n: chosen.soul.n, pigment: pig[chosen.index], lit: lit[chosen.index] === 1 },
+        );
 
         if (chosen) moteAt(chosen.index, now, center);
 
