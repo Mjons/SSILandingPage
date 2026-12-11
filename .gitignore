@@ -19,5 +19,10 @@ souls-tools/tour/*.mp4
 # The plan's money pages stay off GitHub: this repo is public.
 docs/TEN_BILLION_SOULS_PLAN.md
 docs/MASTER_CHECKLIST.md
+docs/checklist/
 docs/souls-ordinals/DECISIONS.md
 docs/souls-ordinals/UNLOCK_PRICING_REFERRALS.md
+docs/money/
+
+# The full Impasto Bestiary (about 400 MB of art) stays local
+impasto-bestiary/

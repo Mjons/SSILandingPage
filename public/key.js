@@ -141,6 +141,16 @@
       margin-top: 1rem;
       color: #7f7766;
     }
+    .key-foot a {
+      color: #b3aa94;
+      text-decoration: none;
+      border-bottom: 1px solid rgb(185 154 91 / 0.55);
+      white-space: nowrap;
+    }
+    .key-foot a:hover,
+    .key-foot a:focus-visible {
+      color: #e9e0cd;
+    }
     .key-panel h2 {
       margin: 0.25rem 0 0.6rem;
       font: 400 2rem/1.1 "IM Fell French Canon", "IM Fell English", Georgia, serif;

@@ -2,6 +2,18 @@
 
 What has changed on [ssi.design](https://ssi.design), newest first.
 
+## 2026-12-11
+
+- **Essay links now share properly.** Each of the four essays has its own
+  description and picture when its link is posted somewhere.
+- **The guide is linked again.** The ? card on the front page and on the souls
+  map now ends with a link to the full guide.
+- **A page for wrong addresses.** A mistyped address now shows a page in the
+  site's own style, with links back, in place of GitHub's default.
+- The reader and the essays have dark scrollbars to match the page.
+- The picture shown with shared links is a fifth of its old size.
+- Added a home-screen icon, a `favicon.ico`, `robots.txt` and a sitemap.
+
 ## 2026-12-09
 
 - **Music on the souls map.** The map at /souls now has music, made in the

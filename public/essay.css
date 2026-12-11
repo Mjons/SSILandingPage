@@ -2,6 +2,8 @@
    types as the landing page (src/App.css). */
 
 :root {
+  /* Dark scrollbars and form controls, to match the ground. */
+  color-scheme: dark;
   --ground: #0c0b09;
   --vellum: #e9e0cd;
   --dim: #b3aa94;
