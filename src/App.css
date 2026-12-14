@@ -1201,6 +1201,44 @@
   translate: 2px 0;
 }
 
+/* The comic's first pages, side by side like a strip. */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.strip a:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .strip a:first-child {
+    grid-column: auto;
+  }
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--rule-gilt);
+  outline-offset: 6px;
+  box-shadow: 0 2.5rem 5rem -1.25rem rgb(0 0 0 / 0.9);
+  transition: translate 0.3s;
+}
+
+.strip a:hover img {
+  translate: 0 -4px;
+}
+
 .threshold {
   overflow: hidden;
 }

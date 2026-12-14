@@ -20,6 +20,16 @@ const READ_URL = `${import.meta.env.BASE_URL}read.html`;
 // Ten Billion Souls: the map of every sealed life.
 const SOULS_URL = `${import.meta.env.BASE_URL}souls/`;
 
+// The comic, "The Debugger", read free on Panel Haus. Its pages are served
+// from Panel Haus's own media host. p0 is the cover page.
+const COMIC_URL = "https://panel.haus/read/comic/unreal-ape-ssi";
+const COMIC_MEDIA = "https://media.panel.haus/pub/pub_cc9592f4c1ca7822/v1";
+const COMIC_PAGES = [
+  ["p0", "The Debugger cover: Unreal Ape and a girl in yellow pull a glitch apart in a streetcar"],
+  ["p1", "Toronto, Tuesday, 6:47: a streetcar runs down a wet street at dawn"],
+  ["p2", "Unreal Ape rides the streetcar: same route, same faces, same feeling that something’s off"],
+];
+
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
 
@@ -320,6 +330,44 @@ function Song() {
   );
 }
 
+// The comic: the first pages as a strip, then on to Panel Haus for the rest.
+function Comic() {
+  return (
+    <section className="folio folio--center">
+      <div className="interlude">
+        <p className="kicker">Interlude — a comic</p>
+        <h2 className="title">The Debugger</h2>
+        <p className="lede">
+          A Tuesday streetcar in Toronto glitches, and Unreal Ape can suddenly
+          see the code running everything.
+        </p>
+        <div className="strip">
+          {COMIC_PAGES.map(([page, alt], i) => (
+            <a key={page} href={`${COMIC_URL}?p=${i + 1}`}>
+              <img
+                src={`${COMIC_MEDIA}/${page}-960.webp`}
+                alt={alt}
+                width="960"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          ))}
+        </div>
+        <p className="pt-4">
+          <a className="press" href={COMIC_URL}>
+            Read the comic
+          </a>
+        </p>
+        <p className="note">
+          Free on Panel Haus · 18 pages · about eight minutes · three episodes
+        </p>
+      </div>
+    </section>
+  );
+}
+
 // One full pass of the page. Mounted twice so the scroll never ends.
 function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
   const [warps, setWarps] = useState(0);
@@ -392,6 +440,8 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           <Astrolabe />
         </button>
       </header>
+
+      <Comic />
 
       {/* To the reader */}
       <div className="preface">
