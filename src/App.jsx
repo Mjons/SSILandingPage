@@ -20,14 +20,42 @@ const READ_URL = `${import.meta.env.BASE_URL}read.html`;
 // Ten Billion Souls: the map of every sealed life.
 const SOULS_URL = `${import.meta.env.BASE_URL}souls/`;
 
-// The comic, "The Debugger", read free on Panel Haus. Its pages are served
-// from Panel Haus's own media host. p0 is the cover page.
-const COMIC_URL = "https://panel.haus/read/comic/unreal-ape-ssi";
-const COMIC_MEDIA = "https://media.panel.haus/pub/pub_cc9592f4c1ca7822/v1";
-const COMIC_PAGES = [
-  ["p0", "The Debugger cover: Unreal Ape and a girl in yellow pull a glitch apart in a streetcar"],
-  ["p1", "Toronto, Tuesday, 6:47: a streetcar runs down a wet street at dawn"],
-  ["p2", "Unreal Ape rides the streetcar: same route, same faces, same feeling that something’s off"],
+// The comic, "The Debugger", in two issues, read free on Panel Haus. The pages
+// are served from Panel Haus's own media host. p0 is the cover page, and page
+// pN opens in the reader at ?p=N+1.
+const ISSUES = [
+  {
+    no: "One",
+    name: "Hold On",
+    pages: 25,
+    url: "https://panel.haus/read/comic/the-debugger-issue-one-hold-on",
+    media: "https://media.panel.haus/pub/pub_2c7077160a5b07b0/v1",
+    cover:
+      "The Debugger, issue one, Hold On: an ape’s hand and a man’s hand around a cup of coffee, the Toronto skyline and a glowing ape face in it",
+    blurb:
+      "For 847 mornings Marcus has ridden the same streetcar beside his best friend Tay, who has never once taken a sip of the coffee Marcus brings him. Then Marcus asks one question out loud, and the whole city starts to come apart.",
+    opening: [
+      ["p1", "Toronto, 2019, 3:12 a.m. Twelve people sit in a ring of chairs around a woman at a console"],
+      ["p2", "A silver-haired woman in a red jacket tells a nervous man that whatever happens, nobody lets go"],
+      ["p3", "The count reaches three, the ring shatters, and he lets go"],
+    ],
+  },
+  {
+    no: "Two",
+    name: "Let Go",
+    pages: 32,
+    url: "https://panel.haus/read/comic/the-debugger-issue-two-let-go",
+    media: "https://media.panel.haus/pub/pub_daadf7120e4da658/v1",
+    cover:
+      "The Debugger, issue two, Let Go: an ape’s fist and a man’s fist crush a paper coffee cup between them, lightning running up both arms",
+    blurb:
+      "The sky is open, Kairos wants his sister back, and Marcus finds out how few of his memories are really his. The second half of the story that began in Hold On.",
+    opening: [
+      ["p1", "Marcus and the ape, hands clasped in a burst of purple light, argue about the count"],
+      ["p2", "The two of them fall over Toronto and land on the roof of a wrecked streetcar"],
+      ["p3", "A woman in scrubs stands in a ruined street among glowing figures"],
+    ],
+  },
 ];
 
 const SONG_ID = "TpAgK3RIP6c";
@@ -232,8 +260,16 @@ function sectionScrollProgress(id) {
   return raw * raw * (3 - 2 * raw);
 }
 
-// A numbered section. On wide screens the numeral, title and any figure hang
-// in the left column while the text runs down the right.
+// The fourteen parts. Night, dusk and slate take turns down the page.
+const PARTS = [
+  "I", "II", "III", "IV", "V", "VI", "VII",
+  "VIII", "IX", "X", "XI", "XII", "XIII", "XIV",
+];
+const toneOf = (numeral) => "abc"[PARTS.indexOf(numeral) % 3] ?? "a";
+
+// A numbered section, drawn as one night panel of the comic. On wide screens
+// the part number, title and any figure hang in the left column while the
+// caption boxes run down the right.
 function Folio({
   id,
   numeral,
@@ -248,7 +284,7 @@ function Folio({
   return (
     <section
       id={id}
-      className={`folio ${layout && `folio--${layout}`}`}
+      className={`folio folio--${toneOf(numeral)} ${layout && `folio--${layout}`}`}
       data-folio={numeral}
       data-title={title}
     >
@@ -257,7 +293,7 @@ function Folio({
         <div className="folio-side">
           <header className="folio-head">
             <p className="folio-no" aria-hidden="true">
-              {numeral}
+              Part {numeral}
             </p>
             {kicker && <p className="kicker">{kicker}</p>}
             <h2 className="title">{title}</h2>
@@ -274,6 +310,7 @@ function Folio({
 function Turn({ onClick, children }) {
   return (
     <button type="button" className="turn" onClick={onClick}>
+      <span className="turn-next">Next</span>
       {children}
       <svg viewBox="0 0 10 14" aria-hidden="true">
         <path d="M5 0v12.5M1 8.5l4 4 4-4" />
@@ -281,12 +318,6 @@ function Turn({ onClick, children }) {
     </button>
   );
 }
-
-const Ornament = () => (
-  <div className="ornament" aria-hidden="true">
-    <i />
-  </div>
-);
 
 // The song. Shows a still until pressed, so nothing loads from YouTube's
 // player (and no cookies are set) unless the reader chooses to listen.
@@ -330,40 +361,73 @@ function Song() {
   );
 }
 
-// The comic: the first pages as a strip, then on to Panel Haus for the rest.
+// The comic: both issues on the rack, each with its cover and its opening
+// pages, then on to Panel Haus for the rest.
 function Comic() {
   return (
-    <section className="folio folio--center">
-      <div className="interlude">
-        <p className="kicker">Interlude — a comic</p>
+    <section className="rack">
+      <header className="rack-head">
+        <p className="kicker">Now reading · a comic in two issues</p>
         <h2 className="title">The Debugger</h2>
         <p className="lede">
-          A Tuesday streetcar in Toronto glitches, and Unreal Ape can suddenly
-          see the code running everything.
+          Toronto, 6:47 a.m. Same streetcar, same seat, same friend. Until one
+          question gets asked out loud.
         </p>
-        <div className="strip">
-          {COMIC_PAGES.map(([page, alt], i) => (
-            <a key={page} href={`${COMIC_URL}?p=${i + 1}`}>
+      </header>
+
+      <div className="rack-issues">
+        {ISSUES.map((issue) => (
+          <article key={issue.no} className="issue">
+            <a className="issue-cover" href={issue.url}>
               <img
-                src={`${COMIC_MEDIA}/${page}-960.webp`}
-                alt={alt}
+                src={`${issue.media}/p0-960.webp`}
+                srcSet={`${issue.media}/p0-480.webp 480w, ${issue.media}/p0-960.webp 960w, ${issue.media}/p0-1600.webp 1600w`}
+                sizes="(min-width: 56rem) 34rem, 92vw"
+                alt={issue.cover}
                 width="960"
                 height="960"
                 loading="lazy"
                 decoding="async"
               />
             </a>
-          ))}
-        </div>
-        <p className="pt-4">
-          <a className="press" href={COMIC_URL}>
-            Read the comic
-          </a>
-        </p>
-        <p className="note">
-          Free on Panel Haus · 18 pages · about eight minutes · three episodes
-        </p>
+            <div className="issue-body">
+              <p className="kicker">
+                Issue {issue.no} · {issue.pages} pages
+              </p>
+              <h3>{issue.name}</h3>
+              <p className="caption">{issue.blurb}</p>
+              <div className="strip">
+                {issue.opening.map(([page, alt]) => (
+                  <a
+                    key={page}
+                    href={`${issue.url}?p=${Number(page.slice(1)) + 1}`}
+                  >
+                    <img
+                      src={`${issue.media}/${page}-480.webp`}
+                      srcSet={`${issue.media}/${page}-480.webp 480w, ${issue.media}/${page}-960.webp 960w`}
+                      sizes="(min-width: 56rem) 11rem, 30vw"
+                      alt={alt}
+                      width="480"
+                      height="480"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                ))}
+              </div>
+              <p className="issue-go">
+                <a className="press" href={issue.url}>
+                  Read issue {issue.no}
+                </a>
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
+
+      <p className="note">
+        Free on Panel Haus · 57 pages in all · start with Hold On
+      </p>
     </section>
   );
 }
@@ -399,13 +463,19 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
     <>
       {warpSignal > 0 && <div key={warpSignal} className="warp-flash" />}
 
-      {/* Title page */}
+      {/* Title page: the cover of the issue */}
       <header className="titlepage">
         <StarfieldBackground warpSignal={warpSignal} />
+        <div className="cover-frame" aria-hidden="true" />
 
         <div className="running-head" aria-hidden="true">
-          <span>S · S · I</span>
+          <span className="issue-box">
+            <b>SSI</b>
+            <i>2nd edition</i>
+            <em>Free</em>
+          </span>
           <span
+            className="hud"
             data-key="The page never ends. This counts the laps."
             data-key-at="below"
           >
@@ -414,14 +484,12 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
         </div>
 
         <div className="titlepage-inner">
-          <p className="kicker">The</p>
-          <p className="titlepage-sub">Solipsistic Simulation Incubator</p>
+          <p className="titlepage-sub">The Solipsistic Simulation Incubator</p>
           <h1>
             <span className="t-small">Alone by</span>
             <span className="t-not">design</span>
           </h1>
           <p className="titlepage-tag">and why that is the point</p>
-          <Ornament />
           {/* The page is about 2,400 words. */}
           <p className="titlepage-note">
             Fourteen short sections · about ten minutes · just scroll
@@ -571,7 +639,7 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           synchronize only what truly has to match.
         </p>
 
-        <div>
+        <div className="readout">
           {SHARED.map(([layer, gloss, percent, yours]) => (
             <div key={layer} className="measure">
               <div className="measure-head">
@@ -668,9 +736,12 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
           out:
         </p>
 
-        <ol className="numbered numbered--two">
+        <ol className="struck">
           {REMOVED.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <b>No</b>
+              {item.slice(2)}
+            </li>
           ))}
         </ol>
 
@@ -898,10 +969,14 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
       </section>
 
       {/* The last page of the book, as a letter */}
-      <section className="folio" data-folio="XI" data-title="Back to 3 a.m.">
+      <section
+        className="folio folio--b"
+        data-folio="XI"
+        data-title="Back to 3 a.m."
+      >
         <div className="paper letter">
           <p className="folio-no" aria-hidden="true">
-            XI
+            Part XI
           </p>
           <h2 className="title">Back to 3 a.m.</h2>
           <div className="prose mt-8">
@@ -939,6 +1014,9 @@ function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
               src={ssiBookCover}
               alt="Cover of The Solipsistic Simulation Incubator, second edition, by Michael Jonsson"
             />
+            <span className="burst" aria-hidden="true">
+              Free!
+            </span>
             <span className="kicker">Read it online →</span>
           </a>
         }

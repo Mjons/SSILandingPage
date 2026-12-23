@@ -2,6 +2,18 @@
 
 What has changed on [ssi.design](https://ssi.design), newest first.
 
+## 2026-12-23
+
+- **The front page is a comic book.** It is drawn the way *The Debugger* is:
+  black gutters, night panels cut on a slant, cream caption boxes, white
+  balloons and cyan read-outs. The title page is a comic cover. The words of
+  the fourteen sections are the same, and the page still loops, with its
+  sunrise and its star warp.
+- **Two new issues of the comic.** *The Debugger* is now two issues on Panel
+  Haus, *Hold On* (25 pages) and *Let Go* (32 pages). Both sit under the
+  cover of the front page with their opening pages, in place of the old
+  comic. The ? card and the guide point to them.
+
 ## 2026-12-11
 
 - **Essay links now share properly.** Each of the four essays has its own
