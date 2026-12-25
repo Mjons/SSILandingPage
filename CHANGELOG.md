@@ -14,10 +14,10 @@ What has changed on [ssi.design](https://ssi.design), newest first.
   the first page again.
 - On the last page the book, the essays and the comic can be pressed where
   they are drawn.
-- **New editions of the comic.** Issues one and two of *The Debugger*, *Hold
-  On* (28 pages) and *Let Go* (32 pages), are new editions cut as linocut
-  prints. The front page, the ? card and the guide point to them. With *Same
-  Again* the comic is 93 pages.
+- **New editions of the comic.** All three issues of *The Debugger* are new
+  editions cut as linocut prints: *Hold On* (28 pages), *Let Go* (32 pages)
+  and *Same Again* (32 pages), 92 pages in all. The front page, the ? card
+  and the guide point to them.
 - The comic's covers are kept with the site. They went missing whenever an
   issue was published again on Panel Haus.
 

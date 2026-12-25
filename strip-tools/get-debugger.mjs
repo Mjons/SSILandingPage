@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const ISSUES = {
   one: "the-debugger-issue-one-hold-on-new-edition",
   two: "the-debugger-issue-two-let-go-new-edition",
-  three: "the-debugger-issue-three-same-again",
+  three: "the-debugger-issue-three-same-again-new-edition",
 };
 
 // The cover at two widths, and the three pages after it small.

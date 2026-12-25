@@ -325,8 +325,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* Two of the covers are tall and one is square. They all stand on one
-     line, and so do the pages and the buttons under them. */
+  /* The covers all stand on one line, whatever shape each one is, and so do
+     the pages and the buttons under them. */
   .issue-cover {
     display: flex;
     align-items: flex-end;

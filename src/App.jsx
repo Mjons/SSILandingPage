@@ -72,17 +72,18 @@ const ISSUES = [
     key: "three",
     no: "Three",
     name: "Same Again",
-    pages: 33,
-    size: [960, 960],
-    url: "https://panel.haus/read/comic/the-debugger-issue-three-same-again",
+    edition: "new edition",
+    pages: 32,
+    size: [960, 1484],
+    url: "https://panel.haus/read/comic/the-debugger-issue-three-same-again-new-edition",
     cover:
-      "The Debugger, issue three, Same Again: in a Beijing lane hung with red lanterns, the ape holds up a cup of coffee to a crowd of identical smiling men in brown suits",
+      "The Debugger, issue three, Same Again, the new edition: a linocut of the ape’s hand holding up a paper cup to a crowd of identical smiling men in black suits, under red lanterns",
     blurb:
-      "Tay has gone to sit with the eleven who never let go, and Beijing is copying itself to keep them company. Marcus and Kairos take the streetcar off the map to bring him back, into a city where everyone agrees with everything.",
+      "Tay has gone to sit with the eleven who never let go, and Beijing is copying itself to keep them company. Marcus and Kairos go to bring him back, into a city where everyone agrees with everything.",
     opening: [
-      ["p1", "Toronto, 2019, 3:12 a.m. Seen from above, the ring of chairs, with one seat gone dark and a voice asking where Tay’s hand is"],
-      ["p2", "Ten faces with their eyes closed sink into white, and a silver-haired woman stands alone in it asking where everybody went"],
-      ["p3", "On the streetcar the passengers’ eyes glow white, Marcus drops his coffee, and the ape counts eleven of them"],
+      ["p1", "Toronto, 2019, 3:12 a.m. The ring of chairs seen from above, with one seat knocked out of it. Tay, where’s your hand? Nobody let go. Somebody already did"],
+      ["p2", "A wall of faces with their eyes closed: we are all here. Below them a silver-haired woman stands alone, asking where everybody went"],
+      ["p3", "On the streetcar, the ape and the man in the long coat face a row of red figures. Twelve people held hands. Tay let go. Eleven never did. We are one mind now. We are lonely"],
     ],
   },
 ];
