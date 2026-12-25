@@ -1,223 +1,112 @@
 import { useEffect, useRef, useState } from "react";
 import StarfieldBackground from "./components/StarfieldBackground.jsx";
-import SunriseToVoid, { StaticStarfield } from "./components/SunriseToVoid.jsx";
+import Horizon from "./components/Horizon.jsx";
+import { Astrolabe } from "./components/Engravings.jsx";
 import {
-  Astrolabe,
-  CompassRose,
-  ObserverRings,
-  SealedWorlds,
-} from "./components/Engravings.jsx";
+  MINUTES,
+  PAGES,
+  PAGE_HEIGHT,
+  PAGE_WIDTH,
+  SIZES,
+  pageSrc,
+  pageSrcSet,
+} from "./strip.js";
 import "./App.css";
 
 import ssiBookCover from "./assets/ssi-book-cover.webp";
 
-// The book is hosted with the site (public/). All of the copy below follows
-// the second edition.
-const BOOK_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.pdf`;
-const EPUB_URL = `${import.meta.env.BASE_URL}the-solipsistic-simulation-incubator-second-edition.epub`;
-// The whole book as a page in the site's own look.
-const READ_URL = `${import.meta.env.BASE_URL}read.html`;
-// Ten Billion Souls: the map of every sealed life.
-const SOULS_URL = `${import.meta.env.BASE_URL}souls/`;
+const BASE = import.meta.env.BASE_URL;
 
-// The comic, "The Debugger", in two issues, read free on Panel Haus. The pages
-// are served from Panel Haus's own media host. p0 is the cover page, and page
-// pN opens in the reader at ?p=N+1.
+// The book is hosted with the site (public/).
+const BOOK_URL = `${BASE}the-solipsistic-simulation-incubator-second-edition.pdf`;
+const EPUB_URL = `${BASE}the-solipsistic-simulation-incubator-second-edition.epub`;
+// The whole book as a page in the site's own look.
+const READ_URL = `${BASE}read.html`;
+// Ten Billion Souls: the map of every sealed life.
+const SOULS_URL = `${BASE}souls/`;
+const GUIDE_URL = `${BASE}guide.html`;
+
+// The comic, "The Debugger", in three issues, read free on Panel Haus. Each
+// cover and the three pages after it are kept with the site (public/debugger/,
+// fetched by strip-tools/get-debugger.mjs), because Panel Haus moves a comic's
+// pictures to a new address every time it is published again. p0 is the cover,
+// and page pN opens in the reader at ?p=N+1.
 const ISSUES = [
   {
+    key: "one",
     no: "One",
     name: "Hold On",
-    pages: 25,
-    url: "https://panel.haus/read/comic/the-debugger-issue-one-hold-on",
-    media: "https://media.panel.haus/pub/pub_2c7077160a5b07b0/v1",
+    edition: "new edition",
+    pages: 28,
+    size: [960, 1484],
+    url: "https://panel.haus/read/comic/the-debugger-issue-one-hold-on-new-edition",
     cover:
-      "The Debugger, issue one, Hold On: an ape’s hand and a man’s hand around a cup of coffee, the Toronto skyline and a glowing ape face in it",
+      "The Debugger, issue one, Hold On, the new edition: a linocut of a huge black ape with its pink brain showing, sitting behind a tired man in a grey hoodie who holds a paper cup in both hands",
     blurb:
-      "For 847 mornings Marcus has ridden the same streetcar beside his best friend Tay, who has never once taken a sip of the coffee Marcus brings him. Then Marcus asks one question out loud, and the whole city starts to come apart.",
+      "For 847 mornings Marcus has ridden the same streetcar beside his best friend Tay. Then he touches somebody for the first time, and the dream the whole city shares starts to crack.",
     opening: [
-      ["p1", "Toronto, 2019, 3:12 a.m. Twelve people sit in a ring of chairs around a woman at a console"],
-      ["p2", "A silver-haired woman in a red jacket tells a nervous man that whatever happens, nobody lets go"],
-      ["p3", "The count reaches three, the ring shatters, and he lets go"],
+      ["p1", "Toronto, 2019, 3:12 a.m. A woman in a lab coat stands in a ring of empty chairs: tonight twelve people will hold hands and wake up together, for one minute. Twelve go in, one comes out"],
+      ["p2", "A smiling woman takes a frightened man’s hand and tells him that if he gets scared, he should squeeze. One rule: whatever happens, nobody lets go"],
+      ["p3", "One. Two. Thr—. The clasped hands burst apart. He let go"],
     ],
   },
   {
+    key: "two",
     no: "Two",
     name: "Let Go",
+    edition: "new edition",
     pages: 32,
-    url: "https://panel.haus/read/comic/the-debugger-issue-two-let-go",
-    media: "https://media.panel.haus/pub/pub_daadf7120e4da658/v1",
+    size: [960, 1484],
+    url: "https://panel.haus/read/comic/the-debugger-issue-two-let-go-new-edition",
     cover:
-      "The Debugger, issue two, Let Go: an ape’s fist and a man’s fist crush a paper coffee cup between them, lightning running up both arms",
+      "The Debugger, issue two, Let Go, the new edition: a linocut in red, cream and black of a pale hand and a furry black hand gripping each other high above a tiny city",
     blurb:
-      "The sky is open, Kairos wants his sister back, and Marcus finds out how few of his memories are really his. The second half of the story that began in Hold On.",
+      "The sky is open, Kairos wants his sister back, and Marcus finds out he is 847 days old. A fight on a broken streetcar, a whole city waking up at once, and the one thing nobody can do alone.",
     opening: [
-      ["p1", "Marcus and the ape, hands clasped in a burst of purple light, argue about the count"],
-      ["p2", "The two of them fall over Toronto and land on the roof of a wrecked streetcar"],
-      ["p3", "A woman in scrubs stands in a ruined street among glowing figures"],
+      ["p1", "Marcus and the ape fall through a red sky, hands clasped. You said on three! I got nervous. I never held on before"],
+      ["p2", "Kairos had opened the sky. Toronto tilts under red clouds, and the two of them stand in a wrecked street. Are we dead? Worse. It’s Tuesday"],
+      ["p3", "He gave them everything back, every life, all at once. A woman in scrubs holds a man’s hand: 312 mornings, I was always in a hurry"],
     ],
   },
+  {
+    key: "three",
+    no: "Three",
+    name: "Same Again",
+    pages: 33,
+    size: [960, 960],
+    url: "https://panel.haus/read/comic/the-debugger-issue-three-same-again",
+    cover:
+      "The Debugger, issue three, Same Again: in a Beijing lane hung with red lanterns, the ape holds up a cup of coffee to a crowd of identical smiling men in brown suits",
+    blurb:
+      "Tay has gone to sit with the eleven who never let go, and Beijing is copying itself to keep them company. Marcus and Kairos take the streetcar off the map to bring him back, into a city where everyone agrees with everything.",
+    opening: [
+      ["p1", "Toronto, 2019, 3:12 a.m. Seen from above, the ring of chairs, with one seat gone dark and a voice asking where Tay’s hand is"],
+      ["p2", "Ten faces with their eyes closed sink into white, and a silver-haired woman stands alone in it asking where everybody went"],
+      ["p3", "On the streetcar the passengers’ eyes glow white, Marcus drops his coffee, and the ape counts eleven of them"],
+    ],
+  },
+];
+
+const ISSUE_PAGES = ISSUES.reduce((sum, issue) => sum + issue.pages, 0);
+const debuggerSrc = (issue, page, width) =>
+  `${BASE}debugger/${issue.key}-${page}-${width}.webp`;
+
+const ESSAYS = [
+  ["the-incubator.html", "The Incubator", "Why consciousness needs isolation"],
+  ["the-echo-problem.html", "The Echo Problem", "Love in a sovereign reality"],
+  ["the-innovation-cascade.html", "The Innovation Cascade", "When the system is ready"],
+  ["the-reunion-hypothesis.html", "The Reunion Hypothesis", "Why coming back together makes something new"],
 ];
 
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
 
-// Chapter one, "The Pattern": strong things and what they are grown in.
-const PATTERN = [
-  ["A stem cell", "a sealed niche"],
-  ["A seed", "the dark of soil"],
-  ["Wine", "a sealed vessel"],
-  ["A young company", "a protected corner"],
-  ["A child", "nine months in the dark"],
-];
-
-// Chapter one, "Three Kinds of Alone".
-const ALONE = [
-  [
-    "Social",
-    "Not enough connection, or the wrong kind. This one has a direction for repair.",
-  ],
-  [
-    "Epistemic",
-    "You say it. They nod. You can see that what arrived is not what you sent.",
-  ],
-  ["The third", "Not the absence of anything. The presence of a boundary."],
-];
-
-// Chapter two, "What Gets Shared". The book calls the two percent a sketch,
-// not a measurement.
-const SHARED = [
-  ["The shared library", "authored once, installed everywhere", 98, false],
-  ["The layer that answers to you", "call it two percent", 2, true],
-];
-
-// Chapter four: what was taken out of the game.
-const REMOVED = [
-  "No pause button",
-  "No save file to reload",
-  "No slider to turn the difficulty down",
-  "No memory of how it ends",
-  "No shortcut that keeps what you reached for",
-  "No certainty that you are free",
-];
-
-// Chapter five, "What the Model Expects".
-const EXPECTED = [
-  [
-    "1922",
-    "Clustering",
-    "Ogburn and Thomas list 148 cases of independent, simultaneous discovery. Merton later concludes that multiples are the rule and the lone discovery is the rarity.",
-  ],
-  [
-    "1900",
-    "Rediscovery",
-    "Mendel publishes the laws of inheritance in 1866 and almost nobody reads him. Three scientists rediscover them within months of each other.",
-  ],
-  [
-    "1847",
-    "Premature arrival",
-    "Semmelweis shows that washing hands saves new mothers. He has the numbers. He is rejected, and dies before germ theory makes him obviously correct.",
-  ],
-];
-
-const MULTIPLES = [
-  ["Calculus", "Newton and Leibniz", "1660s–80s"],
-  ["Oxygen", "Scheele, Priestley, and Lavoisier", "1770s"],
-  ["Photography", "Daguerre and Talbot", "1839"],
-  ["Natural selection", "Darwin and Wallace", "1858"],
-  ["Color photography", "Cros and Ducos du Hauron, the same day", "1869"],
-  ["The telephone", "Bell and Gray, the same office, the same day", "1876"],
-];
-
-// Chapter six, "What You're For".
-const SAYINGS = [
-  "Your experience isn’t a side effect of chemistry, and it isn’t an illusion to be seen through. It’s the thing the whole design exists to make.",
-  "You are not behind. There is no race.",
-  "A quiet life, fully felt, produces as much as an empire. Possibly more.",
-  "The design isn’t gentle. It’s precise.",
-];
-
-// The afterword and Appendix A.
-const LIMITS = [
-  [
-    "It can’t be proven",
-    "Nothing in the book can be tested from inside, and there is no outside to test it from. The picture you already hold has the same limit: one shared world, full of other minds, never once verified. Both fit every fact you will ever gather.",
-  ],
-  [
-    "It loses arguments",
-    "An appendix hands the floor to the traditions the book borrows from, and each of them takes it apart. The model survives none of those objections cleanly. One that defeated every challenger would have either solved philosophy or stopped listening.",
-  ],
-  [
-    "If the world goes flat",
-    "If a glass wall seems to come down between you and the dinner table, and faces start to look like masks, stop reading. Talk to someone you trust, about how you feel, not about the model. It is a real condition with real treatment.",
-  ],
-];
-
-// The six chapters of the second edition.
-const BOOK_PARTS = [
-  [
-    "The Specification",
-    "Why every consciousness is sealed, and why that is a womb, not a prison",
-  ],
-  [
-    "The Engine",
-    "Eight billion sealed realities is the cheap design. It renders from the flinch.",
-  ],
-  [
-    "Echoes",
-    "What the people in your reality are, what love is then, and grief",
-  ],
-  [
-    "The Director",
-    "Difficulty at your edge, the forgetting, and why you can’t cheat",
-  ],
-  [
-    "The Cascade",
-    "Why breakthroughs arrive in batches, and why being early looks like being wrong",
-  ],
-  [
-    "The Birth",
-    "Reunion is not a return. It’s something the whole couldn’t become without you.",
-  ],
-];
-
-const ESSAYS = [
-  {
-    part: "Part I",
-    file: "the-incubator.html",
-    title: "The Incubator",
-    subtitle: "Why Consciousness Needs Isolation",
-    summary:
-      "Everyone argues about whether we’re in a simulation. Nobody asks why each consciousness would need its own.",
-    length: "~12 min read",
-  },
-  {
-    part: "Part II",
-    file: "the-echo-problem.html",
-    title: "The Echo Problem",
-    subtitle: "Love in a Sovereign Reality",
-    summary:
-      "If your reality is yours alone, what are the people inside it? And does the answer make love more real—or less?",
-    length: "~13 min read",
-  },
-  {
-    part: "Part III",
-    file: "the-innovation-cascade.html",
-    title: "The Innovation Cascade",
-    subtitle: "When the System Is Ready",
-    summary:
-      "Breakthroughs don’t come from genius. They come from the architecture deciding it’s time. The evidence has been in plain sight for centuries.",
-    length: "~14 min read",
-  },
-  {
-    part: "Part IV — Final",
-    file: "the-reunion-hypothesis.html",
-    title: "The Reunion Hypothesis",
-    subtitle: "Why Coming Back Together Creates Something New",
-    summary:
-      "Every spiritual tradition says you’re returning to the source. What if the source is returning to something it couldn’t become without you?",
-    length: "~14 min read",
-  },
-];
+// Where the things drawn on the last page of the strip lead.
+const SPOT_URLS = {
+  book: READ_URL,
+  essays: `${BASE}${ESSAYS[0][0]}`,
+  comic: ISSUES[0].url,
+};
 
 const ROMAN = [
   [1000, "M"],
@@ -246,76 +135,119 @@ function toRoman(n) {
   return out;
 }
 
-// How far a section has scrolled through the viewport: 0 as its top enters at
-// the bottom of the screen, 1 once it has scrolled its full height. Smoothstep
-// eased so the transition starts and ends gradually.
-function sectionScrollProgress(id) {
-  const section = document.getElementById(id);
-  if (!section) return 0;
-  const rect = section.getBoundingClientRect();
-  const raw = Math.max(
-    0,
-    Math.min(1, (window.innerHeight - rect.top) / rect.height),
+// The strip: every page of the comic, one under the other with no gap. The
+// tail is the first two pages again, under the end of the lap, so the cord has
+// somewhere to go while the reader is carried back to the top.
+function Strip({ tail = false, ref }) {
+  const pages = tail ? PAGES.slice(0, 2) : PAGES;
+
+  return (
+    <div className="strip" ref={ref} aria-hidden={tail || undefined}>
+      {pages.map((page, index) => {
+        const first = !tail && index === 0;
+        return (
+          <div key={page.title} className="strip-page">
+            <img
+              src={pageSrc(index + 1)}
+              srcSet={pageSrcSet(index + 1)}
+              sizes={SIZES}
+              width={PAGE_WIDTH}
+              height={PAGE_HEIGHT}
+              alt={tail ? "" : page.alt}
+              loading={first ? "eager" : "lazy"}
+              fetchPriority={first ? "high" : undefined}
+              decoding={first ? "sync" : "async"}
+            />
+            {!tail &&
+              page.spots?.map((spot) => (
+                <a
+                  key={spot.to}
+                  className="spot"
+                  href={SPOT_URLS[spot.to]}
+                  aria-label={spot.label}
+                  title={spot.label}
+                  style={spot.at}
+                />
+              ))}
+          </div>
+        );
+      })}
+    </div>
   );
-  return raw * raw * (3 - 2 * raw);
 }
 
-// The fourteen parts. Night, dusk and slate take turns down the page.
-const PARTS = [
-  "I", "II", "III", "IV", "V", "VI", "VII",
-  "VIII", "IX", "X", "XI", "XII", "XIII", "XIV",
-];
-const toneOf = (numeral) => "abc"[PARTS.indexOf(numeral) % 3] ?? "a";
-
-// A numbered section, drawn as one night panel of the comic. On wide screens
-// the part number, title and any figure hang in the left column while the
-// caption boxes run down the right.
-function Folio({
-  id,
-  numeral,
-  kicker,
-  title,
-  lede,
-  aside,
-  layout = "",
-  backdrop,
-  children,
-}) {
+// The comic: all three issues on the rack, each with its cover and its opening
+// pages, then on to Panel Haus for the rest.
+function Rack() {
   return (
-    <section
-      id={id}
-      className={`folio folio--${toneOf(numeral)} ${layout && `folio--${layout}`}`}
-      data-folio={numeral}
-      data-title={title}
-    >
-      {backdrop}
-      <div className="folio-grid">
-        <div className="folio-side">
-          <header className="folio-head">
-            <p className="folio-no" aria-hidden="true">
-              Part {numeral}
-            </p>
-            {kicker && <p className="kicker">{kicker}</p>}
-            <h2 className="title">{title}</h2>
-          </header>
-          {lede && <p className="lede">{lede}</p>}
-          {aside}
-        </div>
-        <div className="prose">{children}</div>
+    <section className="rack">
+      <header className="rack-head">
+        <p className="tag">One comic · three issues · free</p>
+        <h2 className="shout">The Debugger</h2>
+        <p className="slip">
+          Toronto, 6:47 a.m. Same streetcar, same seat, same friend, for 847
+          mornings. Then the dream the whole city shares starts to crack.
+        </p>
+      </header>
+
+      <div className="rack-issues">
+        {ISSUES.map((issue) => {
+          const [width, height] = issue.size;
+          return (
+            <article key={issue.key} className="issue">
+              <a className="issue-cover" href={issue.url}>
+                <img
+                  src={debuggerSrc(issue, "p0", 960)}
+                  srcSet={`${debuggerSrc(issue, "p0", 480)} 480w, ${debuggerSrc(issue, "p0", 960)} 960w`}
+                  sizes="(min-width: 56rem) 20rem, 88vw"
+                  alt={issue.cover}
+                  width={width}
+                  height={height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div className="issue-body">
+                <p className="tag">
+                  Issue {issue.no} · {issue.pages} pages
+                  {issue.edition && ` · ${issue.edition}`}
+                </p>
+                <h3 className="shout">{issue.name}</h3>
+                <p className="slip">{issue.blurb}</p>
+                <div className="peek">
+                  {issue.opening.map(([page, alt]) => (
+                    <a
+                      key={page}
+                      href={`${issue.url}?p=${Number(page.slice(1)) + 1}`}
+                    >
+                      <img
+                        src={debuggerSrc(issue, page, 480)}
+                        alt={alt}
+                        width={width / 2}
+                        height={height / 2}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                  ))}
+                </div>
+                <p>
+                  <a className="press" href={issue.url}>
+                    Read issue {issue.no.toLowerCase()}
+                  </a>
+                </p>
+              </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
-  );
-}
 
-function Turn({ onClick, children }) {
-  return (
-    <button type="button" className="turn" onClick={onClick}>
-      <span className="turn-next">Next</span>
-      {children}
-      <svg viewBox="0 0 10 14" aria-hidden="true">
-        <path d="M5 0v12.5M1 8.5l4 4 4-4" />
-      </svg>
-    </button>
+      <p className="rack-note">
+        <span className="tag">
+          Free on Panel Haus · {ISSUE_PAGES} pages in all · start with Hold On
+        </span>
+      </p>
+    </section>
   );
 }
 
@@ -325,890 +257,196 @@ function Song() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="folio folio--center">
-      <div className="interlude">
-        <p className="kicker">Interlude — a song</p>
-        <h2 className="title">{SONG_TITLE}</h2>
-        <div className="film">
-          {playing ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${SONG_ID}?autoplay=1&rel=0`}
-              title={SONG_TITLE}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setPlaying(true)}
-              aria-label={`Play the song: ${SONG_TITLE}`}
-            >
-              <img
-                src={`https://i.ytimg.com/vi/${SONG_ID}/maxresdefault.jpg`}
-                alt=""
-                loading="lazy"
-              />
-              <span className="film-play">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5v14l12-7z" />
-                </svg>
-              </span>
-            </button>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// The comic: both issues on the rack, each with its cover and its opening
-// pages, then on to Panel Haus for the rest.
-function Comic() {
-  return (
-    <section className="rack">
-      <header className="rack-head">
-        <p className="kicker">Now reading · a comic in two issues</p>
-        <h2 className="title">The Debugger</h2>
-        <p className="lede">
-          Toronto, 6:47 a.m. Same streetcar, same seat, same friend. Until one
-          question gets asked out loud.
-        </p>
-      </header>
-
-      <div className="rack-issues">
-        {ISSUES.map((issue) => (
-          <article key={issue.no} className="issue">
-            <a className="issue-cover" href={issue.url}>
-              <img
-                src={`${issue.media}/p0-960.webp`}
-                srcSet={`${issue.media}/p0-480.webp 480w, ${issue.media}/p0-960.webp 960w, ${issue.media}/p0-1600.webp 1600w`}
-                sizes="(min-width: 56rem) 34rem, 92vw"
-                alt={issue.cover}
-                width="960"
-                height="960"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <div className="issue-body">
-              <p className="kicker">
-                Issue {issue.no} · {issue.pages} pages
-              </p>
-              <h3>{issue.name}</h3>
-              <p className="caption">{issue.blurb}</p>
-              <div className="strip">
-                {issue.opening.map(([page, alt]) => (
-                  <a
-                    key={page}
-                    href={`${issue.url}?p=${Number(page.slice(1)) + 1}`}
-                  >
-                    <img
-                      src={`${issue.media}/${page}-480.webp`}
-                      srcSet={`${issue.media}/${page}-480.webp 480w, ${issue.media}/${page}-960.webp 960w`}
-                      sizes="(min-width: 56rem) 11rem, 30vw"
-                      alt={alt}
-                      width="480"
-                      height="480"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
-                ))}
-              </div>
-              <p className="issue-go">
-                <a className="press" href={issue.url}>
-                  Read issue {issue.no}
-                </a>
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <p className="note">
-        Free on Panel Haus · 57 pages in all · start with Hold On
-      </p>
-    </section>
-  );
-}
-
-// One full pass of the page. Mounted twice so the scroll never ends.
-function MainContent({ loopId = "", revolution = 1, loopSignal = 0 }) {
-  const [warps, setWarps] = useState(0);
-  const [sunriseProgress, setSunriseProgress] = useState(0);
-  const [reverseSunsetProgress, setReverseSunsetProgress] = useState(0);
-
-  // The stars stretch when the device is pressed and each time the loop
-  // comes back around.
-  const warpSignal = warps + loopSignal;
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setSunriseProgress(sectionScrollProgress(`sunrise-transition${loopId}`));
-      setReverseSunsetProgress(
-        sectionScrollProgress(`reverse-sunset-transition${loopId}`),
-      );
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [loopId]);
-
-  const goTo = (sectionId) => () =>
-    document
-      .getElementById(`${sectionId}${loopId}`)
-      ?.scrollIntoView({ behavior: "smooth" });
-
-  return (
-    <>
-      {warpSignal > 0 && <div key={warpSignal} className="warp-flash" />}
-
-      {/* Title page: the cover of the issue */}
-      <header className="titlepage">
-        <StarfieldBackground warpSignal={warpSignal} />
-        <div className="cover-frame" aria-hidden="true" />
-
-        <div className="running-head" aria-hidden="true">
-          <span className="issue-box">
-            <b>SSI</b>
-            <i>2nd edition</i>
-            <em>Free</em>
-          </span>
-          <span
-            className="hud"
-            data-key="The page never ends. This counts the laps."
-            data-key-at="below"
+    <section className="song">
+      <p className="tag">A song</p>
+      <h2 className="shout">{SONG_TITLE}</h2>
+      <div className="film">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${SONG_ID}?autoplay=1&rel=0`}
+            title={SONG_TITLE}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label={`Play the song: ${SONG_TITLE}`}
           >
-            Revolution {toRoman(revolution)}
-          </span>
-        </div>
-
-        <div className="titlepage-inner">
-          <p className="titlepage-sub">The Solipsistic Simulation Incubator</p>
-          <h1>
-            <span className="t-small">Alone by</span>
-            <span className="t-not">design</span>
-          </h1>
-          <p className="titlepage-tag">and why that is the point</p>
-          {/* The page is about 2,400 words. */}
-          <p className="titlepage-note">
-            Fourteen short sections · about ten minutes · just scroll
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="warp"
-          onClick={() => setWarps((n) => n + 1)}
-          title="Stretch the stars"
-          aria-label="Stretch the stars"
-          data-key="Press it, and the stars stretch."
-          data-key-at="left"
-        >
-          <Astrolabe />
-        </button>
-      </header>
-
-      <Comic />
-
-      {/* To the reader */}
-      <div className="preface">
-        <div className="prose">
-          <p className="lede">
-            <em>This does not ask you to believe anything.</em>
-          </p>
-          <p>
-            It offers a way of looking, and invites you to spend some time
-            inside it. Not to test it. To think inside it for a while, the way
-            you might walk through a house you have no intention of buying, and
-            notice what the rooms do to you.
-          </p>
-          <div className="questions">
-            <p>How a bad morning lands from in here.</p>
-            <p>How a stranger looks.</p>
-            <p>How the quiet feels after everyone has gone home.</p>
-          </div>
-          <p>
-            One rule comes with the offer. If this way of looking ever leaves
-            you kinder to no one and superior to everyone, it’s broken. Put it
-            down.
-          </p>
-          <p className="rubric">That’s the pact.</p>
-        </div>
-        <Turn onClick={goTo("specification")}>Here is the design</Turn>
-      </div>
-
-      <Folio
-        id={`specification${loopId}`}
-        numeral="I"
-        title="The Specification"
-        lede="Why is every consciousness sealed inside its own experience, with no verifiable access to any other?"
-      >
-        <p className="lede dropcap">
-          Simulation theory has spent twenty years circling one question: are we
-          in one? The interesting question is not whether. It’s{" "}
-          <span className="rubric">why this way</span>.
-        </p>
-        <p>
-          You have never felt another person’s pain. You have watched their face
-          and inferred it. The one thing you can never prove, that anyone else
-          is in here with you, is also the one thing the whole structure seems
-          built to stop you proving.
-        </p>
-
-        <div className="statement">
-          <p>
-            That’s not a bug.{" "}
-            <span className="rubric">That’s a specification.</span>
-          </p>
-        </div>
-
-        <p>
-          Look at how strong things actually get built. Each one is grown
-          sealed, and the isolation is not incidental to the development. It is
-          the development.
-        </p>
-        <dl className="leaders">
-          {PATTERN.map(([thing, vessel]) => (
-            <div key={thing}>
-              <dt>{thing}</dt>
-              <dd>{vessel}</dd>
-            </div>
-          ))}
-        </dl>
-        <p>
-          Now look at consciousness. The hypothesis is that each one lives
-          inside its own sealed reality, an incubator calibrated for its
-          development. Not one simulation with many observers.{" "}
-          <em>Eight billion single-player games</em>, running in parallel, with
-          a synchronization layer good enough to produce the convincing
-          experience of a shared world.
-        </p>
-
-        <Turn onClick={goTo("alone")}>Three kinds of alone</Turn>
-      </Folio>
-
-      <Folio
-        id={`alone${loopId}`}
-        numeral="II"
-        title="Three Kinds of Alone"
-        lede="If the design is real, you should be able to feel it. You can. The third kind arrives at 3 a.m. after the party, when everyone has gone home and the laughter is still in the walls."
-        layout="wide"
-      >
-        <div className="triad">
-          {ALONE.map(([kind, saying]) => (
-            <div key={kind}>
-              <h3>{kind}</h3>
-              <p>{saying}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="statement statement--center">
-          <p>
-            Connection does not quiet the third one. Connection makes it louder.
-            The incubator model calls it{" "}
-            <span className="rubric">accurate perception</span>.
-          </p>
-          <p>
-            A prison and a womb are identical from the inside. Both are dark.
-            Both are confined. The difference is in the function: a prison
-            contains, a womb develops, and a womb has a term.
-          </p>
-        </div>
-
-        <Turn onClick={goTo("engine")}>The engine</Turn>
-      </Folio>
-
-      <Folio
-        id={`engine${loopId}`}
-        numeral="III"
-        title="The Engine"
-        lede="The isolation that seems cruel is computationally kind."
-      >
-        <p className="lede">
-          The first instinct is to reject the whole idea on cost. Eight billion
-          separate realities? Except{" "}
-          <span className="rubric">the math runs the other direction</span>.
-        </p>
-        <p>
-          One shared world for eight billion wills would spend almost all of its
-          effort on negotiation and almost none on experience. A universe-sized
-          committee meeting, not a universe. Game studios hit this wall decades
-          ago and found the way around it: give each player their own copy, and
-          synchronize only what truly has to match.
-        </p>
-
-        <div className="readout">
-          {SHARED.map(([layer, gloss, percent, yours]) => (
-            <div key={layer} className="measure">
-              <div className="measure-head">
-                <span>{layer}</span>
-                <span>{gloss}</span>
-              </div>
-              <div className="measure-scale">
-                <i
-                  className={yours ? "most" : undefined}
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-            </div>
-          ))}
-          <div className="measure-axis" aria-hidden="true">
-            <span>nothing</span>
-            <span>everything</span>
-          </div>
-        </div>
-
-        <p>
-          Gravity, the periodic table, the coastline of Chile: shared. What
-          isn’t shared is a thin layer on top, and that layer is rendered not
-          from what you say you believe but from what your body holds. The
-          affirmation writes to a screen that isn’t wired to anything.
-        </p>
-        <p className="rubric">The engine renders from the flinch.</p>
-
-        <Turn onClick={goTo("echoes")}>Echoes</Turn>
-      </Folio>
-
-      <Folio
-        id={`echoes${loopId}`}
-        numeral="IV"
-        title="Echoes"
-        aside={
-          <figure className="plate plate--wide">
-            <SealedWorlds />
-            <figcaption>
-              <b>Fig. I</b>Two sealed realities. In yours, she is the Echo. In
-              hers, you are.
-            </figcaption>
-          </figure>
-        }
-      >
-        <p className="lede">
-          If every consciousness lives in its own sealed reality, then the
-          people in yours need a name. Call them{" "}
-          <span className="rubric">Echoes</span>.
-        </p>
-        <p>
-          An Echo is a rendering of another consciousness, synchronized with a
-          real one living in its own sealed reality. Neither a hallucination nor
-          a game character walking a scripted loop. A window, not a mirror: the
-          partner who surprises you is surprising you with something you did not
-          generate.
-        </p>
-        <p className="aside-quote">
-          You’ve never loved a person. You’ve loved your experience of a person.
-          That isn’t a diminishment. That is all love has ever been, and it was
-          always enough.
-        </p>
-        <div className="statement">
-          <p>
-            Other people may not be real.{" "}
-            <span className="rubric">Treat them well anyway.</span>
-          </p>
-          <p>
-            You don’t know for certain what the people around you are, and
-            compassion wins in every column. In their reality, you are the
-            Echo. There are no higher souls. Only different ones.
-          </p>
-        </div>
-
-        <Turn onClick={goTo("director")}>The director</Turn>
-      </Folio>
-
-      <Folio
-        id={`director${loopId}`}
-        numeral="V"
-        title="The Director"
-        lede="Random suffering is just entropy. Calibrated suffering is curriculum. That holds for a hard year. It does not hold at every scale."
-      >
-        <p className="lede">
-          In 2008 a zombie game shipped with a hidden piece of software that
-          watched its players and kept the challenge at the edge of what they
-          could take. Now look at your own life as if{" "}
-          <span className="rubric">something like that</span> were running it.
-        </p>
-        <p>
-          The same conflict shows up wearing a new face. The boss who can’t be
-          pleased becomes the partner who can’t be pleased. Read as design, the
-          lesson wasn’t absorbed, so it respawned. And notice what was taken
-          out:
-        </p>
-
-        <ol className="struck">
-          {REMOVED.map((item) => (
-            <li key={item}>
-              <b>No</b>
-              {item.slice(2)}
-            </li>
-          ))}
-        </ol>
-
-        <div className="statement">
-          <p>
-            The Director does not get to{" "}
-            <span className="rubric">grade atrocity</span>.
-          </p>
-          <p>
-            It describes how difficulty might be distributed. It says nothing
-            about why suffering exists at all, and “your soul chose this” should
-            never be said to anyone who is hurting. The book leaves the hole
-            visible and does not paint over it.
-          </p>
-        </div>
-
-        <Turn onClick={goTo("cascade")}>The cascade</Turn>
-      </Folio>
-
-      <Folio
-        id={`cascade${loopId}`}
-        numeral="VI"
-        title="The Cascade"
-        lede="On February 14, 1876, Bell and Gray filed for the telephone at the same office on the same day. People say the idea was in the air. What kind of air does that?"
-        layout="wide"
-      >
-        <div className="entries">
-          {EXPECTED.map(([year, heading, description]) => (
-            <article key={heading}>
-              <p className="kicker">{year}</p>
-              <h3>{heading}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-
-        <table className="ledger">
-          <caption className="kicker">Independent and simultaneous</caption>
-          <tbody>
-            {MULTIPLES.map(([discovery, discoverers, date]) => (
-              <tr key={discovery}>
-                <td>{discovery}</td>
-                <td>{discoverers}</td>
-                <td>{date}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <div className="statement statement--center">
-          <p>
-            Breakthroughs aren’t invented.{" "}
-            <span className="rubric">They are released.</span>
-          </p>
-          <p>
-            The signal is system-level. The antenna is yours. And being early
-            looks exactly like being wrong.
-          </p>
-        </div>
-
-        <Turn onClick={goTo("sunrise-transition")}>What the dark produces</Turn>
-      </Folio>
-
-      {/* Sunrise transition: the horizon bends open onto the void */}
-      <section
-        id={`sunrise-transition${loopId}`}
-        className="relative overflow-hidden z-20 bg-ground"
-        style={{ height: "300vh" }}
-      >
-        <SunriseToVoid scrollProgress={sunriseProgress} />
-
-        <div className="absolute inset-0 flex items-center justify-center z-30 text-center px-6">
-          <div>
-            <h2
-              className="title transition-opacity duration-1000"
-              style={{
-                opacity: sunriseProgress > 0.3 && sunriseProgress < 0.7 ? 1 : 0,
-                textShadow: "0 0 24px rgba(255, 248, 234, 0.7)",
-              }}
-            >
-              What the Dark Produces
-            </h2>
-            <p
-              className="lede mt-4 italic transition-opacity duration-1000"
-              style={{
-                opacity: sunriseProgress > 0.5 && sunriseProgress < 0.8 ? 1 : 0,
-                textShadow: "0 0 12px rgba(255, 248, 234, 0.5)",
-              }}
-            >
-              Not knowledge. Not power. Depth.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Folio
-        id={`the-birth${loopId}`}
-        numeral="VII"
-        title="The Birth"
-        layout="still"
-        backdrop={sunriseProgress > 0.5 && <StaticStarfield />}
-        aside={
-          <figure className="plate">
-            <ObserverRings />
-            <figcaption>
-              <b>Fig. II</b>Every sealed life on its own orbit. What each one
-              builds exists nowhere else.
-            </figcaption>
-          </figure>
-        }
-      >
-        <p className="lede">
-          Every mystical tradition tells the same story. Once there was
-          oneness. It broke into pieces, the pieces forgot what they were, and
-          at the end they become one again, exactly as they were at the start.
-        </p>
-        <p>
-          It’s a beautiful story. It’s almost right. If the end of cosmic
-          history is the same state as its beginning, then the whole process
-          produced nothing: every grief, every discovery, every morning, a
-          scenic route that arrives exactly where staying home would have left
-          you.
-        </p>
-        <p>
-          No developing system works that way. Adults don’t grow back into
-          infants. What a sealed life builds is <em>depth</em>, the irreducible
-          quality of having lived something, and it is stored as what the
-          consciousness became. Becoming has no undo.
-        </p>
-        <div className="statement">
-          <p>
-            The whole didn’t fragment to remember itself.{" "}
-            <span className="rubric">
-              It fragmented to become something it couldn’t become while whole.
-            </span>
-          </p>
-          <p>
-            Reunion isn’t waking up from a dream. It’s the dreamer opening its
-            eyes and finding the dream has changed its body.
-          </p>
-        </div>
-      </Folio>
-
-      <Folio
-        numeral="VIII"
-        title="When the Signal Stops"
-        lede="Some things in the simulation hurt exactly as much as they would if none of this were true."
-      >
-        <p className="lede dropcap">
-          Three months after she died, you reach for your phone to text her
-          about something stupid. A dog in a raincoat. Your thumb is already
-          moving before the rest of you catches up, and for half a second the
-          world still has her in it.
-        </p>
-        <p>
-          That half-second is grief: a system that built itself around a
-          presence and hasn’t finished taking itself apart. “Move on” is advice
-          written by someone who doesn’t understand the machine.
-        </p>
-        <p>
-          The book holds its consolation back for three chapters, because
-          comfort that arrives too fast is only anesthetic. When it comes, it
-          is this.
-        </p>
-        <div className="statement">
-          <p>
-            Gone in your frame.{" "}
-            <span className="rubric">Present in hers.</span>
-          </p>
-          <p>
-            Whatever she built in herself is irreversible. It doesn’t go dark
-            with the slot in your reality. This doesn’t fix the grief. It was
-            never supposed to.
-          </p>
-        </div>
-      </Folio>
-
-      <Folio numeral="IX" title="What You’re For" layout="center">
-        <div className="sayings">
-          {SAYINGS.map((saying) => (
-            <p key={saying}>{saying}</p>
-          ))}
-        </div>
-      </Folio>
-
-      <Folio
-        numeral="X"
-        title="The Honest Limits"
-        aside={
-          <figure className="plate">
-            <CompassRose />
-            <figcaption>
-              <b>Fig. III</b>Where it would lose. Objections from the
-              traditions the book borrows from, all aimed at one centre.
-            </figcaption>
-          </figure>
-        }
-      >
-        <p className="lede">
-          The chapters argue. This is where the argument stops.
-        </p>
-        {LIMITS.map(([heading, text]) => (
-          <div key={heading} className="limit">
-            <h3 className="kicker">{heading}</h3>
-            <p>{text}</p>
-          </div>
-        ))}
-      </Folio>
-
-      {/* Reverse sunset transition: the same horizon, upside-down */}
-      <section
-        id={`reverse-sunset-transition${loopId}`}
-        className="relative overflow-hidden z-20 bg-ground"
-        style={{ height: "300vh" }}
-      >
-        <SunriseToVoid scrollProgress={reverseSunsetProgress} reverse={true} />
-
-        {reverseSunsetProgress > 0.3 && (
-          <div className="absolute inset-0 pointer-events-none z-0">
-            <StaticStarfield
-              opacity={Math.min(1, (reverseSunsetProgress - 0.3) / 0.4)}
+            <img
+              src={`https://i.ytimg.com/vi/${SONG_ID}/maxresdefault.jpg`}
+              alt=""
+              loading="lazy"
             />
-          </div>
+            <span className="film-play">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l12-7z" />
+              </svg>
+            </span>
+          </button>
         )}
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* The last page of the book, as a letter */}
-      <section
-        className="folio folio--b"
-        data-folio="XI"
-        data-title="Back to 3 a.m."
-      >
-        <div className="paper letter">
-          <p className="folio-no" aria-hidden="true">
-            Part XI
-          </p>
-          <h2 className="title">Back to 3 a.m.</h2>
-          <div className="prose mt-8">
-            <p>
-              The ache hasn’t gone anywhere, and it won’t. But it doesn’t read
-              the way it used to. It isn’t evidence of a broken world. It’s the
-              wall of something holding you while you learn to choose connection
-              because you want it, not because you’d fall apart without it.
-            </p>
-            <p>
-              Whether any of this is true can’t be known from in here. Time
-              spent thinking inside it tends to leave a person more present,
-              less afraid, and kinder to whoever is across the table. That’s
-              either evidence or it’s placebo, and either way it’s a better way
-              to spend the time.
-            </p>
-            <p>
-              Your incubator is running. Your Echoes carry real patterns from
-              real people. And whatever your sealed, unrepeatable life is
-              building, it’s something the whole can’t become without you.
-            </p>
-          </div>
-          <p className="signed">— from the last pages of the book</p>
-        </div>
-      </section>
+// The shelf: what the last page of the strip points at, as things that can be
+// opened. It sits where one lap ends and the next begins, and the cord runs
+// down behind it.
+function Shelf() {
+  return (
+    <div className="shelf">
+      <Rack />
 
-      <Song />
-
-      <Folio
-        numeral="XII"
-        title="The Book"
-        aside={
-          <a className="cover" href={READ_URL}>
+      <div className="doors">
+        <article className="door door--book">
+          <a className="door-cover" href={READ_URL}>
             <img
               src={ssiBookCover}
               alt="Cover of The Solipsistic Simulation Incubator, second edition, by Michael Jonsson"
+              loading="lazy"
             />
-            <span className="burst" aria-hidden="true">
-              Free!
-            </span>
-            <span className="kicker">Read it online →</span>
           </a>
-        }
-      >
-        <p className="lede">
-          The whole idea in six short chapters. Rebuilt from the ground up:
-          shorter, sharper, and honest about where it stops.
-        </p>
-        <div>
-          <p className="kicker">Second Edition</p>
-          <h3 className="title" style={{ fontSize: "2.1rem" }}>
-            The Solipsistic Simulation Incubator
-          </h3>
-        </div>
-        <p>
-          Every consciousness sealed in its own reality, not as a prison but as
-          an incubator. A book about loneliness, love, grief and difficulty, and
-          what the isolation might be building. It doesn’t ask you to believe
-          anything. It asks you to think inside it for a while and notice what
-          it does to you.
-        </p>
-        <ol className="numbered">
-          {BOOK_PARTS.map(([heading, description]) => (
-            <li key={heading}>
-              <span>
-                {heading}
-                <span className="block text-dim">{description}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p className="pt-4">
-          <a className="press" href={READ_URL}>
-            Read the book
-          </a>
-        </p>
-        <p className="note">
-          Free · about an hour to read ·{" "}
-          <a
-            className="underline"
-            href={BOOK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            PDF
-          </a>{" "}
-          (64 pages) ·{" "}
-          <a className="underline" href={EPUB_URL}>
-            EPUB
-          </a>{" "}
-          for Apple Books, Kobo and Kindle
-        </p>
-      </Folio>
-
-      <Folio
-        numeral="XIII"
-        kicker="The Incubator Series"
-        title="Go Deeper"
-        lede="Four essays on isolation, the people inside your reality, and what it might all be building toward. No theory to believe—just lenses to look through."
-        layout="wide"
-      >
-        <nav className="contents">
-          {ESSAYS.map((essay) => (
-            <a key={essay.file} href={`${import.meta.env.BASE_URL}${essay.file}`}>
-              <span className="kicker">{essay.part}</span>
-              <div>
-                <h3>{essay.title}</h3>
-                <p>{essay.subtitle}</p>
-                <p>{essay.summary}</p>
-              </div>
-              <span className="kicker">{essay.length}</span>
+          <p className="tag">The book · second edition</p>
+          <h2 className="shout">The Solipsistic Simulation Incubator</h2>
+          <p className="slip">
+            The whole idea in six short chapters. About an hour. Free.
+          </p>
+          <p>
+            <a className="press" href={READ_URL}>
+              Read the book
             </a>
-          ))}
-        </nav>
-      </Folio>
+          </p>
+          <p className="small">
+            Or take it with you:{" "}
+            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">
+              PDF
+            </a>{" "}
+            (64 pages) · <a href={EPUB_URL}>EPUB</a>
+          </p>
+        </article>
 
-      <Folio
-        numeral="XIV"
-        title="The Offer"
-        layout="center threshold"
-        backdrop={<Astrolabe className="threshold-device" />}
-      >
-        <p className="lede">That was always the offer.</p>
-        <p>Not truth. A more interesting place to think from.</p>
-        <p>
-          You can close this tab and nothing is lost. Both pictures fit every
-          fact you will ever gather, so there is nothing to settle here, and no
-          reason to try. There is only the question of which one is more
-          interesting to live in, and what each one does to the person living
-          in it.
-        </p>
-        <p className="py-4">
-          <a className="press" href={READ_URL}>
-            Read the book
-          </a>
-        </p>
-        <p className="note">
-          Or go and look at them:{" "}
-          <a className="underline" href={SOULS_URL}>
-            Ten Billion Souls
-          </a>
-          , every sealed life as a point of light. The first few can be opened
-          and read.
-        </p>
-        <p className="lede">
-          <em>
-            The finger pointing at the moon isn’t the moon, and the moon doesn’t
-            need the finger.
-          </em>
-        </p>
-      </Folio>
+        <article className="door">
+          <p className="tag">Four essays · one question each</p>
+          <h2 className="shout">Go deeper</h2>
+          <ol className="essays">
+            {ESSAYS.map(([file, title, subtitle]) => (
+              <li key={file}>
+                <a href={`${BASE}${file}`}>
+                  <b>{title}</b>
+                  <span>{subtitle}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </article>
 
-      {/* Dark space after the final content - the loop resets here */}
-      <div className="cycle">
-        <div>
-          <Astrolabe />
-          <p className="note">Around again…</p>
-        </div>
+        <article className="door">
+          <p className="tag">The map</p>
+          <h2 className="shout">Ten Billion Souls</h2>
+          <p className="slip">
+            Every sealed life as a point of light. The first few can be opened
+            and read.
+          </p>
+          <p>
+            <a className="press" href={SOULS_URL}>
+              Fly through them
+            </a>
+          </p>
+        </article>
       </div>
 
-      <footer className="colophon">
-        <p>
-          “Alone means something else entirely when the isolation is an
-          incubator, and the seal has an expiration date.”
-        </p>
-        <p className="kicker">
-          The Solipsistic Simulation Incubator · Michael Jonsson
-        </p>
-      </footer>
-    </>
+      <Song />
+
+      <p className="colophon">
+        <span className="tag">
+          The Solipsistic Simulation Incubator · Michael Jonsson ·{" "}
+          <a href={GUIDE_URL}>a guide to this site</a>
+        </span>
+      </p>
+    </div>
   );
 }
 
-const READING_SPEED = 230; // words a minute
+// The dark between laps. The horizon opens onto the stars, and at the turn
+// the stars stretch: each time the reader arrives there, and whenever the
+// ring is pressed.
+function Turn({ revolution }) {
+  const turnRef = useRef(null);
+  const [presses, setPresses] = useState(0);
+  const [arrivals, setArrivals] = useState(0);
 
-// A running head pinned to the top once the reader leaves the title page:
-// which of the fourteen sections they are in, roughly how many minutes are
-// left, and a gilt rule that fills as they go. Ticks on the rule mark where
-// each section begins. It reads only the first copy of the page, and hides
-// again past the last section so the loop back to the start stays clean.
-function RunningHead({ loopRef }) {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setArrivals((n) => n + 1),
+      { threshold: 0.5 },
+    );
+    observer.observe(turnRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="void">
+      <div className="void-sky" aria-hidden="true">
+        <StarfieldBackground warpSignal={presses + arrivals} />
+      </div>
+      <div className="horizon" aria-hidden="true">
+        <Horizon />
+      </div>
+      <div className="turn" ref={turnRef}>
+        {presses > 0 && <div key={presses} className="warp-flash" />}
+        <button
+          type="button"
+          className="warp"
+          onClick={() => setPresses((n) => n + 1)}
+          title="Stretch the stars"
+          aria-label="Stretch the stars"
+          data-key="Press it, and the stars stretch."
+          data-key-at="above"
+        >
+          <Astrolabe />
+        </button>
+        <p className="tag turn-note">Around again…</p>
+        <p
+          className="tag turn-lap"
+          data-key="The page never ends. This counts the laps."
+        >
+          Revolution {toRoman(revolution + 1)}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// A running head pinned to the top once the reader leaves the first screen:
+// which page of the strip they are on, roughly how many minutes are left, and
+// a red rule that fills as they go. Ticks on the rule mark where each page
+// begins. It hides again past the last page, so the turn stays clean.
+function RunningHead({ stripRef }) {
   const [head, setHead] = useState(null);
 
   useEffect(() => {
-    let words = [];
-
     const update = () => {
-      const root = loopRef.current;
-      if (!root) return;
-      const folios = [...root.querySelectorAll("[data-folio]")];
-      if (folios.length === 0) return;
-      if (words.length !== folios.length) {
-        words = folios.map(
-          (el) => el.innerText.split(/\s+/).filter(Boolean).length,
-        );
-      }
+      const strip = stripRef.current;
+      if (!strip) return;
+      const box = strip.getBoundingClientRect();
+      if (box.height === 0) return;
 
-      const y = window.scrollY;
-      const vh = window.innerHeight;
-      const tops = folios.map((el) => el.getBoundingClientRect().top + y);
-      const last = folios[folios.length - 1];
-      const end = tops[tops.length - 1] + last.offsetHeight - vh;
-      const progress = Math.max(0, Math.min(1, y / end));
-
-      if (y < vh * 0.6 || y > end + vh * 0.5) {
+      // How far down the strip the middle of the screen is.
+      const through = (window.innerHeight * 0.5 - box.top) / box.height;
+      if (window.scrollY < window.innerHeight * 0.6 || through >= 1) {
         setHead((h) => (h && h.shown ? { ...h, shown: false } : h));
         return;
       }
 
-      // The section whose top has passed the middle of the screen.
-      let index = 0;
-      tops.forEach((top, i) => {
-        if (top - y < vh * 0.5) index = i;
-      });
-      const current = folios[index];
-      const through = Math.max(
-        0,
-        Math.min(1, (y + vh * 0.5 - tops[index]) / current.offsetHeight),
-      );
-      const remaining =
-        words[index] * (1 - through) +
-        words.slice(index + 1).reduce((sum, n) => sum + n, 0);
-
+      const at = Math.max(0, through);
+      const index = Math.min(PAGES.length - 1, Math.floor(at * PAGES.length));
       setHead({
         shown: true,
-        numeral: current.dataset.folio,
-        title: current.dataset.title,
-        minutes: Math.round(remaining / READING_SPEED),
-        progress,
-        ticks: tops.map((top) =>
-          Math.max(0, Math.min(1, (top - vh * 0.5) / end)),
-        ),
+        index,
+        minutes: Math.round((1 - at) * MINUTES),
+        progress: at,
       });
     };
 
@@ -1219,22 +457,24 @@ function RunningHead({ loopRef }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [loopRef]);
+  }, [stripRef]);
 
   return (
     <div
-      className={`folio-head-bar ${head?.shown ? "is-shown" : ""}`}
+      className={`head-bar ${head?.shown ? "is-shown" : ""}`}
       aria-hidden="true"
     >
       {head && (
         <>
           <div
-            className="folio-head-bar-text"
+            className="head-bar-text"
             data-key="Where you are, and the minutes left."
           >
             <span>
-              <b>{head.numeral}</b>
-              <span className="folio-head-bar-title">{head.title}</span>
+              <b>
+                {head.index + 1} of {PAGES.length}
+              </b>
+              <span className="head-bar-title">{PAGES[head.index].title}</span>
             </span>
             <span>
               {head.minutes < 1
@@ -1242,9 +482,9 @@ function RunningHead({ loopRef }) {
                 : `about ${head.minutes} min left`}
             </span>
           </div>
-          <div className="folio-head-bar-rule">
-            {head.ticks.map((tick, i) => (
-              <i key={i} style={{ left: `${tick * 100}%` }} />
+          <div className="head-bar-rule">
+            {PAGES.map((page, i) => (
+              <i key={page.title} style={{ left: `${(i / PAGES.length) * 100}%` }} />
             ))}
             <span style={{ width: `${head.progress * 100}%` }} />
           </div>
@@ -1254,37 +494,21 @@ function RunningHead({ loopRef }) {
   );
 }
 
-// Phones and touch devices use slightly earlier thresholds for the loop.
-const isMobileDevice = () =>
-  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-    navigator.userAgent,
-  ) ||
-  window.innerWidth <= 768 ||
-  "ontouchstart" in window;
-
-// Infinite scroll wrapper
+// The page never ends. One lap is the strip, the shelf and the turn. Under it
+// the strip begins again, and once the reader has scrolled a whole lap they
+// are carried back by exactly that much: the same picture is under them, so
+// nothing is seen to move, and the cord never breaks.
 function App() {
-  const loopRef = useRef(null);
-  const [showDuplicate, setShowDuplicate] = useState(false);
+  const lapRef = useRef(null);
+  const stripRef = useRef(null);
   const [revolution, setRevolution] = useState(1);
 
   useEffect(() => {
     const handleScroll = () => {
-      const loopHeight = loopRef.current?.offsetHeight ?? 0;
-      if (loopHeight === 0) return;
-
-      const mobile = isMobileDevice();
-      const progress = window.scrollY / loopHeight;
-
-      // Mount a second copy of the content ahead of the reader so the page
-      // never visibly ends, then jump back to the top from the dark zone at
-      // the end of the first copy. Each jump begins a new revolution, which
-      // the title page answers with a warp.
-      setShowDuplicate(progress > (mobile ? 0.6 : 0.7));
-      if (progress >= (mobile ? 0.95 : 0.97)) {
-        window.scrollTo({ top: 0, behavior: "instant" });
-        setRevolution((n) => n + 1);
-      }
+      const lap = lapRef.current?.offsetHeight ?? 0;
+      if (lap === 0 || window.scrollY < lap) return;
+      window.scrollTo({ top: window.scrollY - lap, behavior: "instant" });
+      setRevolution((n) => n + 1);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -1292,7 +516,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip">
+    <div className="page">
       {/* The key: what is what on this page and on the site. It is drawn
           by public/key.js, and opens by itself on a first visit. */}
       <button
@@ -1305,13 +529,21 @@ function App() {
       >
         ?
       </button>
-      <RunningHead loopRef={loopRef} />
-      <div ref={loopRef}>
-        <MainContent revolution={revolution} loopSignal={revolution - 1} />
+      <RunningHead stripRef={stripRef} />
+
+      <div ref={lapRef}>
+        <main>
+          <h1 className="sr-only">
+            Alone by design, and why that is the point
+          </h1>
+          <Strip ref={stripRef} />
+        </main>
+        <div className="seam">
+          <Shelf />
+          <Turn revolution={revolution} />
+        </div>
       </div>
-      {showDuplicate && (
-        <MainContent loopId="-∞" revolution={revolution + 1} />
-      )}
+      <Strip tail />
     </div>
   );
 }

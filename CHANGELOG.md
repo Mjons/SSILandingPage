@@ -2,6 +2,25 @@
 
 What has changed on [ssi.design](https://ssi.design), newest first.
 
+## 2026-12-25
+
+- **The front page is one long picture.** *Alone by Design* is now a comic of
+  sixteen pages cut like linocut prints, in black, cream and one red, with a
+  red cord running from the first page to the last. It says what the fourteen
+  sections said, and takes the same ten minutes.
+- **The page still has no end.** Where the cord leaves the last page there is
+  a shelf with the comic, the book, the essays, the map and the song. Then
+  the horizon opens onto the stars, the stars stretch, and the cord runs into
+  the first page again.
+- On the last page the book, the essays and the comic can be pressed where
+  they are drawn.
+- **New editions of the comic.** Issues one and two of *The Debugger*, *Hold
+  On* (28 pages) and *Let Go* (32 pages), are new editions cut as linocut
+  prints. The front page, the ? card and the guide point to them. With *Same
+  Again* the comic is 93 pages.
+- The comic's covers are kept with the site. They went missing whenever an
+  issue was published again on Panel Haus.
+
 ## 2026-12-23
 
 - **The front page is a comic book.** It is drawn the way *The Debugger* is:
@@ -13,6 +32,8 @@ What has changed on [ssi.design](https://ssi.design), newest first.
   Haus, *Hold On* (25 pages) and *Let Go* (32 pages). Both sit under the
   cover of the front page with their opening pages, in place of the old
   comic. The ? card and the guide point to them.
+- **Issue three of the comic.** *Same Again* (33 pages) joins the other two
+  on the front page, so *The Debugger* is now three issues and 90 pages.
 
 ## 2026-12-11
 

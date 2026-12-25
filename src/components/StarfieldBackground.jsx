@@ -4,7 +4,7 @@ const STAR_COUNT = 500;
 const BASE_SPEED = 2;
 const WARP_SPEED = 20;
 const WARP_MS = 3000;
-const GROUND = "#0c0b09";
+const GROUND = "#0c0c0c"; // the black of the strip
 
 // Stars flying toward the viewer. Each change of `warpSignal` stretches them
 // into streaks for three seconds.
@@ -45,12 +45,12 @@ const StarfieldBackground = ({ warpSignal = 0 }) => {
       const centerX = canvas.width / 2;
       const centerY = canvas.height / 2;
 
-      // Vellum at rest, burning toward ember as the speed climbs.
+      // Cream at rest, turning the red of the cord as the speed climbs.
       const heat = Math.min(
         1,
         Math.max(0, (speed - BASE_SPEED) / (WARP_SPEED - BASE_SPEED)),
       );
-      const color = `${Math.round(233 + 22 * heat)}, ${Math.round(224 - 104 * heat)}, ${Math.round(205 - 145 * heat)}`;
+      const color = `${Math.round(243 - 39 * heat)}, ${Math.round(231 - 177 * heat)}, ${Math.round(207 - 157 * heat)}`;
       const stretching = speed > BASE_SPEED + 0.5;
 
       for (const star of stars) {

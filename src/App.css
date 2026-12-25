@@ -1,1556 +1,500 @@
 @import "tailwindcss";
 
-/* A comic book, drawn the way The Debugger is: black gutters, night panels,
-   cream caption boxes, white balloons and cyan read-outs. Flat inks and hard
-   edges only. No soft shadows, no glows, no gradients on type. */
+/* The front page is one long linocut: "Alone by Design", a strip of sixteen
+   pages with a red cord running through it. Everything round the strip is
+   dressed the way the strip is: black, paper cream and one red, flat inks and
+   hard edges. No soft shadows, no glows, no gradients on type. */
 @theme {
-  /* The gutters. The star canvases paint this colour too, so keep it. */
-  --color-ground: #0c0b09;
-  --color-ink: #07090b;
-  --color-night: #10262e;
-  --color-dusk: #1d1839;
-  --color-slate: #17222f;
-  --color-paper: #f5ecd2;
-  --color-balloon: #fdfaf0;
-  --color-vellum: #f1ecdf;
-  --color-dim: #a9bdc4;
-  --color-faint: #6f858d;
-  --color-cyan: #2fd3e3;
-  --color-magenta: #ff3d9a;
-  --color-yellow: #ffd541;
-  /* Magenta ink where it has to be read on paper. */
-  --color-rubric: #c4156b;
+  /* The black of the strip. The star canvas paints this colour too, and the
+     pictures are cut on it, so keep the three the same. */
+  --color-ground: #0c0c0c;
+  --color-ink: #141210;
+  --color-cream: #f3e7cf;
+  --color-slip: #fbf3e1;
+  --color-red: #c22a2a;
+  --color-blood: #7a0f0f;
+  --color-rose: #ffe9e2;
+  --color-dim: #a89f8c;
 
-  --font-display: "Montserrat", "Arial Black", Impact, sans-serif;
-  --font-text: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif;
-  --font-sfx: "Bangers", Impact, "Arial Black", sans-serif;
-  --font-hud: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-}
-
-:root {
-  --slant: 2.2rem;
-  --hard: rgb(0 0 0 / 0.62);
-  --hud-ground: rgb(5 12 16 / 0.82);
-  --hud-ink: #d6f3f6;
-  --hud-rule: rgb(47 211 227 / 0.3);
-}
-
-@media (max-width: 40rem) {
-  :root {
-    --slant: 1.1rem;
-  }
+  /* The strip's own three hands: the shouted titles, the cream slips, and
+     the boxes. */
+  --font-shout: "Luckiest Guy", Impact, "Arial Black", sans-serif;
+  --font-hand: "Kalam", "Comic Neue", "Comic Sans MS", cursive;
+  --font-label: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background: var(--color-ground);
   }
 
-  /* Everything is lettered: bold capitals, as in a balloon. */
   body {
     background: var(--color-ground);
-    color: var(--color-vellum);
-    font-family: var(--font-text);
+    color: var(--color-cream);
+    font-family: var(--font-label);
     font-weight: 700;
     font-size: 1.0625rem;
-    line-height: 1.42;
-    letter-spacing: 0.015em;
-    text-transform: uppercase;
+    line-height: 1.4;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--color-magenta);
-    color: var(--color-ink);
+    background: var(--color-red);
+    color: var(--color-slip);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-yellow);
+    outline: 3px solid var(--color-cream);
     outline-offset: 3px;
   }
 }
 
-/* ── Type ─────────────────────────────────────────────────────────────── */
-
-/* A read-out label: monospace in a cyan-ruled box. */
-.hud,
-.kicker,
-.folio-no,
-.titlepage-note {
-  display: inline-block;
-  width: fit-content;
-  padding: 0.3rem 0.7rem 0.28rem;
-  border: 1.5px solid var(--color-cyan);
-  background: var(--hud-ground);
-  color: var(--hud-ink);
-  font-family: var(--font-hud);
-  font-weight: 500;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  letter-spacing: 0.16em;
+.page {
+  min-height: 100vh;
+  overflow-x: clip;
 }
 
-/* Block capitals, knocked out of register in cyan and magenta. */
-.title {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
-  line-height: 0.98;
-  letter-spacing: -0.01em;
-  color: #fff;
-  text-shadow:
-    -0.05em -0.02em 0 var(--color-cyan),
-    0.05em 0.02em 0 var(--color-magenta);
-  text-wrap: balance;
-}
+/* ── The strip ────────────────────────────────────────────────────────── */
 
-.rubric,
-.title em {
-  color: var(--color-magenta);
-}
-
-.lede {
-  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
-  line-height: 1.3;
-  color: var(--color-vellum);
-  text-wrap: pretty;
-}
-
-.note {
-  font-family: var(--font-hud);
-  font-weight: 400;
-  font-size: 0.8rem;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
-  color: var(--color-dim);
-}
-
-.note a {
-  color: var(--color-cyan);
-}
-
-/* ── Caption boxes: the running text ──────────────────────────────────── */
-
-.prose > * + * {
-  margin-top: 1.15rem;
-}
-
-.prose > p,
-.caption {
-  position: relative;
-  max-width: 34rem;
-  padding: 0.8rem 1.1rem 0.85rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 6px 6px 0 var(--hard);
-  text-wrap: pretty;
-}
-
-/* They step down the panel, left then right, never quite square. */
-.prose > p:nth-of-type(odd) {
-  rotate: -0.35deg;
-}
-
-.prose > p:nth-of-type(even) {
-  margin-left: auto;
-  rotate: 0.3deg;
-}
-
-.prose > p.lede {
-  background: var(--color-yellow);
-}
-
-.prose > p .rubric,
-.caption .rubric,
-.paper .rubric {
-  color: var(--color-rubric);
-}
-
-/* A paragraph that only holds the button, or is small print, gets no box. */
-.prose > p.note,
-.prose > p:has(> .press) {
-  max-width: none;
-  margin-left: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  rotate: none;
-}
-
-.prose > p.note {
-  max-width: 34rem;
-  color: var(--color-dim);
-}
-
-.prose em {
-  font-style: italic;
-}
-
-/* A line that is shouted, not boxed. */
-.prose > p.rubric {
-  max-width: none;
-  padding: 0.4rem 0 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  rotate: -2deg;
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: clamp(2rem, 4.4vw, 3.1rem);
-  line-height: 1;
-  letter-spacing: 0.03em;
-  color: var(--color-cyan);
-  -webkit-text-stroke: 5px var(--color-ink);
-  paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--color-ink);
-  text-wrap: balance;
-}
-
-.dropcap::first-letter {
-  float: left;
-  padding: 0.04em 0.1em 0 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 3.5em;
-  line-height: 0.8;
-  color: var(--color-rubric);
-}
-
-/* The line a part turns on: a white box, hard cyan shadow. */
-.statement {
-  position: relative;
-  max-width: 40rem;
-  margin-block: 2.6rem;
-  padding: 1.4rem 1.5rem 1.3rem;
-  border: 4px solid var(--color-ink);
-  background: var(--color-balloon);
-  color: var(--color-ink);
-  box-shadow: 9px 9px 0 var(--color-cyan);
-  rotate: -0.6deg;
-}
-
-.statement p:first-child {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.4rem, 2.5vw, 2.05rem);
-  line-height: 1.06;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.statement p + p {
-  margin-top: 0.85rem;
-  font-size: 1rem;
-  line-height: 1.4;
-  color: #262b30;
-  text-wrap: pretty;
-}
-
-.statement .rubric {
-  color: var(--color-rubric);
-}
-
-.statement--center {
-  margin-inline: auto;
-  text-align: center;
-  box-shadow: 9px 9px 0 var(--color-magenta);
-  rotate: 0.5deg;
-}
-
-/* ── Balloons ─────────────────────────────────────────────────────────── */
-
-.questions p,
-.sayings p,
-.prose > p.aside-quote {
-  position: relative;
-  width: fit-content;
-  max-width: min(30rem, 100%);
-  padding: 0.95rem 1.6rem 1rem;
-  border: 3px solid var(--color-ink);
-  border-radius: 2.3rem;
-  background: var(--color-balloon);
-  color: var(--color-ink);
-  box-shadow: none;
-  rotate: none;
-  font-style: italic;
-  line-height: 1.3;
-  text-align: center;
-  text-wrap: balance;
-}
-
-/* The tail: a black wedge with a white one laid inside it. */
-.questions p::before,
-.questions p::after,
-.sayings p::before,
-.sayings p::after,
-.prose > p.aside-quote::before,
-.prose > p.aside-quote::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 2.6rem;
-  width: 1.7rem;
-  height: 1.5rem;
-  background: var(--color-ink);
-  clip-path: polygon(0 0, 100% 0, 12% 100%);
-}
-
-.questions p::after,
-.sayings p::after,
-.prose > p.aside-quote::after {
-  top: calc(100% - 1px);
-  left: calc(2.6rem + 4px);
-  width: calc(1.7rem - 10px);
-  height: calc(1.5rem - 9px);
-  background: var(--color-balloon);
-}
-
-/* Every second balloon speaks from the other side. */
-.questions p:nth-child(even),
-.sayings p:nth-child(even) {
-  margin-left: auto;
-}
-
-.questions p:nth-child(even)::before,
-.sayings p:nth-child(even)::before {
-  left: auto;
-  right: 2.6rem;
-  scale: -1 1;
-}
-
-.questions p:nth-child(even)::after,
-.sayings p:nth-child(even)::after {
-  left: auto;
-  right: calc(2.6rem + 4px);
-  scale: -1 1;
-}
-
-.questions,
-.sayings {
-  display: grid;
-  gap: 2.1rem;
-  margin-block: 2.2rem 2.6rem;
-}
-
-.sayings {
-  max-width: 44rem;
+/* One column, as wide as a phone held upright and no wider than is good to
+   read. src/strip.js tells the browser the same width. */
+.strip {
+  width: min(100%, 36rem);
   margin-inline: auto;
 }
 
-.sayings p {
-  font-size: clamp(1.1rem, 1.7vw, 1.3rem);
-}
-
-.prose > p.aside-quote {
-  margin-bottom: 2.4rem;
-}
-
-/* ── Title page: the cover ────────────────────────────────────────────── */
-
-.titlepage {
+.strip-page {
   position: relative;
-  height: 100svh;
-  min-height: 38rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5.5rem 1.5rem 4rem;
-  overflow: hidden;
-  text-align: center;
 }
 
-.titlepage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 62% 56% at 50% 50%,
-      rgb(12 11 9 / 0.55),
-      transparent 72%
-    ),
-    linear-gradient(to bottom, transparent 82%, var(--color-ground));
+/* Each page laps the one above by a hair, so no line of ground can show
+   through where the cord and the pictures cross a join. */
+.strip-page + .strip-page {
+  margin-top: -1px;
 }
 
-/* The trim line round the cover. */
-.cover-frame {
-  position: absolute;
-  inset: 0.7rem;
-  z-index: 2;
-  border: 4px solid var(--color-vellum);
-  pointer-events: none;
-}
-
-.titlepage-inner {
-  position: relative;
-  z-index: 3;
-}
-
-.titlepage-sub {
-  display: inline-block;
-  padding: 0.4rem 0.9rem 0.32rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-cyan);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(0.66rem, 1.5vw, 1.05rem);
-  letter-spacing: 0.14em;
-  rotate: -1.5deg;
-}
-
-.titlepage h1 {
-  margin-block: 1.3rem 1.1rem;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(3.6rem, min(18.5vw, 25vh), 13rem);
-  line-height: 0.84;
-  letter-spacing: -0.02em;
-  color: #fff;
-  text-shadow:
-    -0.045em -0.016em 0 var(--color-cyan),
-    0.045em 0.016em 0 var(--color-magenta);
-}
-
-.titlepage h1 span {
-  display: block;
-}
-
-.t-small {
-  font-size: 0.36em;
-  line-height: 1.25;
-  letter-spacing: 0.02em;
-}
-
-.titlepage-tag {
-  width: fit-content;
-  margin-inline: auto;
-  padding: 0.45rem 1rem 0.5rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 5px 5px 0 var(--hard);
-  font-size: clamp(1rem, 1.8vw, 1.3rem);
-  rotate: 1deg;
-}
-
-/* What the reader is in for, under the title. */
-.titlepage-note {
-  display: block;
-  margin: 1.7rem auto 0;
-  font-size: clamp(0.66rem, 1.1vw, 0.8rem);
-}
-
-/* The corner box and the lap counter. They leave room for the "?". */
-.running-head {
-  position: absolute;
-  top: 1.7rem;
-  inset-inline: 1.7rem;
-  z-index: 3;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding-right: 2.9rem;
-}
-
-.issue-box {
-  display: grid;
-  justify-items: center;
-  padding: 0.45rem 0.65rem 0.4rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  line-height: 1;
-  rotate: -3deg;
-}
-
-.issue-box b {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.55rem;
-}
-
-.issue-box i {
-  margin-top: 0.28rem;
-  font-family: var(--font-hud);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-}
-
-.issue-box em {
-  margin-top: 0.3rem;
-  padding: 0.12rem 0.45rem 0.08rem;
-  background: var(--color-ink);
-  color: var(--color-yellow);
-  font-family: var(--font-sfx);
-  font-style: normal;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
-}
-
-/* The "?" that opens the key (public/key.js), in the top right corner on
-   every screen. The running heads leave room for it. */
-.key-open {
-  position: fixed;
-  top: 1.05rem;
-  right: 1.25rem;
-  z-index: 70;
-}
-
-.warp {
-  position: absolute;
-  right: 1.9rem;
-  bottom: 1.9rem;
-  z-index: 3;
-  width: 4.5rem;
-  height: 4.5rem;
-  color: var(--color-cyan);
-  cursor: pointer;
-  transition:
-    color 0.2s,
-    scale 0.2s;
-}
-
-.warp:hover {
-  color: var(--color-magenta);
-  scale: 1.1;
-}
-
-.warp svg {
-  animation: turn 60s linear infinite;
-}
-
-.warp-flash {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  pointer-events: none;
-  background: #fff;
-  animation: warp-flash 0.7s ease-out forwards;
-}
-
-/* ── The running head that follows the reader down the page ───────────── */
-
-.folio-head-bar {
-  position: fixed;
-  top: 0;
-  inset-inline: 0;
-  z-index: 60;
-  padding: 0.75rem 1.4rem 0;
-  background: var(--color-ink);
-  pointer-events: none;
-  opacity: 0;
-  translate: 0 -0.75rem;
-  transition:
-    opacity 0.4s,
-    translate 0.4s;
-}
-
-.folio-head-bar.is-shown {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.folio-head-bar-text {
-  display: flex;
-  padding-right: 2.9rem;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--font-hud);
-  font-weight: 500;
-  font-size: 0.76rem;
-  letter-spacing: 0.14em;
-  color: var(--color-dim);
-}
-
-.folio-head-bar-text b {
-  margin-right: 0.9em;
-  font-weight: 600;
-  color: var(--color-magenta);
-}
-
-.folio-head-bar-title {
-  color: var(--color-vellum);
-}
-
-.folio-head-bar-text > span {
-  white-space: nowrap;
-}
-
-.folio-head-bar-text > span:first-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.folio-head-bar-rule {
-  position: relative;
-  height: 3px;
-  margin: 0.65rem -1.4rem 0;
-  background: rgb(47 211 227 / 0.22);
-}
-
-.folio-head-bar-rule > span {
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  background: var(--color-cyan);
-}
-
-.folio-head-bar-rule > span::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  width: 6px;
-  height: 9px;
-  background: var(--color-magenta);
-}
-
-.folio-head-bar-rule > i {
-  position: absolute;
-  top: -3px;
-  width: 1.5px;
-  height: 3px;
-  background: var(--color-cyan);
-}
-
-@media (max-width: 36rem) {
-  .folio-head-bar {
-    padding-inline: 1rem;
-  }
-
-  .folio-head-bar-rule {
-    margin-inline: -1rem;
-  }
-
-  .folio-head-bar-text {
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-  }
-}
-
-/* ── The rack: both issues of The Debugger ────────────────────────────── */
-
-.rack {
-  position: relative;
-  max-width: 78rem;
-  margin-inline: auto;
-  padding: clamp(3rem, 6vw, 5rem) 1.5rem clamp(4.5rem, 8vw, 6.5rem);
-}
-
-.rack-head {
-  max-width: 46rem;
-  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
-  text-align: center;
-}
-
-.rack-head .title {
-  margin-top: 1rem;
-  font-size: clamp(2.6rem, 9vw, 6.6rem);
-  line-height: 0.9;
-}
-
-.rack-head .lede {
-  margin-top: 1.3rem;
-}
-
-.rack-issues {
-  display: grid;
-  gap: 4.5rem 3.5rem;
-}
-
-@media (min-width: 56rem) {
-  .rack-issues {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.issue {
-  display: grid;
-  gap: 2.2rem;
-  align-content: start;
-}
-
-.issue-cover {
-  display: block;
-  border: 4px solid var(--color-ink);
-  outline: 3px solid var(--color-vellum);
-  box-shadow: 13px 13px 0 var(--color-cyan);
-  rotate: -1.6deg;
-  transition:
-    rotate 0.2s,
-    translate 0.2s;
-}
-
-.issue:nth-child(even) .issue-cover {
-  box-shadow: 13px 13px 0 var(--color-magenta);
-  rotate: 1.4deg;
-}
-
-.issue-cover:hover {
-  rotate: 0deg;
-  translate: 0 -4px;
-}
-
-.issue-cover img,
-.strip img {
+.strip-page img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.issue-body {
-  display: grid;
-  gap: 1rem;
-  justify-items: start;
+/* A part of a page that can be pressed. Nothing is drawn until it is
+   pointed at: the picture already says what it is. */
+.spot {
+  position: absolute;
+  z-index: 1;
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s;
 }
 
-.issue h3 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+.spot:hover,
+.spot:focus-visible {
+  outline-color: var(--color-cream);
+}
+
+/* ── The strip's lettering, for the things round it ───────────────────── */
+
+/* A shouted title. The black edge cuts it clear of the cord behind. */
+.shout {
+  font-family: var(--font-shout);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.16em var(--color-ground);
+  paint-order: stroke fill;
+}
+
+/* A cream slip of paper with a few words on it. */
+.slip {
+  padding: 0.6rem 0.95rem 0.5rem;
+  border: 3px solid var(--color-ink);
+  background: var(--color-slip);
+  color: var(--color-ink);
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+/* A black box with a cream edge: a label. */
+.tag {
+  display: inline-block;
+  padding: 0.34rem 0.75rem 0.28rem;
+  border: 2px solid var(--color-cream);
+  background: var(--color-ground);
+  color: var(--color-cream);
+  font-size: 0.86rem;
+  line-height: 1.3;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tag a {
+  border-bottom: 2px solid var(--color-red);
+}
+
+.tag a:hover {
   color: #fff;
-  text-shadow:
-    -0.05em -0.02em 0 var(--color-cyan),
-    0.05em 0.02em 0 var(--color-magenta);
+  border-bottom-color: var(--color-cream);
 }
 
-.issue .caption {
-  max-width: none;
+/* The one thing that looks like a button: a red box. */
+.press {
+  display: inline-block;
+  padding: 0.62rem 1.25rem 0.5rem;
+  border: 3px solid var(--color-cream);
+  background: var(--color-blood);
+  color: var(--color-rose);
+  font-size: 1.14rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
 }
 
-/* The opening pages, three to a tier. */
-.strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
-  width: 100%;
-  margin-top: 0.4rem;
+.press:hover,
+.press:focus-visible {
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
 
-.strip a {
-  border: 2px solid var(--color-vellum);
-  transition: translate 0.2s;
+.small {
+  font-size: 0.92rem;
+  color: var(--color-dim);
 }
 
-.strip a:hover {
-  translate: 0 -4px;
+.small a {
+  color: var(--color-cream);
+  border-bottom: 2px solid var(--color-red);
 }
 
-.issue-go {
-  margin-top: 0.7rem;
+.small a:hover {
+  border-bottom-color: var(--color-cream);
 }
 
-.rack > .note {
-  margin-top: 3.5rem;
-  text-align: center;
-}
+/* ── The seam: where one lap ends and the next begins ─────────────────── */
 
-/* ── Panels: the preface and the fourteen parts ───────────────────────── */
-
-.folio,
-.preface {
-  --tone: var(--color-night);
-  --dot: rgb(47 211 227 / 0.2);
+.seam {
   position: relative;
   isolation: isolate;
-  max-width: 78rem;
-  margin-inline: auto;
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 4rem);
-  background: var(--tone);
-  /* Each panel is cut on the slant, and the next one sits close under it,
-     so the gutters run at an angle down the page. */
-  clip-path: polygon(
-    0 0,
-    100% var(--slant),
-    100% 100%,
-    0 calc(100% - var(--slant))
-  );
 }
 
-.folio + .folio,
-.preface + .folio,
-.rack + .preface {
-  margin-top: calc(0.7rem - var(--slant));
-}
-
-.folio--b,
-.preface {
-  --tone: var(--color-dusk);
-  --dot: rgb(255 61 154 / 0.2);
-}
-
-.folio--c {
-  --tone: var(--color-slate);
-  --dot: rgb(241 236 223 / 0.14);
-}
-
-/* Screen tone, fading in from two corners. */
-.folio::before,
-.preface::before {
+/* The cord. It leaves the last page in the middle and enters the first in
+   the middle, so here it runs straight down between them, as thick as it is
+   drawn: 7 of the page's 450. It passes behind whatever is on the shelf. */
+.seam::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  top: -1px;
+  bottom: -1px;
+  left: 50%;
+  z-index: 1;
+  width: min(100%, 36rem);
+  translate: -50% 0;
+  background: linear-gradient(
+    to right,
+    transparent calc(50% - 0.7778%),
+    var(--color-red) calc(50% - 0.7778%),
+    var(--color-red) calc(50% + 0.7778%),
+    transparent calc(50% + 0.7778%)
+  );
   pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    var(--dot) 1.4px,
-    transparent 1.8px
-  );
-  background-size: 11px 11px;
-  mask-image: linear-gradient(
-    155deg,
-    #000 0,
-    transparent 34%,
-    transparent 68%,
-    rgb(0 0 0 / 0.8) 100%
-  );
 }
 
-.folio-grid {
+/* ── The shelf ────────────────────────────────────────────────────────── */
+
+.shelf {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
-  gap: 2.5rem;
+  gap: clamp(6rem, 16vw, 10rem);
+  padding: clamp(5rem, 14vw, 9rem) 1.25rem clamp(6rem, 16vw, 10rem);
+}
+
+.shelf > * {
+  width: 100%;
   max-width: 68rem;
   margin-inline: auto;
 }
 
-.folio-no {
-  margin-bottom: 1.1rem;
-  letter-spacing: 0.22em;
+/* The rack: the issues of The Debugger. */
+.rack-head {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
 }
 
-.folio-head .kicker {
+.rack-head .shout {
+  font-size: clamp(3.2rem, 13vw, 7rem);
+}
+
+.rack-head .slip {
+  max-width: 34rem;
+}
+
+.rack-issues {
+  display: grid;
+  gap: 4.5rem 2.75rem;
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+/* Each issue stands on its own patch of ground, so the cord goes behind it
+   and shows only in the gaps. */
+.issue {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  background: var(--color-ground);
+}
+
+.issue-cover {
   display: block;
-  margin-bottom: 0.9rem;
 }
 
-.folio-head + .lede {
-  margin-top: 1.4rem;
-}
-
-@media (min-width: 64rem) {
-  .folio-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 4.5rem;
-    align-items: start;
-  }
-
-  .folio--wide .folio-grid,
-  .folio--center .folio-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3.5rem;
-  }
-
-  .folio--wide .folio-side {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 4.5rem;
-    align-items: end;
-  }
-}
-
-@media (min-width: 64rem) and (min-height: 46rem) {
-  .folio:not(.folio--wide, .folio--center, .folio--still) .folio-side {
-    position: sticky;
-    top: 5rem;
-  }
-}
-
-.folio--center {
-  text-align: center;
-}
-
-.folio--center .folio-no,
-.folio--center .kicker {
-  margin-inline: auto;
-}
-
-.folio--center .prose > p {
-  margin-inline: auto;
-}
-
-.preface {
-  text-align: center;
-}
-
-.preface .prose {
-  position: relative;
-  z-index: 1;
-  max-width: 40rem;
-  margin-inline: auto;
-}
-
-.preface .prose > p {
-  margin-inline: auto;
-}
-
-.preface > .turn {
-  position: relative;
-  z-index: 1;
-}
-
-/* ── Controls ─────────────────────────────────────────────────────────── */
-
-/* The one thing that looks like a button: a yellow price box. */
-.press {
-  display: inline-block;
-  padding: 0.8rem 1.6rem 0.66rem;
-  border: 4px solid var(--color-ink);
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  box-shadow: 6px 6px 0 var(--color-magenta);
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-align: center;
-  rotate: -1.5deg;
-  cursor: pointer;
-  transition:
-    translate 0.12s,
-    box-shadow 0.12s;
-}
-
-.press:hover {
-  translate: 3px 3px;
-  box-shadow: 3px 3px 0 var(--color-magenta);
-}
-
-/* Turning the page: the "next" box at the foot of a panel. */
-.turn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-top: 2.8rem;
-  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
-  border: 2px solid var(--color-vellum);
-  background: var(--color-ink);
-  color: var(--color-vellum);
-  font-size: 0.95rem;
-  line-height: 1.2;
-  letter-spacing: 0.015em;
-  text-align: left;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 0.2s;
-}
-
-.turn:hover {
-  border-color: var(--color-yellow);
-}
-
-.turn-next {
-  padding: 0.18rem 0.5rem 0.1rem;
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: 1.15rem;
-  line-height: 1;
-  letter-spacing: 0.07em;
-}
-
-.turn svg {
-  flex: none;
-  width: 0.7rem;
-  height: 1rem;
-  fill: none;
-  stroke: var(--color-cyan);
-  stroke-width: 2;
-}
-
-/* ── Plates: the line figures, each in a panel of its own ─────────────── */
-
-.plate {
-  position: relative;
-  max-width: 23rem;
-  margin: 2.2rem 1rem 0 0;
-  padding: 1.2rem;
-  border: 3px solid var(--color-vellum);
-  background: #050c10;
-}
-
-.plate--wide {
-  max-width: none;
-}
-
-.engraving {
+.issue-cover img {
   display: block;
   width: 100%;
   height: auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  color: var(--color-cyan);
+  border: 3px solid var(--color-cream);
+  box-shadow: 10px 10px 0 var(--color-red);
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
 }
 
-.engraving * {
-  vector-effect: non-scaling-stroke;
+.issue-cover:hover img,
+.issue-cover:focus-visible img {
+  translate: 4px 4px;
+  box-shadow: 6px 6px 0 var(--color-red);
 }
 
-.engraving text {
-  fill: var(--color-vellum);
-  stroke: none;
-  font-family: var(--font-hud);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.engraving .mark {
-  fill: var(--color-magenta);
-  stroke: none;
-}
-
-/* The caption hangs off the corner of the panel. */
-.plate figcaption {
-  margin: 1rem -2.2rem -2.2rem 1.5rem;
-  padding: 0.6rem 0.8rem 0.65rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 5px 5px 0 var(--hard);
-  font-size: 0.9rem;
-  line-height: 1.3;
-}
-
-.plate figcaption b {
-  margin-right: 0.6em;
-  font-family: var(--font-hud);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--color-rubric);
-}
-
-/* ── Read-outs: lists and tables ──────────────────────────────────────── */
-
-.leaders,
-.ledger,
-.readout,
-.numbered {
-  padding: 0.9rem 1.1rem;
-  border: 1.5px solid var(--color-cyan);
-  background: var(--hud-ground);
-  color: var(--hud-ink);
-  font-family: var(--font-hud);
-  font-weight: 500;
-  font-size: 0.86rem;
-  letter-spacing: 0.06em;
-}
-
-.leaders > div {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding-block: 0.5rem;
-}
-
-.leaders > div + div {
-  border-top: 1px solid var(--hud-rule);
-}
-
-.leaders dt {
-  flex: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.leaders dt::after {
-  content: "";
-  flex: 1;
-  min-width: 1rem;
-  border-bottom: 2px dotted var(--hud-rule);
-  translate: 0 -0.25em;
-}
-
-.leaders dd {
-  text-align: right;
-  color: var(--color-cyan);
-}
-
-.numbered {
-  counter-reset: item;
-}
-
-.numbered li {
-  counter-increment: item;
+.issue-body {
   display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  padding-block: 0.6rem;
-  color: #fff;
+  gap: 0.9rem;
+  justify-items: start;
+  align-content: start;
 }
 
-.numbered li + li {
-  border-top: 1px solid var(--hud-rule);
+.issue-body .shout {
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
 }
 
-.numbered li::before {
-  content: counter(item, decimal-leading-zero);
-  color: var(--color-magenta);
+/* The three pages after the cover. */
+.peek {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
 }
 
-.numbered .text-dim {
-  margin-top: 0.2rem;
+.peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-cream);
+  transition: border-color 0.15s;
+}
+
+.peek a:hover img,
+.peek a:focus-visible img {
+  border-color: var(--color-red);
+}
+
+.rack-note {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+  text-align: center;
+}
+
+@media (min-width: 56rem) {
+  .rack-issues {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Two of the covers are tall and one is square. They all stand on one
+     line, and so do the pages and the buttons under them. */
+  .issue-cover {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 960 / 1484;
+  }
+
+  .issue-body {
+    grid-template-rows: auto auto 1fr auto auto;
+    align-content: stretch;
+  }
+
+  .issue-body .slip {
+    align-self: start;
+  }
+
+  .peek {
+    align-self: end;
+  }
+}
+
+/* The doors: the book, the essays and the map. Each is a black card, so the
+   cord goes behind it. */
+.doors {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.door {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  align-content: start;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.5rem 1.7rem;
+  border: 3px solid var(--color-cream);
+  background: var(--color-ground);
+}
+
+.door .shout {
+  font-size: clamp(2rem, 7vw, 2.5rem);
+  -webkit-text-stroke: 0;
+}
+
+.door-cover {
+  width: 9.5rem;
+}
+
+.door-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--color-cream);
+  box-shadow: 7px 7px 0 var(--color-red);
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+}
+
+.door-cover:hover img,
+.door-cover:focus-visible img {
+  translate: 3px 3px;
+  box-shadow: 4px 4px 0 var(--color-red);
+}
+
+.door--book .door-cover {
+  margin-bottom: 0.6rem;
+}
+
+.essays {
+  display: grid;
+  width: 100%;
+  counter-reset: essay;
+}
+
+.essays a {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  padding: 0.7rem 0 0.6rem;
+  border-top: 2px solid rgb(243 231 207 / 0.3);
+  counter-increment: essay;
+}
+
+.essays li:last-child a {
+  border-bottom: 2px solid rgb(243 231 207 / 0.3);
+}
+
+.essays a::before {
+  content: counter(essay);
+  grid-row: span 2;
+  font-family: var(--font-shout);
   font-weight: 400;
-  letter-spacing: 0.03em;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--color-red);
 }
 
-/* What was taken out of the game: six small panels, each struck "no". */
-.struck {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-}
-
-.struck li {
-  padding: 0.7rem 0.85rem 0.8rem;
-  border: 2px solid var(--color-vellum);
-  background: #050c10;
+.essays b {
+  font-size: 1.12rem;
   line-height: 1.25;
 }
 
-.struck b {
-  display: block;
-  width: fit-content;
-  margin-bottom: 0.3rem;
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: 2.3rem;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
-  color: var(--color-magenta);
-  rotate: -5deg;
-}
-
-.struck li:nth-child(even) b {
-  color: var(--color-cyan);
-  rotate: 4deg;
-}
-
-/* Small titled panels: the three kinds of alone, the three cases, the
-   three limits. A tab sits on the top edge of each. */
-.triad,
-.entries {
-  display: grid;
-  gap: 2.2rem 1.6rem;
-}
-
-@media (min-width: 48rem) {
-  .triad,
-  .entries {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.triad > div,
-.entries article,
-.limit {
-  position: relative;
-  padding: 1.7rem 1.1rem 1.1rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 6px 6px 0 var(--hard);
-  text-align: left;
-}
-
-.triad h3,
-.entries .kicker,
-.limit .kicker {
-  position: absolute;
-  top: -1rem;
-  left: 0.8rem;
-  padding: 0.22rem 0.6rem 0.12rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: 1.15rem;
-  line-height: 1.1;
-  letter-spacing: 0.07em;
-  rotate: -2deg;
-}
-
-.triad p {
-  font-size: 1.12rem;
-  line-height: 1.3;
-}
-
-/* The third kind is the dark one. */
-.triad > div:last-child {
-  border-color: var(--color-vellum);
-  background: #050c10;
-  color: var(--color-vellum);
-}
-
-.triad > div:last-child h3 {
-  background: var(--color-magenta);
-}
-
-.entries h3 {
-  margin-bottom: 0.45rem;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.3rem;
-  line-height: 1.05;
-}
-
-.entries p:last-child {
+.essays span {
+  font-family: var(--font-hand);
   font-size: 0.98rem;
-  line-height: 1.35;
-}
-
-.limit p {
-  line-height: 1.38;
-}
-
-.limit + .limit {
-  margin-top: 2rem;
-}
-
-/* The last limit is the one that matters to someone's health. */
-.limit:last-child {
-  background: var(--color-yellow);
-}
-
-.limit:last-child .kicker {
-  background: var(--color-ink);
-  color: var(--color-yellow);
-}
-
-.ledger {
-  width: 100%;
-  margin-top: 3.2rem;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-/* The table's caption is plain read-out text, not a box of its own. */
-.ledger caption {
-  display: table-caption;
-  width: auto;
-  padding: 0 0 0.7rem;
-  border: 0;
-  background: none;
-  color: var(--color-cyan);
-  text-align: left;
-}
-
-.ledger td {
-  padding: 0.55rem 1.2rem 0.55rem 0;
-  vertical-align: baseline;
-}
-
-.ledger tr + tr td {
-  border-top: 1px solid var(--hud-rule);
-}
-
-.ledger td:first-child {
-  color: #fff;
-  white-space: nowrap;
-}
-
-.ledger td:nth-child(2) {
-  width: 100%;
-  font-weight: 400;
-}
-
-.ledger td:last-child {
-  padding-right: 0;
-  text-align: right;
-  white-space: nowrap;
-  color: var(--color-cyan);
-}
-
-.ledger tr:last-child td {
-  color: var(--color-magenta);
-}
-
-@media (max-width: 40rem) {
-  .leaders,
-  .ledger,
-  .readout,
-  .numbered {
-    font-size: 0.74rem;
-    letter-spacing: 0.03em;
-  }
-
-  .ledger,
-  .ledger tbody {
-    display: block;
-  }
-
-  .ledger tr {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    padding-block: 0.55rem;
-  }
-
-  .ledger tr + tr {
-    border-top: 1px solid var(--hud-rule);
-  }
-
-  .ledger td,
-  .ledger tr + tr td {
-    padding: 0;
-    border: 0;
-  }
-
-  .ledger td:nth-child(2) {
-    grid-column: 1 / -1;
-    order: 3;
-  }
-}
-
-/* A ruled scale from nothing to everything. */
-.measure + .measure {
-  margin-top: 1.5rem;
-}
-
-.measure-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.2rem 1rem;
-}
-
-.measure-head span:first-child {
-  color: #fff;
-}
-
-.measure-head span:last-child {
-  font-weight: 400;
+  line-height: 1.3;
   color: var(--color-dim);
 }
 
-.measure-scale {
-  position: relative;
-  height: 16px;
-  margin-top: 0.55rem;
-  border: 1.5px solid var(--hud-rule);
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0,
-    transparent calc(10% - 1.5px),
-    var(--hud-rule) calc(10% - 1.5px),
-    var(--hud-rule) 10%
-  );
+.essays a:hover b,
+.essays a:focus-visible b {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
 }
 
-.measure-scale i {
-  position: absolute;
-  inset-block: 2px;
-  left: 2px;
-  max-width: calc(100% - 4px);
-  background: var(--color-cyan);
-}
-
-.measure-scale i.most {
-  min-width: 6px;
-  background: var(--color-magenta);
-}
-
-.measure-axis {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.5rem;
-  font-weight: 400;
-  color: var(--color-faint);
-}
-
-/* The four essays: four more issues on the rack. */
-.contents {
+/* The song. */
+.song {
   display: grid;
-  gap: 2.4rem 1.8rem;
-  text-align: left;
-}
-
-@media (min-width: 48rem) {
-  .contents {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.contents a {
-  position: relative;
-  display: block;
-  padding: 1.8rem 1.2rem 1.15rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 8px 8px 0 var(--color-cyan);
-  transition:
-    translate 0.12s,
-    box-shadow 0.12s;
-}
-
-.contents a:nth-child(4n + 2),
-.contents a:nth-child(4n + 3) {
-  box-shadow: 8px 8px 0 var(--color-magenta);
-}
-
-.contents a:hover {
-  translate: 4px 4px;
-  box-shadow: 4px 4px 0 var(--color-cyan);
-}
-
-.contents a:nth-child(4n + 2):hover,
-.contents a:nth-child(4n + 3):hover {
-  box-shadow: 4px 4px 0 var(--color-magenta);
-}
-
-.contents .kicker:first-child {
-  position: absolute;
-  top: -1rem;
-  left: 0.8rem;
-  padding: 0.22rem 0.6rem 0.12rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: 1.15rem;
-  line-height: 1.1;
-  letter-spacing: 0.07em;
-  rotate: -2deg;
-}
-
-.contents h3 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-
-.contents h3 + p {
-  margin-top: 0.4rem;
-  color: var(--color-rubric);
-}
-
-.contents h3 + p + p {
-  margin-top: 0.6rem;
-  font-size: 0.98rem;
-  line-height: 1.36;
-}
-
-.contents .kicker:last-child {
-  margin-top: 1rem;
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-/* ── Paper: the letter laid over a panel ──────────────────────────────── */
-
-.paper {
-  position: relative;
-  z-index: 1;
-  border: 4px solid var(--color-ink);
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow: 12px 12px 0 var(--color-magenta);
-}
-
-.letter {
+  justify-items: center;
+  gap: 1.1rem;
   max-width: 44rem;
-  margin-inline: auto;
-  padding: clamp(1.8rem, 5vw, 4rem);
-  rotate: 0.5deg;
+  text-align: center;
 }
 
-.letter .title {
-  color: var(--color-ink);
-  text-shadow: 0.05em 0.03em 0 var(--color-cyan);
-}
-
-.letter .prose > p {
-  max-width: none;
-  margin-left: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  rotate: none;
-  font-style: italic;
-  font-size: 1.12rem;
-  line-height: 1.45;
-}
-
-.letter .signed {
-  margin-top: 2.4rem;
-  text-align: right;
-  font-family: var(--font-hud);
-  font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-}
-
-/* ── The song, the book, the threshold, end matter ────────────────────── */
-
-.interlude {
-  position: relative;
-  z-index: 1;
-  max-width: 56rem;
-  margin-inline: auto;
-}
-
-.interlude .kicker {
-  margin: 0 auto 1.1rem;
+/* The title stands on its own ground, so the cord does not show between
+   its letters. */
+.song .shout {
+  padding: 0.5rem 1rem 0.2rem;
+  background: var(--color-ground);
+  font-size: clamp(1.9rem, 6.5vw, 3rem);
+  -webkit-text-stroke: 0;
 }
 
 .film {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  margin: 2.8rem 0.8rem 0.8rem 0;
-  border: 4px solid var(--color-ink);
-  outline: 3px solid var(--color-vellum);
-  background: #000;
-  box-shadow: 13px 13px 0 var(--color-cyan);
+  border: 3px solid var(--color-cream);
+  background: var(--color-ground);
+  box-shadow: 10px 10px 0 var(--color-red);
 }
 
+.film iframe,
 .film button,
-.film iframe {
+.film img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
+.film img {
+  object-fit: cover;
+}
+
 .film button {
   cursor: pointer;
-}
-
-.film img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.85;
-  transition: opacity 0.3s;
-}
-
-.film button:hover img {
-  opacity: 1;
 }
 
 .film-play {
@@ -1559,160 +503,278 @@
   left: 50%;
   display: grid;
   place-items: center;
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 4.6rem;
+  height: 4.6rem;
+  border: 3px solid var(--color-cream);
+  background: var(--color-blood);
   translate: -50% -50%;
-  border: 4px solid var(--color-ink);
-  border-radius: 50%;
-  background: var(--color-yellow);
-  box-shadow: 5px 5px 0 var(--color-ink);
-  transition: scale 0.2s;
-}
-
-.film button:hover .film-play {
-  scale: 1.08;
+  transition: background 0.12s;
 }
 
 .film-play svg {
   width: 2.1rem;
+  height: 2.1rem;
+  fill: var(--color-rose);
+  transition: fill 0.12s;
+}
+
+.film button:hover .film-play,
+.film button:focus-visible .film-play {
+  background: var(--color-cream);
+}
+
+.film button:hover .film-play svg,
+.film button:focus-visible .film-play svg {
   fill: var(--color-ink);
-  translate: 2px 0;
 }
 
-.cover {
+.colophon {
+  text-align: center;
+}
+
+/* ── The dark between laps: the horizon, then the turn ────────────────── */
+
+.void {
   position: relative;
-  display: block;
-  width: fit-content;
-  max-width: calc(100% - 2.6rem);
-  margin-top: 2.6rem;
+  /* The stars end where the dark ends, and do not follow the next lap down. */
+  overflow: clip;
 }
 
-.cover img {
-  max-width: 100%;
-  max-height: 46vh;
-  width: auto;
-  height: auto;
-  border: 4px solid var(--color-ink);
-  outline: 3px solid var(--color-vellum);
-  box-shadow: 11px 11px 0 var(--color-cyan);
-  rotate: -2deg;
-  transition:
-    rotate 0.2s,
-    translate 0.2s;
-}
-
-.cover:hover img {
-  rotate: 0deg;
-  translate: 0 -4px;
-}
-
-.cover .kicker {
-  display: block;
-  margin-top: 2rem;
-}
-
-/* A price burst on the corner of the book. */
-.burst {
+/* The stars thin out before the strip begins again, so the first page stands
+   on plain ground on every lap. */
+.void::after {
+  content: "";
   position: absolute;
-  top: -2rem;
-  right: -2.6rem;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 6.2rem;
-  height: 6.2rem;
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  clip-path: polygon(
-    50% 0%, 58.2% 13.9%, 71.7% 5%, 73.1% 21.1%, 89.1% 18.8%, 83.3% 33.9%,
-    98.7% 38.9%, 87% 50%, 98.7% 61.1%, 83.3% 66.1%, 89.1% 81.2%, 73.1% 78.9%,
-    71.7% 95%, 58.2% 86.1%, 50% 100%, 41.8% 86.1%, 28.3% 95%, 26.9% 78.9%,
-    10.9% 81.2%, 16.7% 66.1%, 1.3% 61.1%, 13% 50%, 1.3% 38.9%, 16.7% 33.9%,
-    10.9% 18.8%, 26.9% 21.1%, 28.3% 5%, 41.8% 13.9%
-  );
-  font-family: var(--font-sfx);
-  font-weight: 400;
-  font-size: 1.5rem;
-  letter-spacing: 0.05em;
-  rotate: 12deg;
+  inset: auto 0 0;
+  z-index: 0;
+  height: 45vh;
+  background: linear-gradient(to bottom, transparent, var(--color-ground) 92%);
+  pointer-events: none;
 }
 
-.threshold {
+/* The stars stay put behind the horizon and the turn while both scroll by. */
+.void-sky {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
   overflow: hidden;
 }
 
-.threshold-device {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+/* The horizon is drawn three screens tall and scrolled through, which is
+   what makes its lines stretch. */
+.horizon {
+  position: relative;
   z-index: 0;
-  width: min(92vw, 48rem);
-  translate: -50% -50%;
-  opacity: 0.16;
-  pointer-events: none;
-  animation: turn 240s linear infinite;
+  height: 300vh;
 }
 
-.cycle {
+.horizon-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.turn {
+  position: relative;
+  z-index: 2;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
   height: 100vh;
   text-align: center;
 }
 
-.cycle .engraving {
-  width: 5rem;
-  margin: 0 auto 1.5rem;
-  animation: turn 30s linear infinite;
+/* The ring that stretches the stars. The cord runs through its middle. */
+.warp {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  color: var(--color-cream);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    scale 0.2s;
 }
 
-.cycle .note {
-  font-family: var(--font-sfx);
-  font-size: 2.2rem;
-  letter-spacing: 0.06em;
-  color: var(--color-vellum);
+.warp:hover,
+.warp:focus-visible {
+  color: #fff;
+  scale: 1.1;
 }
 
-/* The indicia: small print at the foot of the issue. */
-.colophon {
-  padding: 3rem 1.5rem;
-  border-top: 4px solid var(--color-vellum);
-  text-align: center;
+.warp svg {
+  animation: turn 60s linear infinite;
 }
 
-.colophon p:first-child {
-  max-width: 40rem;
-  margin-inline: auto;
-  font-style: italic;
+.engraving {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.engraving * {
+  vector-effect: non-scaling-stroke;
+}
+
+.turn-note {
+  font-family: var(--font-shout);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.warp-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: var(--color-slip);
+  animation: warp-flash 0.7s ease-out forwards;
+}
+
+/* ── The running head that follows the reader down the strip ──────────── */
+
+.head-bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 60;
+  padding: 0.7rem 1.4rem 0;
+  background: var(--color-ground);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 -0.75rem;
+  transition:
+    opacity 0.4s,
+    translate 0.4s;
+}
+
+.head-bar.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.head-bar-text {
+  display: flex;
+  padding-right: 2.9rem;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   color: var(--color-dim);
 }
 
-.colophon p:last-child {
-  margin: 1.2rem auto 0;
+.head-bar-text b {
+  margin-right: 0.9em;
+  color: var(--color-red);
+}
+
+.head-bar-title {
+  color: var(--color-cream);
+}
+
+.head-bar-text > span {
+  white-space: nowrap;
+}
+
+.head-bar-text > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head-bar-rule {
+  position: relative;
+  height: 4px;
+  margin: 0.6rem -1.4rem 0;
+  background: rgb(243 231 207 / 0.2);
+}
+
+.head-bar-rule > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background: var(--color-red);
+}
+
+.head-bar-rule > i {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 4px;
+  background: rgb(243 231 207 / 0.45);
+}
+
+@media (max-width: 36rem) {
+  .head-bar {
+    padding-inline: 1rem;
+  }
+
+  .head-bar-rule {
+    margin-inline: -1rem;
+  }
+
+  .head-bar-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
 }
 
 /* ── The key (public/key.js draws it; here it is dressed for this page) ── */
+
+/* The "?" that opens it, in the top right corner on every screen. The
+   running head leaves room for it. */
+.key-open {
+  position: fixed;
+  top: 0.8rem;
+  right: 1.25rem;
+  z-index: 70;
+}
+
+/* On a phone the strip fills the screen, so it keeps to the corner. */
+@media (max-width: 36rem) {
+  .key-open {
+    top: 0.45rem;
+    right: 0.45rem;
+  }
+
+  body .key-open {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1rem;
+  }
+}
 
 body .key-open {
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border: 2px solid var(--color-cyan);
+  border: 2px solid var(--color-cream);
   border-radius: 0;
-  background: var(--color-ink);
-  color: var(--color-cyan);
-  font: 600 1.05rem/1 var(--font-hud);
+  background: var(--color-ground);
+  color: var(--color-cream);
+  font: 700 1.15rem/1 var(--font-label);
 }
 
 body .key-open:hover,
 body .key-open:focus-visible {
-  border-color: var(--color-yellow);
-  color: var(--color-yellow);
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-ink);
 }
 
 body dialog.key {
-  font: 700 0.95rem/1.4 var(--font-text);
-  color: var(--color-vellum);
+  font: 700 1rem/1.4 var(--font-label);
+  color: var(--color-cream);
 }
 
 body .key-caps,
@@ -1721,11 +783,18 @@ body .key-legend b,
 body .key-kicker,
 body .key-foot,
 body .key-moves dt {
-  font-family: var(--font-hud);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-label);
+  font-weight: 700;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--color-cyan);
+  color: var(--color-red);
+}
+
+body .key-label span,
+body .key-legend span,
+body .key-lede {
+  font-family: var(--font-hand);
+  font-style: normal;
 }
 
 body .key-foot,
@@ -1734,28 +803,34 @@ body .key-foot a {
 }
 
 body .key-foot a {
-  border-bottom-color: var(--color-cyan);
+  border-bottom: 2px solid var(--color-red);
+}
+
+body .key-foot a:hover,
+body .key-foot a:focus-visible {
+  color: var(--color-cream);
 }
 
 body .key-num,
 body .key-legend i {
   border-radius: 0;
-  background: var(--color-magenta);
-  font: 600 0.78rem/1 var(--font-hud);
+  background: var(--color-red);
+  color: var(--color-slip);
+  font: 700 0.82rem/1 var(--font-label);
 }
 
 body .key-panel {
-  border: 4px solid var(--color-vellum);
-  background: var(--color-ink);
-  box-shadow: 9px 9px 0 var(--color-magenta);
+  border: 3px solid var(--color-cream);
+  background: var(--color-ground);
+  box-shadow: 9px 9px 0 var(--color-red);
 }
 
 body .key-panel h2 {
-  font: 900 1.9rem/1 var(--font-display);
-  color: #fff;
-  text-shadow:
-    -0.05em -0.02em 0 var(--color-cyan),
-    0.05em 0.02em 0 var(--color-magenta);
+  margin-top: 0.45rem;
+  font: 400 2.3rem/1 var(--font-shout);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-cream);
 }
 
 body .key-lede {
@@ -1764,49 +839,50 @@ body .key-lede {
 
 body .key-map li,
 body .key-map li:last-child {
-  border-color: var(--hud-rule);
+  border-color: rgb(243 231 207 / 0.25);
 }
 
 body .key-map a,
 body .key-map button {
-  font: 900 1.02rem/1.3 var(--font-display);
-  text-transform: uppercase;
-  color: #fff;
+  font: 700 1.1rem/1.3 var(--font-label);
+  color: var(--color-cream);
 }
 
 body .key-map a:hover,
 body .key-map button:hover,
 body .key-map a:focus-visible,
 body .key-map button:focus-visible {
-  color: var(--color-yellow);
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
 }
 
 body .key-map span {
-  font-family: var(--font-hud);
+  font-family: var(--font-hand);
   font-weight: 400;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.9rem;
   color: var(--color-dim);
 }
 
 body .key-map span::before {
-  border-bottom-color: var(--hud-rule);
+  border-bottom-color: rgb(243 231 207 / 0.3);
 }
 
 body .key-go {
-  padding: 0.6rem 1.2rem 0.5rem;
-  border: 3px solid var(--color-ink);
-  background: var(--color-yellow);
-  color: var(--color-ink);
-  box-shadow: 4px 4px 0 var(--color-magenta);
-  font: 400 1.3rem/1 var(--font-sfx);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0.6rem 1.25rem 0.5rem;
+  border: 3px solid var(--color-cream);
+  background: var(--color-blood);
+  color: var(--color-rose);
+  font: 700 1.1rem/1.2 var(--font-label);
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 body .key-go:hover,
 body .key-go:focus-visible {
-  background: #fff;
+  background: var(--color-cream);
   color: var(--color-ink);
 }
 
@@ -1820,7 +896,7 @@ body .key-go:focus-visible {
 
 @keyframes warp-flash {
   from {
-    opacity: 0.9;
+    opacity: 0.85;
   }
 
   to {
@@ -1829,10 +905,12 @@ body .key-go:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .warp svg,
-  .threshold-device,
-  .cycle .engraving {
+  .warp svg {
     animation: none;
+  }
+
+  .warp-flash {
+    display: none;
   }
 }
 
@@ -1847,9 +925,9 @@ body .key-go:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #24424b;
+  background: #3a352d;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-cyan);
+  background: var(--color-cream);
 }
