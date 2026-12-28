@@ -169,6 +169,29 @@
   color: var(--color-ink);
 }
 
+/* The other way into the book: the audiobook. A black box, with the mark of
+   where it plays. */
+.press--listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--color-ground);
+  color: var(--color-cream);
+}
+
+.press--listen svg {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+.door-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
 .small {
   font-size: 0.92rem;
   color: var(--color-dim);

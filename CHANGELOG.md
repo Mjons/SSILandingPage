@@ -2,6 +2,12 @@
 
 What has changed on [ssi.design](https://ssi.design), newest first.
 
+## 2026-12-28
+
+- **The audiobook.** The book can be listened to on Spotify. There is a
+  "Listen on Spotify" button beside "Read the book" on the front page, and
+  the ? card and the guide link to it.
+
 ## 2026-12-25
 
 - **The front page is one long picture.** *Alone by Design* is now a comic of
