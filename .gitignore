@@ -26,3 +26,9 @@ docs/money/
 
 # The full Impasto Bestiary (about 400 MB of art) stays local
 impasto-bestiary/
+
+# The Tuesday calendar: the key, the list of what is coming, and the covers
+# the build unlocks. This repo is public, so only the sealed ones are kept.
+calendar/plain/
+public/tuesday/days.json
+public/tuesday/covers/
