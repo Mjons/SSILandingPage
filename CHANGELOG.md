@@ -2,6 +2,13 @@
 
 What has changed on [ssi.design](https://ssi.design), newest first.
 
+## 2026-12-31
+
+- **Every Day Is Tuesday.** A calendar at [ssi.design/tuesday](https://ssi.design/tuesday/)
+  opens one cover of *The Debugger*, Issue One, every day at 12:47 pm Toronto
+  until 29 January. Each cover leads to that day's edition: the same words,
+  drawn in a new way. The ? card links to it.
+
 ## 2026-12-28
 
 - **The audiobook.** The book can be listened to on Spotify. There is a

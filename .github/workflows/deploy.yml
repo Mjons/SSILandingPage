@@ -5,6 +5,14 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # The Tuesday calendar (calendar/README.md) opens one cover a day at 12:47 pm
+  # Toronto. GitHub often starts late, so the first run starts early and waits.
+  schedule:
+    - cron: "32 17 31 12 *"
+    - cron: "7 18 31 12 *"
+    - cron: "32 17 1-29 1 *"
+    - cron: "7 18 1-29 1 *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,22 +40,27 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Open today's cover
+        env:
+          CALENDAR_KEY: ${{ secrets.CALENDAR_KEY }}
+        run: node calendar/reveal.mjs ${{ github.event_name == 'schedule' && '--wait' || '' }}
+
       - name: Build
         run: npm run build
 
       - name: Setup Pages
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
-    # Pull requests only build; only pushes to main publish the site.
-    if: github.event_name == 'push'
+    # Pull requests only build; only main is published.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

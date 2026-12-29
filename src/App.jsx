@@ -24,6 +24,7 @@ const EPUB_URL = `${BASE}the-solipsistic-simulation-incubator-second-edition.epu
 const READ_URL = `${BASE}read.html`;
 // Ten Billion Souls: the map of every sealed life.
 const SOULS_URL = `${BASE}souls/`;
+const TUESDAY_URL = `${BASE}tuesday/`;
 const GUIDE_URL = `${BASE}guide.html`;
 // The book read aloud: the audiobook, on Spotify.
 const SPOTIFY_URL = "https://open.spotify.com/show/2KJnZvngFVZZijCGch5kBj";
@@ -190,6 +191,11 @@ function Rack() {
         <p className="slip">
           Toronto, 6:47 a.m. Same streetcar, same seat, same friend, for 847
           mornings. Then the dream the whole city shares starts to crack.
+        </p>
+        <p>
+          <a className="press" href={TUESDAY_URL}>
+            Issue one, a new look every day
+          </a>
         </p>
       </header>
 

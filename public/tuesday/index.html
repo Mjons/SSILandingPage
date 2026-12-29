@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Every Day Is Tuesday: The Debugger, thirty mornings</title>
+    <meta name="description" content="One comic, drawn thirty ways. A new cover opens every day at 12:47 pm Toronto, from 31 December to 29 January." />
+    <meta name="theme-color" content="#f6eddd" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Every Day Is Tuesday" />
+    <meta property="og:description" content="Marcus has lived this day 846 times. You get the next 30." />
+    <meta property="og:url" content="https://ssi.design/tuesday/" />
+    <meta property="og:image" content="https://ssi.design/tuesday/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ssi.design/tuesday/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/tuesday/titan-one.woff2" crossorigin />
+    <link rel="stylesheet" href="/tuesday/tuesday.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Every day is Tuesday.</h1>
+        <p class="lede">Marcus has lived this day 846 times. <span>You get the next 30.</span></p>
+        <p class="clock" id="clock"><span id="clock-words">A new morning, every day at 12:47 pm Toronto</span><b id="clock-time" role="timer"></b></p>
+      </header>
+
+      <ol class="week" aria-hidden="true"><li>Tue</li><li>Tue</li><li>Tue</li><li>Tue</li><li>Tue</li><li>Tue</li></ol>
+      <ol class="days" id="days"></ol>
+      <p class="says" id="says" role="status"></p>
+      <noscript><p class="lede">The calendar needs JavaScript. The comic does not: <a href="https://panel.haus/read">panel.haus/read</a></p></noscript>
+
+      <footer>
+        <p><b>The Debugger, Issue One.</b> The same words every morning. A new look every morning. Free to read.</p>
+        <p class="ways"><a href="https://panel.haus/read">Read on Panel Haus</a><a href="/">Why the day repeats</a></p>
+        <p class="small">Made in Panel Haus.</p>
+      </footer>
+    </main>
+    <script src="/tuesday/tuesday.js" defer></script>
+  </body>
+</html>
