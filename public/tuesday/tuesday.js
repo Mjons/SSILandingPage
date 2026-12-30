@@ -1,5 +1,6 @@
 // The Tuesday calendar. days.json is written when the site is built, and holds
-// only the mornings that have come: see calendar/README.md.
+// only the mornings that have come: see calendar/README.md. A closed card
+// shows its cover blurred; the sharp one arrives with its morning.
 (() => {
   const READ = "https://panel.haus/read";
   const SEEN = "ssi.tuesday.seen";
@@ -43,7 +44,12 @@
     b.setAttribute("aria-label", `Morning ${d.morning}, ${date(d, "long")}: still closed`);
     const when = el("span", "when");
     when.append(el("b", "", d.morning), date(d, "short"));
-    b.append(d.n === 30 ? el("span", "mark mark--all", "ALL") : el("span", "mark", "?"), when);
+    // A blurred glimpse of the cover: its colours, not its drawing.
+    const veil = el("img", "veil");
+    veil.src = `/tuesday/blur/${d.morning}.webp`;
+    veil.alt = "";
+    veil.addEventListener("error", () => veil.remove());
+    b.append(veil, d.n === 30 ? el("span", "mark mark--all", "ALL") : el("span", "mark", "?"), when);
     b.addEventListener("click", () => {
       $("says").textContent = late ? "This morning is running late. So is Marcus."
         : d.n === 30 ? "The last morning. All of them at once."

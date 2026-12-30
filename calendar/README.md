@@ -2,16 +2,16 @@
 
 Thirty mornings of *The Debugger*, Issue One. One cover opens a day at 12:47 pm Toronto, 31 December 2026 to 29 January 2027, and links to that day's edition on Panel Haus.
 
-**Nothing gives the next cover away.** This repository is public, so the covers, style names and links of the days ahead are stored locked in `sealed/`. The build opens only the days that are due.
+**A closed card shows its cover blurred, and nothing more.** This repository is public, so the covers, style names and links of the days ahead are stored locked in `sealed/`. The build opens only the days that are due. The blurred pictures in `public/tuesday/blur/` are public from the start: they are small and soft enough to show a cover's colours but not its drawing or its title.
 
 ## Once
 Add the key in `calendar/plain/key.txt` to the repository on GitHub: Settings, Secrets and variables, Actions, New repository secret, name `CALENDAR_KEY`. Keep a copy of the file: without it the sealed days cannot be opened.
 
 ## When an edition is finished, or its link is known
-1. `python3 calendar/covers.py <folder with the covers>` makes the web sizes.
+1. `python3 calendar/covers.py <folder with the covers>` makes the web sizes and the blurred picture.
 2. Put its style and link in `calendar/plain/days.json`.
 3. `node calendar/seal.mjs`
-4. Commit `calendar/sealed/` and merge it to `main` before the day.
+4. Commit `calendar/sealed/` and `public/tuesday/blur/`, and merge them to `main` before the day.
 
 A day without a link opens panel.haus/read. A day without a cover stays closed and says so.
 

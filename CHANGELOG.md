@@ -8,6 +8,8 @@ What has changed on [ssi.design](https://ssi.design), newest first.
   opens one cover of *The Debugger*, Issue One, every day at 12:47 pm Toronto
   until 29 January. Each cover leads to that day's edition: the same words,
   drawn in a new way. The ? card links to it.
+- **All thirty covers are in.** Each closed card shows its cover blurred,
+  under a ? and its date. The sharp cover arrives with its morning.
 
 ## 2026-12-28
 

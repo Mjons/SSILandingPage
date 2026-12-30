@@ -28,7 +28,8 @@ docs/money/
 impasto-bestiary/
 
 # The Tuesday calendar: the key, the list of what is coming, and the covers
-# the build unlocks. This repo is public, so only the sealed ones are kept.
+# the build unlocks. This repo is public, so only the sealed ones are kept,
+# with the blurred pictures in public/tuesday/blur/.
 calendar/plain/
 public/tuesday/days.json
 public/tuesday/covers/

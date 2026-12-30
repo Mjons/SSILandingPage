@@ -22,10 +22,12 @@ ol { list-style: none; }
 
 .day { position: relative; aspect-ratio: 1989 / 3075; }
 .day > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 3px solid var(--ink); background: var(--card); color: inherit; }
-.day button { font: inherit; cursor: pointer; }
-.mark { position: absolute; inset: 0 0 18%; display: grid; place-items: center; font-size: clamp(2.2rem, 7.4vw, 5rem); transition: transform 0.2s; }
+.day button { font: inherit; cursor: pointer; overflow: hidden; }
+/* A closed card: its cover, blurred, under a ? and a paper slip with the date. */
+.veil { position: absolute; inset: 0; }
+.mark { position: absolute; inset: 0 0 22%; display: grid; place-items: center; color: var(--paper); font-size: clamp(2.2rem, 7.4vw, 5rem); -webkit-text-stroke: 0.16em var(--ink); paint-order: stroke fill; text-shadow: 0.07em 0.07em 0 var(--ink); transition: transform 0.2s; }
 .mark--all { font-size: clamp(1.4rem, 4.6vw, 3rem); }
-.when { position: absolute; inset: auto 0 6%; line-height: 1.15; text-align: center; font-size: clamp(0.72rem, 1.5vw, 0.95rem); }
+.when { position: absolute; inset: auto 0 0; padding: 0.3em 0 0.4em; border-top: 3px solid var(--ink); background: var(--paper); line-height: 1.15; text-align: center; font-size: clamp(0.72rem, 1.5vw, 0.95rem); }
 .when b { display: block; font: 400 clamp(0.95rem, 2.2vw, 1.4rem)/1.1 "Titan One", sans-serif; }
 .day img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .today > * { outline: 5px solid var(--red); outline-offset: 0; }
