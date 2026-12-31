@@ -102,8 +102,38 @@ const ESSAYS = [
   ["the-reunion-hypothesis.html", "The Reunion Hypothesis", "Why coming back together makes something new"],
 ];
 
+// The song is hidden for now: its video felt out of place on the shelf, and
+// the posters stand there instead. Set this to true to bring it back under them.
+const SHOW_SONG = false;
 const SONG_ID = "TpAgK3RIP6c";
 const SONG_TITLE = "Ten Billion Worlds and One of Them’s Mine";
+
+// Three posters for The Debugger, where the song was. The pictures are kept
+// with the site (public/posters/): two small sizes for the page, and the whole
+// poster to open and save. The second one reads Hold On one way up and Let Go
+// the other, so it can be turned over; "turned" is the whole poster that way up.
+const POSTERS = [
+  {
+    key: "still-tuesday",
+    name: "Still Tuesday",
+    alt: "Poster, Still Tuesday: an ape in a grey hoodie, his pink brain showing, stands by a red streetcar and holds up a picture of himself holding the same picture, each one drawn in a different style",
+  },
+  {
+    key: "hold-on",
+    name: "Hold On, Let Go",
+    turned: "let-go",
+    alt: "Poster, Hold On: the ape leans down from a rooftop and grips the hand of a dark-haired man reaching up from a second city that hangs upside down below, with a yellow burst where the hands meet",
+    altTurned:
+      "The same poster turned over, Let Go: now the man is on top, and the ape hangs from his hand below",
+  },
+  {
+    key: "847-mornings",
+    name: "847 Mornings",
+    alt: "Poster, 847 Mornings: the ape roaring, built out of hundreds of small picture tiles. Same streetcar. Same two coffees.",
+  },
+];
+const posterSrc = (name, width) =>
+  `${BASE}posters/${name}${width ? `-${width}.webp` : ".jpg"}`;
 
 // Where the things drawn on the last page of the strip lead.
 const SPOT_URLS = {
@@ -300,6 +330,63 @@ function Song() {
   );
 }
 
+// One poster. Pressing it opens the whole picture, to save or to share.
+function Poster({ poster }) {
+  const [turned, setTurned] = useState(false);
+  const up = turned ? poster.turned : poster.key;
+
+  return (
+    <figure className={turned ? "poster poster--turned" : "poster"}>
+      <a
+        className="poster-art"
+        href={posterSrc(up)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src={posterSrc(poster.key, 960)}
+          srcSet={`${posterSrc(poster.key, 480)} 480w, ${posterSrc(poster.key, 960)} 960w`}
+          sizes="(min-width: 56rem) 20rem, 88vw"
+          alt={turned ? poster.altTurned : poster.alt}
+          width={1200}
+          height={1800}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      {poster.turned && (
+        <button
+          type="button"
+          className="press"
+          onClick={() => setTurned((was) => !was)}
+        >
+          {turned ? "Turn it back" : "Turn it over"}
+        </button>
+      )}
+    </figure>
+  );
+}
+
+// The posters, at the end of the shelf.
+function Posters() {
+  return (
+    <section className="posters">
+      <header className="posters-head">
+        <p className="tag">The Debugger · three posters</p>
+        <h2 className="shout">For the wall</h2>
+      </header>
+      <div className="posters-wall">
+        {POSTERS.map((poster) => (
+          <Poster key={poster.key} poster={poster} />
+        ))}
+      </div>
+      <p className="posters-note">
+        <span className="tag">Press one to open it full size · save it, share it</span>
+      </p>
+    </section>
+  );
+}
+
 // The shelf: what the last page of the strip points at, as things that can be
 // opened. It sits where one lap ends and the next begins, and the cord runs
 // down behind it.
@@ -377,7 +464,9 @@ function Shelf() {
         </article>
       </div>
 
-      <Song />
+      <Posters />
+
+      {SHOW_SONG && <Song />}
 
       <p className="colophon">
         <span className="tag">

@@ -10,6 +10,10 @@ What has changed on [ssi.design](https://ssi.design), newest first.
   drawn in a new way. The ? card links to it.
 - **All thirty covers are in.** Each closed card shows its cover blurred,
   under a ? and its date. The sharp cover arrives with its morning.
+- **Three posters where the song was.** The song's video felt out of place
+  on the shelf, so it is hidden. In its place are three posters for The
+  Debugger: Still Tuesday, Hold On / Let Go, and 847 Mornings. Pressing one
+  opens it full size, and the middle one can be turned over.
 
 ## 2026-12-28
 

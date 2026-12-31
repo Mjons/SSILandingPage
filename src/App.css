@@ -476,6 +476,75 @@
   text-underline-offset: 0.2em;
 }
 
+/* The posters: three in a row, each in a frame like the covers on the rack. */
+.posters-head {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.posters-head .shout {
+  font-size: clamp(3rem, 12vw, 6rem);
+}
+
+.posters-wall {
+  display: grid;
+  gap: 3.5rem 2.75rem;
+  align-items: start;
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+@media (min-width: 56rem) {
+  .posters-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.poster {
+  display: grid;
+  gap: 1.6rem;
+  justify-items: center;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+/* The frame stays where it is. Only the picture inside it turns. */
+.poster-art {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid var(--color-cream);
+  background: var(--color-ground);
+  box-shadow: 10px 10px 0 var(--color-red);
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+}
+
+.poster-art:hover,
+.poster-art:focus-visible {
+  translate: 4px 4px;
+  box-shadow: 6px 6px 0 var(--color-red);
+}
+
+.poster-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: rotate 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.poster--turned .poster-art img {
+  rotate: 180deg;
+}
+
+.posters-note {
+  margin-top: clamp(3rem, 8vw, 4.5rem);
+  text-align: center;
+}
+
 /* The song. */
 .song {
   display: grid;
@@ -930,6 +999,10 @@ body .key-go:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .warp svg {
     animation: none;
+  }
+
+  .poster-art img {
+    transition: none;
   }
 
   .warp-flash {
