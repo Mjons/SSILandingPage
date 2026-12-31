@@ -10,6 +10,16 @@ What has changed on [ssi.design](https://ssi.design), newest first.
   drawn in a new way. The ? card links to it.
 - **All thirty covers are in.** Each closed card shows its cover blurred,
   under a ? and its date. The sharp cover arrives with its morning.
+- **One shot, eight looks.** Under the title of The Debugger there is now a
+  wide picture of the ape breaking out of a comic panel, cut into eight
+  slanted strips, each drawn a different way. Point at a strip, or tap it,
+  and its look takes the whole picture. Left alone, the looks take turns.
+- **How "Every day is Tuesday" goes, in three steps.** Under the picture:
+  what opens today, what happens every day after, and where to go next. The
+  words follow the calendar, so they say which look is open today.
+- **The key puts the launch first.** The card that opens on a first visit
+  now starts with Every day is Tuesday, and it opens once more for people
+  who have already seen the old one.
 - **Three posters where the song was.** The song's video felt out of place
   on the shelf, so it is hidden. In its place are three posters for The
   Debugger: Still Tuesday, Hold On / Let Go, and 847 Mornings. Pressing one

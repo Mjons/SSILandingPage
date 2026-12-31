@@ -247,6 +247,8 @@
 
 .shelf > * {
   width: 100%;
+  /* Something wide inside, like the eight looks, slides. It does not push. */
+  min-width: 0;
   max-width: 68rem;
   margin-inline: auto;
 }
@@ -265,6 +267,114 @@
 
 .rack-head .slip {
   max-width: 34rem;
+}
+
+/* One shot, eight looks. The board is the whole drawing, three wide to one
+   high, and everything on it is laid over everything else. On a phone it is
+   wider than the screen and slides sideways. */
+.looks {
+  margin: clamp(1.5rem, 4vw, 2.5rem) -1.25rem 0;
+}
+
+@media (min-width: 56rem) {
+  /* Wider than the rack, as wide as the screen allows. */
+  .looks {
+    --looks-width: min(100vw - 3.5rem, 86rem);
+    margin-inline: calc((100% - var(--looks-width)) / 2);
+  }
+}
+
+.looks-pan {
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.looks-pan::-webkit-scrollbar {
+  display: none;
+}
+
+.looks-board {
+  position: relative;
+  width: 100%;
+  min-width: 46rem;
+  aspect-ratio: 3 / 1;
+}
+
+.looks-frame,
+.look,
+.look-pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.look {
+  transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.look-pick {
+  z-index: 4;
+  cursor: pointer;
+}
+
+.look-pick:focus-visible {
+  outline: none;
+}
+
+/* How it goes: three slips in a row. */
+.flow {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.flow .shout {
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+}
+
+.flow-steps {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 24rem;
+  margin-block: 0.4rem;
+  counter-reset: step;
+  text-align: left;
+}
+
+.flow-steps li {
+  position: relative;
+  padding-left: 3.3rem;
+  counter-increment: step;
+}
+
+.flow-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  translate: 0 -50%;
+  font-family: var(--font-shout);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--color-red);
+}
+
+.flow-steps b {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 56rem) {
+  .flow-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 62rem;
+  }
 }
 
 .rack-issues {
@@ -1001,7 +1111,8 @@ body .key-go:focus-visible {
     animation: none;
   }
 
-  .poster-art img {
+  .poster-art img,
+  .look {
     transition: none;
   }
 

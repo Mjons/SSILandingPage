@@ -95,6 +95,37 @@ const ISSUE_PAGES = ISSUES.reduce((sum, issue) => sum + issue.pages, 0);
 const debuggerSrc = (issue, page, width) =>
   `${BASE}debugger/${issue.key}-${page}-${width}.webp`;
 
+// "Every day is Tuesday": issue one in a new look every day, at /tuesday/.
+// These three numbers are the calendar's own (calendar/reveal.mjs).
+const LOOKS_START = Date.parse("2026-12-31T17:47:00Z"); // 12:47 pm in Toronto
+const LOOKS_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const looksOpen = (now) =>
+  Math.max(0, Math.min(LOOKS_DAYS, Math.floor((now - LOOKS_START) / DAY_MS) + 1));
+
+// One shot, eight looks: one action shot of the ape drawn eight ways, shown
+// through eight slanted strips (public/looks/, cut by strip-tools/looks.py).
+// The numbers are that script's drawing board, 3000 wide: the panel starts 60
+// in, each strip is 360 wide, and the strips lean, so a strip's edge is
+// further right at the top of the board than at the bottom.
+const LOOKS = 8;
+const lookEdge = (along) => [(60 + along + 126.5) / 30, (60 + along - 123.5) / 30];
+const lookShape = (from, to) => {
+  const [top0, bottom0] = lookEdge(from);
+  const [top1, bottom1] = lookEdge(to);
+  return `polygon(${top0}% 0, ${top1}% 0, ${bottom1}% 100%, ${bottom0}% 100%)`;
+};
+// The first and last strips run off the ends of the board. "line" leaves the
+// black line between two strips.
+const lookStrip = (i, line) =>
+  lookShape(
+    i === 0 ? -500 : i * 360 + line,
+    i === LOOKS - 1 ? 3400 : (i + 1) * 360 - line,
+  );
+const LOOK_STRIPS = Array.from({ length: LOOKS }, (_, i) => lookStrip(i, 3.6));
+const LOOK_HITS = Array.from({ length: LOOKS }, (_, i) => lookStrip(i, 0));
+const LOOK_WHOLE = lookShape(-500, 3400);
+
 const ESSAYS = [
   ["the-incubator.html", "The Incubator", "Why consciousness needs isolation"],
   ["the-echo-problem.html", "The Echo Problem", "Love in a sovereign reality"],
@@ -210,6 +241,160 @@ function Strip({ tail = false, ref }) {
   );
 }
 
+// One shot, eight looks. Each look is the whole picture, shown through its own
+// slanted strip. Point at a strip, or tap it, and its look takes the whole
+// picture. Left alone, the looks take turns.
+function Looks() {
+  const panRef = useRef(null);
+  const timerRef = useRef(0);
+  const [seen, setSeen] = useState(false);
+  const [chosen, setChosen] = useState(null);
+  const [turn, setTurn] = useState({ look: -1, on: false });
+  const shown = chosen ?? (turn.on ? turn.look : null);
+
+  // The look before this one stays just under it while it draws back.
+  const [trail, setTrail] = useState({ now: null, was: null });
+  if (trail.now !== shown) setTrail({ now: shown, was: trail.now });
+
+  // On a phone the picture is wider than the screen and slides sideways. It
+  // starts in the middle, on the ape.
+  useEffect(() => {
+    const pan = panRef.current;
+    pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+    const observer = new IntersectionObserver(
+      ([entry]) => setSeen(entry.isIntersecting),
+      { threshold: 0.4 },
+    );
+    observer.observe(pan);
+    return () => {
+      observer.disconnect();
+      clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!seen || chosen !== null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(
+      () =>
+        setTurn((t) =>
+          t.on ? { ...t, on: false } : { look: (t.look + 1) % LOOKS, on: true },
+        ),
+      1700,
+    );
+    return () => clearInterval(id);
+  }, [seen, chosen]);
+
+  const hold = (look) => {
+    clearTimeout(timerRef.current);
+    setTurn((t) => ({ ...t, on: false }));
+    setChosen(look);
+  };
+  const release = () => {
+    clearTimeout(timerRef.current);
+    setChosen(null);
+  };
+
+  return (
+    <div className="looks">
+      <div className="looks-pan" ref={panRef}>
+        <div
+          className="looks-board"
+          onPointerLeave={(e) => e.pointerType === "mouse" && release()}
+        >
+          <img
+            className="looks-frame"
+            src={`${BASE}looks/frame.webp`}
+            alt="One picture in eight slanted strips, each drawn in a different style: the ape in a grey hoodie, his pink brain showing, bursts out of a comic panel above a tilting streetcar and reaches for a paper cup as the coffee spills"
+            width={2400}
+            height={800}
+            loading="lazy"
+            decoding="async"
+          />
+          {LOOK_STRIPS.map((strip, i) => (
+            <img
+              key={strip}
+              className="look"
+              src={`${BASE}looks/${i + 1}.webp`}
+              alt=""
+              width={1800}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              style={{
+                clipPath: shown === i ? LOOK_WHOLE : strip,
+                zIndex: shown === i ? 3 : trail.was === i ? 2 : 1,
+              }}
+            />
+          ))}
+          {LOOK_HITS.map((hit, i) => (
+            <button
+              key={hit}
+              type="button"
+              className="look-pick"
+              style={{ clipPath: hit }}
+              aria-label={`Show the whole picture in look ${i + 1} of ${LOOKS}`}
+              aria-pressed={chosen === i}
+              onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
+              onFocus={(e) => e.target.matches(":focus-visible") && hold(i)}
+              onBlur={release}
+              onClick={(e) => {
+                // A mouse is already pointing at it. A finger or a key
+                // chooses it, and it lets go by itself after a while.
+                if (e.nativeEvent.pointerType === "mouse") return;
+                if (chosen === i) return release();
+                hold(i);
+                timerRef.current = setTimeout(release, 4500);
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// How "Every day is Tuesday" goes, in three steps, as it stands today.
+function Flow() {
+  const [open] = useState(() => looksOpen(Date.now()));
+  const steps =
+    open === 0
+      ? [
+          ["Today · 12:47 pm Toronto", "Issue one opens in its first look."],
+          ["Every day after", "The same story, drawn a new way. Thirty days, thirty looks."],
+        ]
+      : open < LOOKS_DAYS
+        ? [
+            [`Today · look ${open} of ${LOOKS_DAYS}`, "Issue one, the way it looks today. Open it and read."],
+            ["Tomorrow · 12:47 pm Toronto", "The same story, drawn a new way. One a day until 29 January."],
+          ]
+        : [
+            [`All ${LOOKS_DAYS} looks are open`, "Issue one, thirty ways. Pick the one you like and read."],
+            ["Every one is the same story", "The words never change. Only the way it is drawn."],
+          ];
+  steps.push(["Then keep going", "Issues two and three are below. All of it is free."]);
+
+  return (
+    <div className="flow">
+      <p className="tag">Same picture · eight looks · press one</p>
+      <h3 className="shout">Every day is Tuesday</h3>
+      <ol className="flow-steps">
+        {steps.map(([when, what]) => (
+          <li key={when} className="slip">
+            <b>{when}</b>
+            {what}
+          </li>
+        ))}
+      </ol>
+      <p>
+        <a className="press" href={TUESDAY_URL}>
+          {open === 0 ? "See the calendar" : "Open today’s look"}
+        </a>
+      </p>
+    </div>
+  );
+}
+
 // The comic: all three issues on the rack, each with its cover and its opening
 // pages, then on to Panel Haus for the rest.
 function Rack() {
@@ -222,12 +407,10 @@ function Rack() {
           Toronto, 6:47 a.m. Same streetcar, same seat, same friend, for 847
           mornings. Then the dream the whole city shares starts to crack.
         </p>
-        <p>
-          <a className="press" href={TUESDAY_URL}>
-            Issue one, a new look every day
-          </a>
-        </p>
       </header>
+
+      <Looks />
+      <Flow />
 
       <div className="rack-issues">
         {ISSUES.map((issue) => {
